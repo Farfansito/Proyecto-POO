@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from configuracion import JORNADAS
+from modelos.aulas.equipos import equipos_faltantes
 from servicios.calculo_horas import horas_tipo, minutos_programados
 
 
@@ -45,6 +46,19 @@ class DentroDeJornada(ReglaBloque):
             )
 
 
+class AulaHabilitadaEnJornada(ReglaBloque):
+    """El aula debe estar habilitada para la jornada del paralelo."""
+
+    def verificar(self, contexto):
+        aula = contexto.candidato.aula
+        jornada = contexto.asignacion.paralelo.jornada
+        if not aula.habilitada_para(jornada):
+            raise ValueError(
+                f"El aula {aula.codigo_aula} no está habilitada para la jornada {jornada} "
+                f"(habilitada en: {', '.join(sorted(aula.jornadas_habilitadas))})."
+            )
+
+
 class CapacidadDelAula(ReglaBloque):
     def verificar(self, contexto):
         aula = contexto.candidato.aula
@@ -69,6 +83,21 @@ class EquipamientoDelLaboratorio(ReglaBloque):
         aula = contexto.candidato.aula
         if contexto.candidato.tipo_sesion == "PRACTICA" and not aula.verificar_equipamiento():
             raise ValueError(f"El laboratorio {aula.codigo_aula} no tiene equipamiento registrado.")
+
+
+class EquiposRequeridos(ReglaBloque):
+    """El aula debe disponer de los equipos que la asignatura exige para la sesión."""
+
+    def verificar(self, contexto):
+        aula = contexto.candidato.aula
+        tipo = contexto.candidato.tipo_sesion
+        asignatura = contexto.asignacion.asignatura
+        faltan = equipos_faltantes(asignatura.equipos_para(tipo), aula.equipos_disponibles())
+        if faltan:
+            raise ValueError(
+                f"El aula {aula.codigo_aula} no dispone de los equipos requeridos para "
+                f"{tipo} de {asignatura.codigo}: {', '.join(faltan)}."
+            )
 
 
 class DocenteDisponible(ReglaBloque):
@@ -117,8 +146,10 @@ def reglas_estandar(aulas) -> list[ReglaBloque]:
         AulaRegistrada(aulas),
         DentroDeJornada(),
         CapacidadDelAula(),
+        AulaHabilitadaEnJornada(),
         TipoDeSesionAdmitido(),
         EquipamientoDelLaboratorio(),
+        EquiposRequeridos(),
         DocenteDisponible(),
         SinCruces(),
         AulaLibre(),
