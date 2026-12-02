@@ -1,78 +1,67 @@
 # SCHOS — Sistema de Organización de Horarios Académicos
 
-Proyecto académico de Programación Orientada a Objetos.
+Aplicación de consola para registrar periodos, recursos académicos, personas, aulas, horarios y matrículas.
+
+## Requisitos
+
+- Python 3.10 o superior.
+- reportlab para exportar a PDF.
+- pillow para exportar a PNG.
+
+Instala las dependencias desde la raíz del repositorio:
+
+~~~console
+py -m pip install -r requirements.txt
+~~~
 
 ## Ejecutar
 
-Se requiere Python 3.10 o superior. Desde la raíz del repositorio:
-
-```console
+~~~console
 py main.py
-```
+~~~
+
+## Flujo principal
+
+1. En **Recursos académicos**, crea el periodo y ábrelo. Registra un nivel, una asignatura, asóciala al nivel y crea un paralelo.
+2. En **Personas y espacios**, registra docentes con sus disponibilidades, estudiantes y aulas.
+3. En **Planificación**, asigna una asignatura y un docente al paralelo, agrega los bloques horarios y valida que se cumplan las horas requeridas.
+4. En **Matrícula**, matricula al estudiante en un paralelo y consulta su horario.
+5. Usa **Guardar** para conservar los datos y **Exportar horarios** para generar un PDF o PNG.
+
+Las horas de teoría y práctica de cada asignatura se ingresan **por semana**. Los bloques del horario se programan manualmente desde el menú de planificación.
 
 ## Guardar y cargar datos
 
-Al iniciar, SCHOS carga `datos/schos.json` si existe. La opción **6. Guardar** almacena el estado actual. Si ya existía un archivo, se conserva una copia de respaldo `.bak`.
+Al iniciar, SCHOS carga el archivo datos/schos.json si existe. La opción **6. Guardar** almacena el estado actual. Si el archivo ya existía, se crea o actualiza el respaldo datos/schos.json.bak.
 
-Si el JSON no se puede leer o no tiene un formato compatible, el programa muestra un error y no reemplaza los datos con un sistema vacío.
+Si el JSON no se puede leer o no es compatible, el programa informa el error y no reemplaza los datos con un sistema vacío. El JSON y sus respaldos son datos locales excluidos de Git.
 
-El archivo JSON y sus respaldos son datos locales y están excluidos de Git.
+## Exportar horarios
+
+Desde el menú principal selecciona **7. Exportar horarios**, elige PDF o PNG e indica una carpeta o un archivo de destino. Si presionas Enter, el archivo se guarda en la carpeta actual con el nombre sugerido por el programa. La carpeta de destino debe existir.
 
 ## Estructura
 
-- `modelos/`: usuarios, aulas, recursos académicos, horarios y matrículas.
-- `servicios/`: registro de aulas, planificación y consultas.
-- `persistencia.py`: guardado y recuperación del sistema en JSON.
-- `aplicacion.py`: registros y contadores de identificadores.
-- `main.py`: menú de consola.
-- `pruebas/`: pruebas automatizadas.
+- main.py: menú principal y recursos académicos.
+- menu_personas_espacios.py: registro de docentes, estudiantes y aulas.
+- menu_planificacion.py: asignaciones, bloques y validación.
+- menu_matricula.py: matrícula y consulta de horarios.
+- menu_exportacion.py: exportación PDF/PNG.
+- modelos/: entidades académicas, personas, aulas, horarios y matrículas.
+- servicios/: reglas de planificación, matrícula, persistencia y exportación.
+- persistencia.py: serialización y recuperación del sistema en JSON.
+- pruebas/: pruebas automatizadas.
 
-## Estado actual
+## Alcance pendiente
 
-El proyecto está en su etapa inicial de organización.
-Las prácticas son ejemplos independientes; todavía no existe
-una aplicación integrada.
-
-## Trabajo en equipo
-Cada integrante trabaja en una rama para su tarea, registra sus
-avances mediante commits y abre un pull request para revisarlos
-antes de incorporarlos a main.
-
-## Instalación y dependencias
-```
-pip install -r requirements.txt
-```
-- `reportlab`: exportación del horario a PDF.
-- `pillow`: exportación del horario a PNG.
-- `pypdf` (opcional): solo para que las pruebas lean el texto del PDF exportado.
-
-## Restricciones físicas de aulas
-Al programar un bloque, `GestorHorarios` valida (sin modificar nada) antes de reservar:
-aforo, tipo de aula, equipos requeridos por la asignatura, jornada del paralelo,
-jornada habilitada del aula, disponibilidad del docente y aula libre. Si algo falla
-se lanza `ValueError` con el motivo y no cambian reservas, plan ni disponibilidad.
-Los equipos exigidos se declaran por tipo de sesión:
-`Asignatura(..., equipos_requeridos={"TEORIA": ["Proyector"], "PRACTICA": ["PC"]})`
-y las jornadas de un aula con `aula.habilitar_jornadas("MATUTINA", "VESPERTINA")`.
-
-## Exportar horarios (PDF / PNG)
-Menú principal -> **7. Exportar horarios** -> elegir PDF o PNG -> indicar carpeta o
-archivo de destino (Enter usa la carpeta actual). Si no hay horario generado, se
-informa y no se crea ningún archivo.
+La planificación es manual. La generación automática u optimización de horarios y una interfaz gráfica Tkinter todavía no están integradas.
 
 ## Pruebas
-```
-python -m unittest discover -s pruebas -t .
-```
 
-
-Las opciones de recursos académicos, espacios, consulta de registros y guardado están disponibles en el menú. Las opciones generales de planificación y matrícula siguen pendientes de integración.
-
-## Ejecutar las pruebas
-
-```console
+~~~console
 py -m unittest discover -s pruebas -v
-```
+~~~
 
-Cada integrante trabaja en una rama para su tarea y abre un pull request para revisar los cambios antes de incorporarlos a `main`.
+## Trabajo en equipo
 
+Cada integrante trabaja en una rama, realiza commits descriptivos y abre un pull request para revisión antes de integrar los cambios en main.
