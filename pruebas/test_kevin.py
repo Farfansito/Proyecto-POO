@@ -2,6 +2,7 @@ import unittest
 from datetime import date, datetime
 from types import SimpleNamespace
 
+from aplicacion import SistemaSCHOS
 from modelos.academico.asignatura import Asignatura
 from modelos.academico.nivel import Nivel
 from modelos.academico.paralelo import Paralelo
@@ -16,6 +17,33 @@ class TestCatalogoAcademico(unittest.TestCase):
         self.periodo = PeriodoAcademico(
             "2026A", "Periodo 2026", date(2026, 1, 1), date(2026, 6, 30)
         )
+
+    def test_escenario_integrado_conserva_referencias_del_catalogo(self):
+        sistema = SistemaSCHOS()
+        periodo = PeriodoAcademico(
+            "2027A", "Periodo 2027", date(2027, 1, 1), date(2027, 6, 30)
+        )
+        nivel = self.nivel
+        asignatura = self.asignatura
+
+        sistema.establecer_periodo(periodo)
+        sistema.registrar_nivel(nivel)
+        sistema.registrar_asignatura(asignatura)
+        nivel.agregar_asignatura(sistema.asignaturas["POO"])
+
+        periodo.abrir_periodo()
+        paralelo = Paralelo(
+            "A", "MATUTINA", 30, sistema.niveles[1], sistema.periodo
+        )
+        periodo.agregar_paralelo(paralelo)
+
+        self.assertIs(sistema.periodo, periodo)
+        self.assertIs(sistema.niveles[1], nivel)
+        self.assertIs(sistema.asignaturas["POO"], asignatura)
+        self.assertIs(nivel.obtener_asignaturas()[0], asignatura)
+        self.assertIs(paralelo.nivel, nivel)
+        self.assertIs(paralelo.periodo, periodo)
+        self.assertIs(periodo.paralelos[0], paralelo)
 
     def test_rechaza_nivel_fuera_de_rango(self):
         for numero in (0, 10):
@@ -70,6 +98,15 @@ class TestCatalogoAcademico(unittest.TestCase):
         lista = self.nivel.obtener_asignaturas()
         lista.clear()
         self.assertEqual(len(self.nivel.obtener_asignaturas()), 1)
+
+    def test_buscar_asignatura_normaliza_codigo_y_devuelve_instancia(self):
+        self.nivel.agregar_asignatura(self.asignatura)
+
+        self.assertIs(self.nivel.buscar_asignatura(" poo "), self.asignatura)
+        self.assertIsNone(self.nivel.buscar_asignatura("MAT"))
+        for codigo in (None, " "):
+            with self.subTest(codigo=codigo), self.assertRaises(ValueError):
+                self.nivel.buscar_asignatura(codigo)
 
     def test_cupo_uno_rechaza_el_segundo_y_al_borrar_libera_cupo(self):
         paralelo = Paralelo("A", "Matutina", 1, self.nivel, self.periodo)
@@ -152,6 +189,17 @@ class TestCatalogoAcademico(unittest.TestCase):
         copia.clear()
 
         self.assertEqual(self.periodo.paralelos, [paralelo])
+
+    def test_buscar_paralelo_normaliza_codigo_y_devuelve_instancia(self):
+        paralelo = Paralelo("A", "MATUTINA", 2, self.nivel, self.periodo)
+        self.periodo.abrir_periodo()
+        self.periodo.agregar_paralelo(paralelo)
+
+        self.assertIs(self.periodo.buscar_paralelo(" a "), paralelo)
+        self.assertIsNone(self.periodo.buscar_paralelo("B"))
+        for codigo in (None, " "):
+            with self.subTest(codigo=codigo), self.assertRaises(ValueError):
+                self.periodo.buscar_paralelo(codigo)
 
     def test_periodo_rechaza_codigo_de_paralelo_duplicado(self):
         primero = Paralelo("A", "MATUTINA", 2, self.nivel, self.periodo)
