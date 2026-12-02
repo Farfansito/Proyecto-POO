@@ -1,4 +1,5 @@
 from modelos.aulas.aula import Aula
+from modelos.aulas.equipos import separar_descripcion
 
 
 class Laboratorio(Aula):
@@ -15,6 +16,10 @@ class Laboratorio(Aula):
 
     def admite(self, tipo_sesion: str) -> bool:
         return tipo_sesion == "PRACTICA"
+
+    def equipos_disponibles(self) -> frozenset[str]:
+        """Equipos del texto de equipamiento ('20 PCs, Osciloscopios') más los comunes."""
+        return super().equipos_disponibles() | separar_descripcion(self.equipamiento)
 
     def verificar_equipamiento(self) -> bool:
         """True si el texto de equipamiento contiene información."""

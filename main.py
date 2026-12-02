@@ -5,9 +5,15 @@ from modelos.academico.nivel import Nivel
 from modelos.academico.asignatura import Asignatura
 from modelos.aulas.creadores.catalogo_creadores import crear_catalogo_por_defecto
 from servicios.registro_aulas import ServicioRegistroAulas
+from servicios.datos_horario import HorarioDelSistema
+from servicios.exportacion_horarios import ServicioExportacion
+from servicios.exportadores import exportadores_por_defecto
 from menu_aulas import menu_aulas
+
+from menu_exportacion import menu_exportacion
 from pathlib import Path
 from persistencia import AlmacenJSON
+
 
 
 def leer_entero(mensaje, minimo=1):
@@ -171,6 +177,10 @@ def menu_recursos_academicos(sistema):
 
 
 def main():
+    sistema = SistemaSCHOS()
+    servicio_aulas = ServicioRegistroAulas(sistema, crear_catalogo_por_defecto())
+    servicio_exportacion = ServicioExportacion(HorarioDelSistema(sistema), exportadores_por_defecto())
+
     ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
     almacen = AlmacenJSON(ruta_datos)
 
@@ -194,6 +204,7 @@ def main():
         crear_catalogo_por_defecto(),
     )
 
+
     while True:
         print("\n--- SCHOS ---")
         print("1. Recursos académicos")
@@ -202,6 +213,7 @@ def main():
         print("4. Matrícula")
         print("5. Consultar registros")
         print("6. Guardar")
+        print("7. Exportar horarios (PDF / PNG)")
         print("0. Salir")
 
         opcion = leer_entero("Selecciona una opción: ", minimo=0)
@@ -215,6 +227,11 @@ def main():
             menu_recursos_academicos(sistema)
         elif opcion == 2:
             menu_aulas(servicio_aulas, leer_entero)
+
+        elif opcion == 7:
+            menu_exportacion(servicio_exportacion, leer_entero)
+        elif opcion in (3, 4, 6):
+
         elif opcion == 6:
             try:
                 almacen.guardar(sistema)
@@ -222,9 +239,10 @@ def main():
             except (OSError, ValueError) as error:
                 print(f"No se pudieron guardar los datos: {error}")
         elif opcion in (3, 4):
+
             print("Esta opción todavía está pendiente de implementación.")
         else:
-            print("Opción no válida. Selecciona un número del 0 al 6.")
+            print("Opción no válida. Selecciona un número del 0 al 7.")
 
 
 if __name__ == "__main__":
