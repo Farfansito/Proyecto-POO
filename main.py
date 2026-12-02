@@ -3,14 +3,18 @@ from aplicacion import SistemaSCHOS
 from modelos.academico.periodo_academico import PeriodoAcademico
 from modelos.academico.nivel import Nivel
 from modelos.academico.asignatura import Asignatura
+from modelos.academico.paralelo import Paralelo
+from configuracion import JORNADAS
 from modelos.aulas.creadores.catalogo_creadores import crear_catalogo_por_defecto
 from servicios.registro_aulas import ServicioRegistroAulas
 from servicios.datos_horario import HorarioDelSistema
 from servicios.exportacion_horarios import ServicioExportacion
 from servicios.exportadores import exportadores_por_defecto
-from menu_aulas import menu_aulas
+from menu_personas_espacios import menu_personas_espacios
 
 from menu_exportacion import menu_exportacion
+from menu_planificacion import menu_planificacion
+from menu_matricula import menu_matricula
 from pathlib import Path
 from persistencia import AlmacenJSON
 
@@ -70,6 +74,7 @@ def menu_recursos_academicos(sistema):
         print("4. Registrar nivel")
         print("5. Registrar asignatura")
         print("6. Agregar asignatura a un nivel")
+        print("7. Crear paralelo")
         print("0. Volver")
 
         opcion = leer_entero("Selecciona una opción: ", minimo=0)
@@ -126,8 +131,8 @@ def menu_recursos_academicos(sistema):
                 codigo = input("Código de la asignatura: ")
                 nombre = input("Nombre de la asignatura: ")
                 creditos = leer_entero("Créditos: ")
-                teoricas = leer_entero("Horas teóricas: ", minimo=0)
-                practicas = leer_entero("Horas prácticas: ", minimo=0)
+                teoricas = leer_entero("Horas teóricas por semana: ", minimo=0)
+                practicas = leer_entero("Horas prácticas por semana: ", minimo=0)
 
                 asignatura = Asignatura(
                     codigo, nombre, creditos, teoricas, practicas
@@ -169,6 +174,39 @@ def menu_recursos_academicos(sistema):
                 for materia in nivel.obtener_asignaturas():
                     print(f"- {materia.codigo}: {materia.nombre}")
 
+            elif opcion == 7:
+                if sistema.periodo is None:
+                    print("Primero debes crear un periodo.")
+                    continue
+                if sistema.periodo.estado != "ABIERTO":
+                    print("Primero debes abrir el periodo.")
+                    continue
+                if not sistema.niveles:
+                    print("Primero debes registrar un nivel.")
+                    continue
+
+                print("\nNiveles disponibles:")
+                for nivel in sistema.niveles.values():
+                    print(f"{nivel.numero}: {nivel.nombre}")
+                numero = leer_entero("Número del nivel: ")
+                if numero not in sistema.niveles:
+                    print("Ese nivel no está registrado.")
+                    continue
+
+                codigo = input("Código del paralelo: ").strip().upper()
+                print("Jornadas:", ", ".join(JORNADAS))
+                jornada = input("Jornada: ").strip().upper()
+                cupo = leer_entero("Cupo máximo: ")
+
+                paralelo = Paralelo(
+                    codigo,
+                    jornada,
+                    cupo,
+                    sistema.niveles[numero],
+                    sistema.periodo,
+                )
+                sistema.periodo.agregar_paralelo(paralelo)
+                print(f"Paralelo {paralelo.codigo} registrado correctamente.")
             else:
                 print("Opción no válida.")
 
@@ -177,10 +215,6 @@ def menu_recursos_academicos(sistema):
 
 
 def main():
-    sistema = SistemaSCHOS()
-    servicio_aulas = ServicioRegistroAulas(sistema, crear_catalogo_por_defecto())
-    servicio_exportacion = ServicioExportacion(HorarioDelSistema(sistema), exportadores_por_defecto())
-
     ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
     almacen = AlmacenJSON(ruta_datos)
 
@@ -203,7 +237,10 @@ def main():
         sistema,
         crear_catalogo_por_defecto(),
     )
-
+    servicio_exportacion = ServicioExportacion(
+        HorarioDelSistema(sistema),
+        exportadores_por_defecto(),
+    )
 
     while True:
         print("\n--- SCHOS ---")
@@ -221,29 +258,26 @@ def main():
         if opcion == 0:
             print("Programa cerrado.")
             break
-        elif opcion == 5:
-            mostrar_resumen(sistema)
         elif opcion == 1:
             menu_recursos_academicos(sistema)
         elif opcion == 2:
-            menu_aulas(servicio_aulas, leer_entero)
-
-        elif opcion == 7:
-            menu_exportacion(servicio_exportacion, leer_entero)
-        elif opcion in (3, 4, 6):
-
+            menu_personas_espacios(sistema, servicio_aulas, leer_entero, leer_hora)
+        elif opcion == 3:
+            menu_planificacion(sistema, leer_entero, leer_hora)
+        elif opcion == 4:
+            menu_matricula(sistema, leer_entero)
+        elif opcion == 5:
+            mostrar_resumen(sistema)
         elif opcion == 6:
             try:
                 almacen.guardar(sistema)
                 print("Datos guardados correctamente.")
             except (OSError, ValueError) as error:
                 print(f"No se pudieron guardar los datos: {error}")
-        elif opcion in (3, 4):
-
-            print("Esta opción todavía está pendiente de implementación.")
+        elif opcion == 7:
+            menu_exportacion(servicio_exportacion, leer_entero)
         else:
             print("Opción no válida. Selecciona un número del 0 al 7.")
-
 
 if __name__ == "__main__":
     main()
