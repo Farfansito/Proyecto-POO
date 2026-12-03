@@ -62,6 +62,19 @@ class GestorHorarios(EditorPlanificacion, AuditorPlanificacion):
             docente.quitar_asignacion(asignacion)
             raise
         return asignacion
+    
+    def eliminar_asignacion(self, asignacion) -> None:
+        """Quita una asignación que ya no tiene bloques (docente y paralelo la sueltan)."""
+        self._exigir_periodo_abierto()
+        self._exigir_asignacion_del_periodo(asignacion)
+        if asignacion.horarios:
+            raise ValueError("La asignación todavía tiene bloques: elimínalos primero.")
+        asignacion.docente.quitar_asignacion(asignacion)
+        try:
+            asignacion.paralelo.quitar_asignacion(asignacion)
+        except Exception:
+            asignacion.docente.asignar_asignatura(asignacion)
+            raise
 
     def _validar_bloque(self, asignacion, candidato: Horario, original=None) -> None:
         self._exigir_periodo_abierto()

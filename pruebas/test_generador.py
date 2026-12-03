@@ -2,6 +2,8 @@
 import unittest
 from datetime import time as T
 from datos.escenario_generador_demo import crear_escenario_generador
+from modelos.horarios.horario import Horario
+from servicios.aplicador_propuesta import AplicadorPropuesta, PropuestaNoAplicable
 from servicios.generador_horarios import (
     ConfiguracionGenerador,
     dividir_en_bloques,
@@ -300,6 +302,101 @@ class TestHeuristicaDeHuecos(unittest.TestCase):
     def test_minimizar_huecos_debe_ser_booleano(self):
         with self.assertRaises(ValueError):
             ConfiguracionGenerador(minimizar_huecos="si")
+
+def aplicador(esc):
+    gestor = GestorHorarios(esc.periodo, esc.sistema.aulas)
+    return gestor, AplicadorPropuesta(gestor, esc.docentes, esc.sistema.nuevo_id)
+
+
+class TestAplicadorPropuesta(unittest.TestCase):
+    def setUp(self):
+        self.esc = crear_escenario_generador()
+        self.propuesta = generador(self.esc).generar().propuesta
+
+    def test_aplicar_crea_un_plan_completo_y_valido(self):
+        gestor, aplicar = aplicador(self.esc)
+        creadas = aplicar.aplicar(self.propuesta)
+        self.assertEqual(len(creadas), 4)
+        self.assertEqual(gestor.validar_planificacion(), [])
+        reservas = sum(len(a.reservas) for a in self.esc.aulas)
+        self.assertEqual(reservas, len(self.propuesta))
+        for paralelo in self.esc.paralelos.values():
+            self.assertEqual(len(paralelo.asignaciones), 2)
+        self.assertEqual(len(self.esc.docentes[1].asignaciones), 2)
+        self.assertEqual(len(self.esc.docentes[2].asignaciones), 2)
+
+    def test_lo_aplicado_coincide_con_lo_propuesto(self):
+        _, aplicar = aplicador(self.esc)
+        aplicar.aplicar(self.propuesta)
+        aplicado = {
+            (a.paralelo.codigo, a.asignatura.codigo, h.dia, h.hora_inicio, h.hora_fin,
+             h.aula.codigo_aula, h.tipo_sesion)
+            for p in self.esc.periodo.paralelos for a in p.asignaciones for h in a.horarios
+        }
+        propuesto = {(b.codigo_paralelo, b.codigo_asignatura, b.dia, b.hora_inicio, b.hora_fin,
+                      b.codigo_aula, b.tipo_sesion) for b in self.propuesta.bloques}
+        self.assertEqual(aplicado, propuesto)
+
+    def test_si_un_bloque_falla_se_revierte_todo(self):
+        # Alguien ocupa T-101 el lunes después de generar: el último bloque que la use fallará.
+        T101 = self.esc.sistema.aulas["T-101"]
+        ocupacion = Horario(900, "LUNES", T(7), T(13), T101, "TEORIA")
+        T101.reservar(ocupacion)
+        self.assertTrue(any(b.codigo_aula == "T-101" and b.dia == "LUNES" for b in self.propuesta.bloques))
+        antes = instantanea(self.esc)
+        _, aplicar = aplicador(self.esc)
+        with self.assertRaises(PropuestaNoAplicable) as contexto:
+            aplicar.aplicar(self.propuesta)
+        self.assertIn("intacta", str(contexto.exception))
+        despues = instantanea(self.esc)
+        despues["ids"] = antes["ids"]          # los IDs consumidos no se reutilizan
+        self.assertEqual(despues, antes)
+        self.assertEqual(T101.reservas, [ocupacion])
+
+    def test_periodo_cerrado_antes_de_aplicar(self):
+        self.esc.periodo.cerrar_periodo()
+        antes = instantanea(self.esc)
+        _, aplicar = aplicador(self.esc)
+        with self.assertRaises(PropuestaNoAplicable):
+            aplicar.aplicar(self.propuesta)
+        self.assertEqual(instantanea(self.esc), antes)
+
+    def test_aplicar_dos_veces_no_duplica(self):
+        _, aplicar = aplicador(self.esc)
+        aplicar.aplicar(self.propuesta)
+        antes = instantanea(self.esc)
+        with self.assertRaises(PropuestaNoAplicable):
+            aplicar.aplicar(self.propuesta)
+        despues = instantanea(self.esc)
+        despues["ids"] = antes["ids"]
+        self.assertEqual(despues, antes)
+
+    def test_rechaza_propuestas_vacias_o_con_referencias_inexistentes(self):
+        _, aplicar = aplicador(self.esc)
+        with self.assertRaises(PropuestaNoAplicable):
+            aplicar.aplicar(PropuestaHorario(()))
+        with self.assertRaises(PropuestaNoAplicable):
+            aplicar.aplicar(None)
+        fantasma = PropuestaHorario((BloquePropuesto(
+            "Z", "POO-101", 1, "LUNES", T(7), T(9), "T-101", "TEORIA"),))
+        with self.assertRaises(PropuestaNoAplicable):
+            aplicar.aplicar(fantasma)
+        sin_aula = PropuestaHorario((BloquePropuesto(
+            "A", "POO-101", 1, "LUNES", T(7), T(9), "NO-EXISTE", "TEORIA"),))
+        with self.assertRaises(PropuestaNoAplicable):
+            aplicar.aplicar(sin_aula)
+
+    def test_gestor_elimina_asignacion_sin_bloques(self):
+        gestor, _ = aplicador(self.esc)
+        asignacion = gestor.crear_asignacion(
+            self.esc.sistema.nuevo_id("asignacion"), self.esc.docentes[2],
+            self.esc.paralelos["A"].nivel.buscar_asignatura("BD-101"), self.esc.paralelos["A"])
+        gestor.eliminar_asignacion(asignacion)
+        self.assertEqual(self.esc.paralelos["A"].asignaciones, [])
+        self.assertEqual(self.esc.docentes[2].asignaciones, [])
+        with self.assertRaises(ValueError):
+            gestor.eliminar_asignacion(asignacion)
+
 
 if __name__ == "__main__":
     unittest.main()
