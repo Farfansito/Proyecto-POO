@@ -1,47 +1,62 @@
 from datetime import date
 
+from modelos.academico.estados_matricula import Pendiente, estado_desde_nombre
+from modelos.comun.validadores import EnteroPositivo
+
+_ID_MATRICULA = EnteroPositivo("El id de la matrícula debe ser un entero positivo.")
+
 
 class Matricula:
-    def __init__(self, id_matricula, estudiante, periodo):
-        if type(id_matricula) != int or id_matricula <= 0:
-            raise ValueError("El id de la matrícula debe ser un entero positivo.")
-        self.id_matricula = id_matricula
+    """
+    Contexto del patrón State: delega en su estado actual lo que se puede hacer.
+    Observer: quien quiera enterarse de los cambios llama a `suscribir(callback)`.
+    DI: el reloj se inyecta (por defecto `date.today`), lo que permite probar con fechas fijas.
+    """
+
+    def __init__(self, id_matricula, estudiante, periodo, reloj=date.today):
+        self.id_matricula = _ID_MATRICULA.validar(id_matricula)
         self.estudiante = estudiante
         self.periodo = periodo
-        self.fecha = date.today()
-        self.estado = "PENDIENTE"
+        self.fecha = reloj()
         self.paralelo = None
+        self._estado = Pendiente()
+        self._observadores = []
+
+    # ---- compatibilidad: `matricula.estado` sigue siendo un texto ("PENDIENTE", ...) ----
+    @property
+    def estado(self) -> str:
+        return self._estado.nombre
+
+    @estado.setter
+    def estado(self, nombre: str) -> None:
+        self._estado = estado_desde_nombre(nombre)  # p. ej. al cargar desde un archivo
+
+    @property
+    def esta_activa(self) -> bool:
+        return self._estado.esta_activa
+
+    # ---- Observer ----
+    def suscribir(self, observador) -> None:
+        """`observador(matricula, nuevo_estado)` se llama en cada cambio de estado."""
+        self._observadores.append(observador)
+
+    def _transicionar(self, nuevo_estado) -> None:
+        self._estado = nuevo_estado
+        for observador in self._observadores:
+            observador(self, nuevo_estado.nombre)
+
+    # ---- operaciones (el orden de las validaciones es el del código original) ----
+    def _exigir_periodo_abierto(self) -> None:
+        if self.periodo.estado != "ABIERTO":
+            raise ValueError("El periodo no está abierto.")
 
     def agregar_paralelo(self, paralelo):
-        if self.estado != "PENDIENTE":
-            raise ValueError("Solo se puede elegir paralelo en una matrícula pendiente.")
-        if self.periodo.estado != "ABIERTO":
-            raise ValueError("El periodo no está abierto.")
-        if paralelo.periodo is not self.periodo:
-            raise ValueError("El paralelo es de otro periodo.")
-        if paralelo not in self.periodo.paralelos:
-            raise ValueError("El paralelo no está registrado en el periodo.")
-        self.paralelo = paralelo  # todavía no ocupa cupo
+        self._estado.agregar_paralelo(self, paralelo)
 
     def confirmar(self):
-        if self.periodo.estado != "ABIERTO":
-            raise ValueError("El periodo no está abierto.")
-        if self.estado != "PENDIENTE":
-            raise ValueError("Solo se puede confirmar una matrícula pendiente.")
-        if self.paralelo is None:
-            raise ValueError("Primero hay que elegir un paralelo.")
-        if not self.paralelo.verificar_cupo():
-            raise ValueError("El paralelo no tiene cupos disponibles.")
-        if self.estudiante in self.paralelo.estudiantes:
-            raise ValueError("El estudiante ya está inscrito en ese paralelo.")
-        self.paralelo.agregar_estudiante(self.estudiante)
-        self.estado = "CONFIRMADA"
+        self._exigir_periodo_abierto()
+        self._estado.confirmar(self)
 
     def cancelar(self):
-        if self.periodo.estado != "ABIERTO":
-            raise ValueError("El periodo no está abierto.")
-        if self.estado == "CANCELADA":
-            raise ValueError("La matrícula ya está cancelada.")
-        if self.estado == "CONFIRMADA":
-            self.paralelo.quitar_estudiante(self.estudiante)  # libera el cupo
-        self.estado = "CANCELADA"
+        self._exigir_periodo_abierto()
+        self._estado.cancelar(self)
