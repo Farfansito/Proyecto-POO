@@ -1,9 +1,19 @@
 """Pruebas del generador automático de horarios)."""
+import tempfile
 import unittest
 from datetime import time as T
+from pathlib import Path
 from datos.escenario_generador_demo import crear_escenario_generador
 from modelos.horarios.horario import Horario
 from servicios.aplicador_propuesta import AplicadorPropuesta, PropuestaNoAplicable
+from modelos.usuarios.estudiante import Estudiante
+from persistencia import AlmacenJSON
+from servicios.consulta_horarios import ConsultaHorarios
+from servicios.datos_horario import ConstructorHorarioExportable
+from servicios.exportacion_horarios import ServicioExportacion
+from servicios.exportadores import exportadores_por_defecto
+from servicios.fachada_matricula import FachadaMatricula
+from servicios.servicio_generacion import ServicioGeneracion
 from servicios.generador_horarios import (
     ConfiguracionGenerador,
     dividir_en_bloques,
@@ -396,6 +406,110 @@ class TestAplicadorPropuesta(unittest.TestCase):
         self.assertEqual(self.esc.docentes[2].asignaciones, [])
         with self.assertRaises(ValueError):
             gestor.eliminar_asignacion(asignacion)
+
+class TestServicioGeneracion(unittest.TestCase):
+    def setUp(self):
+        self.esc = crear_escenario_generador()
+        self.servicio = ServicioGeneracion(self.esc.sistema, self.esc.candidatos_docente)
+
+    def test_generar_deja_pendiente_sin_cambiar_el_sistema(self):
+        antes = instantanea(self.esc)
+        resultado = self.servicio.generar()
+        self.assertTrue(resultado.exito)
+        self.assertIs(self.servicio.pendiente, resultado.propuesta)
+        self.assertEqual(instantanea(self.esc), antes)
+
+    def test_aceptar_aplica_y_limpia_lo_pendiente(self):
+        self.servicio.generar()
+        creadas = self.servicio.aceptar()
+        self.assertEqual(len(creadas), 4)
+        self.assertIsNone(self.servicio.pendiente)
+        self.assertTrue(all(len(p.asignaciones) == 2 for p in self.esc.periodo.paralelos))
+
+    def test_descartar_no_cambia_nada(self):
+        antes = instantanea(self.esc)
+        self.servicio.generar()
+        self.servicio.descartar()
+        self.assertIsNone(self.servicio.pendiente)
+        self.assertEqual(instantanea(self.esc), antes)
+        with self.assertRaises(PropuestaNoAplicable):
+            self.servicio.aceptar()
+
+    def test_un_fallo_de_generacion_no_deja_propuesta_pendiente(self):
+        self.servicio.generar()
+        self.esc.docentes[1]._disponibilidades.clear()
+        resultado = self.servicio.generar()
+        self.assertFalse(resultado.exito)
+        self.assertIsNone(self.servicio.pendiente)
+
+    def test_requiere_periodo(self):
+        from aplicacion import SistemaSCHOS
+        with self.assertRaises(ValueError):
+            ServicioGeneracion(SistemaSCHOS(), {})
+
+
+class TestRecorridoIntegrado(unittest.TestCase):
+    """Generar, aceptar, matricular, guardar, cargar, consultar y exportar."""
+
+    def test_recorrido_completo_no_pierde_ni_duplica_relaciones(self):
+        esc = crear_escenario_generador()
+        sistema = esc.sistema
+        servicio = ServicioGeneracion(sistema, esc.candidatos_docente)
+        self.assertTrue(servicio.generar().exito)
+        servicio.aceptar()
+
+        ana = Estudiante(sistema.nuevo_id("usuario"), "Ana Pérez", "ana@uleam.edu.ec", "1311111111", "Software")
+        sistema.registrar_usuario(ana)
+        FachadaMatricula(sistema).matricular(ana.id, "A")
+        antes = ConstructorHorarioExportable(esc.periodo).construir()
+
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / "schos.json"
+            AlmacenJSON(ruta).guardar(sistema)
+            recuperado = AlmacenJSON(ruta).cargar()
+
+            periodo = recuperado.periodo
+            despues = ConstructorHorarioExportable(periodo).construir()
+            self.assertEqual(despues.total_bloques, antes.total_bloques)
+            self.assertEqual(
+                [(p.codigo, p.bloques) for p in despues.paralelos],
+                [(p.codigo, p.bloques) for p in antes.paralelos],
+            )
+            self.assertEqual(
+                GestorHorarios(periodo, recuperado.aulas).validar_planificacion(), [])
+
+            paralelo_a = periodo.buscar_paralelo("A")
+            self.assertEqual(paralelo_a.numero_estudiantes, 1)
+            ana_recuperada = recuperado.usuarios[ana.id]
+            self.assertEqual(len(ana_recuperada.matriculas), 1)
+            self.assertEqual(ConsultaHorarios(periodo).por_estudiante(ana_recuperada).contar_bloques(), 3)
+            for docente_id in (1, 2):
+                self.assertEqual(len(recuperado.usuarios[docente_id].asignaciones), 2)
+
+            servicio_exportacion = ServicioExportacion(
+                _Proveedor(periodo), exportadores_por_defecto())
+            for formato in ("pdf", "png"):
+                archivo = servicio_exportacion.exportar(formato, Path(carpeta) / "horario")
+                self.assertTrue(archivo.exists() and archivo.stat().st_size > 0, formato)
+
+    def test_un_fallo_de_generacion_conserva_el_plan_aceptado_antes(self):
+        esc = crear_escenario_generador()
+        servicio = ServicioGeneracion(esc.sistema, esc.candidatos_docente)
+        servicio.generar()
+        servicio.aceptar()
+        antes = instantanea(esc)
+        resultado = servicio.generar()
+        self.assertFalse(resultado.exito)           # todos los paralelos ya están planificados
+        self.assertEqual(resultado.paralelos_omitidos, ("A", "B"))
+        self.assertEqual(instantanea(esc), antes)
+
+
+class _Proveedor:
+    def __init__(self, periodo):
+        self._periodo = periodo
+
+    def obtener(self):
+        return ConstructorHorarioExportable(self._periodo).construir()
 
 
 if __name__ == "__main__":
