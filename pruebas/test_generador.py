@@ -263,5 +263,43 @@ class TestFalloSeguro(unittest.TestCase):
         with self.assertRaises(ValueError):
             GeneradorHorarios(None, [], {})
 
+class TestHeuristicaDeHuecos(unittest.TestCase):
+    def _escenario_con_lunes_limitado(self):
+        """Dra. Mora solo puede el lunes de 11 a 13 y el Ing. Ruiz de 7 a 9; el martes ambos 7-13."""
+        esc = crear_escenario_generador((("A", "MATUTINA"),))
+        for docente, (inicio, fin) in ((esc.docentes[1], (11, 13)), (esc.docentes[2], (7, 9))):
+            docente._disponibilidades.clear()
+            docente.agregar_disponibilidad("LUNES", T(inicio), T(fin))
+            docente.agregar_disponibilidad("MARTES", T(7), T(13))
+        return esc
+
+    def test_la_heuristica_reduce_huecos_frente_al_orden_natural(self):
+        esc = self._escenario_con_lunes_limitado()
+        natural = generador(esc, minimizar_huecos=False).generar()
+        compacto = generador(esc).generar()
+        self.assertTrue(natural.exito and compacto.exito)
+        self.assertEqual(natural.propuesta.huecos_minutos, 120)
+        self.assertEqual(compacto.propuesta.huecos_minutos, 0)
+
+    def test_la_propuesta_compacta_sigue_siendo_valida_y_completa(self):
+        esc = self._escenario_con_lunes_limitado()
+        propuesta = generador(esc).generar().propuesta
+        self.assertEqual(sum(b.duracion for b in propuesta.bloques), 6 * 60)
+        self.assertEqual(len(propuesta.docentes_por_asignacion()), 2)
+
+    def test_el_motivo_explica_que_es_una_heuristica(self):
+        compacto = generador(crear_escenario_generador()).generar()
+        natural = generador(crear_escenario_generador(), minimizar_huecos=False).generar()
+        self.assertIn("heurística", compacto.motivo)
+        self.assertIn("no una prueba", compacto.motivo)
+        self.assertNotIn("heurística", natural.motivo)
+
+    def test_en_el_escenario_base_el_horario_queda_compacto(self):
+        self.assertEqual(generador(crear_escenario_generador()).generar().propuesta.huecos_minutos, 0)
+
+    def test_minimizar_huecos_debe_ser_booleano(self):
+        with self.assertRaises(ValueError):
+            ConfiguracionGenerador(minimizar_huecos="si")
+
 if __name__ == "__main__":
     unittest.main()
