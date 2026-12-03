@@ -68,6 +68,10 @@ En Tkinter, abre **Exportar horarios** y elige PDF o PNG. En consola, selecciona
 ## Estructura
 
 - `interfaz_tkinter.py`: interfaz gráfica con planificación, propuesta de generación, matrícula y exportación.
+- `tema_schos.py`: colores, tipografías y componentes base del tema (botones, campos, tablas).
+- `componentes_schos.py`: barra lateral, barra superior, tarjetas estadísticas y banner.
+- `iconos_schos.py`: iconos dibujados con Pillow (sin archivos externos).
+- `dialogos_schos.py`: ventanas emergentes con el mismo estilo visual.
 - `main.py` y `menu_*.py`: alternativa de consola para los flujos manuales.
 - `modelos/`: entidades academicas, personas, aulas, horarios y matriculas.
 - `servicios/`: validacion, generacion, matricula, persistencia y exportacion.
