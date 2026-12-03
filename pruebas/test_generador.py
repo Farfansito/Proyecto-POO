@@ -14,6 +14,14 @@ from servicios.propuesta_horario import (
     minutos_de_huecos,
 )
 
+from servicios.gestor_horarios import GestorHorarios
+from servicios.generador_horarios import (
+    ConfiguracionGenerador,
+    GeneradorHorarios,
+    dividir_en_bloques,
+    tareas_de_paralelo,
+)
+
 
 def bloque(paralelo="A", asignatura="POO-101", docente=1, dia="LUNES",
            inicio=T(7), fin=T(9), aula="T-101", tipo="TEORIA"):
@@ -118,6 +126,142 @@ class TestDemanda(unittest.TestCase):
             with self.subTest(kwargs), self.assertRaises(ValueError):
                 ConfiguracionGenerador(**kwargs)
 
+def instantanea(esc):
+    """Estado observable del sistema, para comprobar que generar no cambia nada."""
+    return {
+        "reservas": {a.codigo_aula: [h.id_horario for h in a.reservas] for a in esc.aulas},
+        "paralelos": {p.codigo: len(p.asignaciones) for p in esc.periodo.paralelos},
+        "docentes": {d.id: len(d.asignaciones) for d in esc.docentes.values()},
+        "ids": dict(esc.sistema.siguientes_ids),
+    }
+
+
+def generador(esc, **config):
+    return GeneradorHorarios(
+        esc.periodo, esc.aulas, esc.candidatos_docente,
+        configuracion=ConfiguracionGenerador(**config) if config else None,
+    )
+
+
+class TestGeneracionValida(unittest.TestCase):
+    def setUp(self):
+        self.esc = crear_escenario_generador()
+
+    def test_genera_propuesta_completa_para_todos_los_paralelos(self):
+        resultado = generador(self.esc).generar()
+        self.assertTrue(resultado.exito, resultado.motivo)
+        for codigo in ("A", "B"):
+            minutos = {}
+            for b in resultado.propuesta.bloques_de(codigo):
+                clave = (b.codigo_asignatura, b.tipo_sesion)
+                minutos[clave] = minutos.get(clave, 0) + b.duracion
+            self.assertEqual(minutos, {
+                ("POO-101", "TEORIA"): 120,
+                ("POO-101", "PRACTICA"): 120,
+                ("BD-101", "TEORIA"): 120,
+            })
+
+    def test_la_ejecucion_es_reproducible(self):
+        primera = generador(self.esc).generar().propuesta
+        segunda = generador(self.esc).generar().propuesta
+        self.assertEqual(primera, segunda)
+
+    def test_no_hay_cruces_de_docente_aula_ni_paralelo(self):
+        bloques = generador(self.esc).generar().propuesta.bloques
+        for i, a in enumerate(bloques):
+            for b in bloques[i + 1:]:
+                if a.dia != b.dia or not (a.hora_inicio < b.hora_fin and b.hora_inicio < a.hora_fin):
+                    continue
+                self.assertNotEqual(a.id_docente, b.id_docente)
+                self.assertNotEqual(a.codigo_aula, b.codigo_aula)
+                self.assertNotEqual(a.codigo_paralelo, b.codigo_paralelo)
+
+    def test_respeta_jornada_aforo_equipos_y_docente_habilitado(self):
+        bloques = generador(self.esc).generar().propuesta.bloques
+        for b in bloques:
+            self.assertGreaterEqual(b.hora_inicio, T(7))
+            self.assertLessEqual(b.hora_fin, T(13))
+            self.assertNotIn(b.codigo_aula, ("T-102", "T-103", "LAB-2")
+                             if b.codigo_asignatura == "POO-101" else ("T-102",))
+            self.assertIn(b.id_docente, (1, 2))
+            if b.tipo_sesion == "PRACTICA":
+                self.assertEqual(b.codigo_aula, "LAB-1")
+
+    def test_generar_no_modifica_el_sistema(self):
+        antes = instantanea(self.esc)
+        self.assertTrue(generador(self.esc).generar().exito)
+        self.assertEqual(instantanea(self.esc), antes)
+
+    def test_respeta_el_horario_vigente_de_otros_paralelos(self):
+        esc = crear_escenario_generador((("A", "MATUTINA"), ("B", "MATUTINA")))
+        gestor = GestorHorarios(esc.periodo, esc.sistema.aulas)
+        asignacion = gestor.crear_asignacion(
+            esc.sistema.nuevo_id("asignacion"), esc.docentes[2],
+            esc.paralelos["A"].nivel.buscar_asignatura("BD-101"), esc.paralelos["A"])
+        gestor.crear_horario(esc.sistema.nuevo_id("horario"), asignacion, "LUNES", T(7), T(9),
+                             esc.sistema.aulas["T-101"], "TEORIA")
+        resultado = generador(esc).generar()
+        self.assertTrue(resultado.exito, resultado.motivo)
+        self.assertEqual(resultado.paralelos_omitidos, ("A",))
+        self.assertEqual(resultado.propuesta.bloques_de("A"), ())
+        for b in resultado.propuesta.bloques:
+            if b.dia == "LUNES" and b.hora_inicio < T(9):
+                self.assertNotEqual(b.codigo_aula, "T-101")
+                self.assertNotEqual(b.id_docente, 2)
+
+
+class TestFalloSeguro(unittest.TestCase):
+    def test_sin_disponibilidad_informa_el_motivo_y_no_cambia_nada(self):
+        esc = crear_escenario_generador()
+        esc.docentes[1]._disponibilidades.clear()
+        antes = instantanea(esc)
+        resultado = generador(esc).generar()
+        self.assertFalse(resultado.exito)
+        self.assertIsNone(resultado.propuesta)
+        self.assertIn("POO-101", resultado.motivo)
+        self.assertIn("no está disponible", resultado.motivo)
+        self.assertEqual(instantanea(esc), antes)
+
+    def test_sin_laboratorio_con_pc_no_hay_propuesta(self):
+        esc = crear_escenario_generador()
+        del esc.sistema.aulas["LAB-1"]
+        resultado = generador(esc).generar()
+        self.assertFalse(resultado.exito)
+        self.assertIn("PRACTICA", resultado.motivo)
+
+    def test_limite_de_busqueda_se_informa(self):
+        esc = crear_escenario_generador()
+        resultado = generador(esc, limite_nodos=2).generar()
+        self.assertFalse(resultado.exito)
+        self.assertTrue(resultado.limite_alcanzado)
+        self.assertIn("límite de búsqueda", resultado.motivo)
+
+    def test_docente_sin_horas_suficientes(self):
+        esc = crear_escenario_generador()
+        esc.docentes[1].max_horas_semanales = 5   # dos paralelos de POO necesitan 8
+        resultado = generador(esc).generar()
+        self.assertFalse(resultado.exito)
+        self.assertIn("máximo semanal", resultado.motivo)
+
+    def test_falta_matriz_de_candidatos(self):
+        esc = crear_escenario_generador()
+        esc.candidatos_docente["BD-101"] = ()
+        resultado = generador(esc).generar()
+        self.assertFalse(resultado.exito)
+        self.assertIn("BD-101", resultado.motivo)
+
+    def test_periodo_cerrado(self):
+        esc = crear_escenario_generador()
+        esc.periodo.cerrar_periodo()
+        self.assertIn("ABIERTO", generador(esc).generar().motivo)
+
+    def test_periodo_sin_paralelos(self):
+        esc = crear_escenario_generador(())
+        self.assertFalse(generador(esc).generar().exito)
+
+    def test_el_generador_rechaza_periodo_nulo(self):
+        with self.assertRaises(ValueError):
+            GeneradorHorarios(None, [], {})
 
 if __name__ == "__main__":
     unittest.main()
