@@ -402,8 +402,9 @@ class TestMenuExportacion(BaseExportacion):
 
     def test_main_opcion_7_sin_horario(self):
         salida = io.StringIO()
-        with patch("builtins.input", side_effect=["7", "1", "0", "0"]), redirect_stdout(salida):
-            programa.main()
+        with tempfile.TemporaryDirectory() as carpeta:
+            with patch("builtins.input", side_effect=["7", "1", "0", "0"]), redirect_stdout(salida):
+                programa.main(pathlib.Path(carpeta) / "schos.json")
         self.assertIn("7. Exportar horarios (PDF / PNG)", salida.getvalue())
         self.assertIn("No se puede exportar", salida.getvalue())
 

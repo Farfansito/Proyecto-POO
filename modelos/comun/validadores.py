@@ -40,8 +40,20 @@ class TextoNoVacio(Validador):
 
 class CorreoBasico(TextoNoVacio):
     def _es_valido(self, valor):
-        # SUPUESTO: la 3.ª condición de la captura estaba cortada; aquí se rechazan los espacios.
-        return super()._es_valido(valor) and "@" in valor and " " not in valor.strip()
+        if not super()._es_valido(valor):
+            return False
+        correo = valor.strip()
+        if any(caracter.isspace() for caracter in correo) or correo.count("@") != 1:
+            return False
+        usuario, dominio = correo.split("@")
+        return (
+            bool(usuario)
+            and bool(dominio)
+            and "." in dominio
+            and not dominio.startswith(".")
+            and not dominio.endswith(".")
+            and ".." not in correo
+        )
 
 
 class CedulaDiezDigitos(TextoNoVacio):

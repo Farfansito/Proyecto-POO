@@ -2,6 +2,7 @@
 import ast
 import io
 import pathlib
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from datetime import time
@@ -279,21 +280,23 @@ class TestMenuYMain(unittest.TestCase):
         self.assertEqual(sistema.aulas, {})
 
     def test_main_opcion_2_registra_aulas_y_resumen_las_cuenta(self):
-        entradas = ["2"] + ENTRADAS_CUATRO_TIPOS + ["0", "5", "0"]
+        entradas = ["2", "3"] + ENTRADAS_CUATRO_TIPOS + ["0", "0", "5", "0"]
         salida = io.StringIO()
-        with patch("builtins.input", side_effect=entradas), redirect_stdout(salida):
-            programa.main()
+        with tempfile.TemporaryDirectory() as carpeta:
+            with patch("builtins.input", side_effect=entradas), redirect_stdout(salida):
+                programa.main(pathlib.Path(carpeta) / "schos.json")
         self.assertIn("Aulas: 4", salida.getvalue())
 
     def test_main_conserva_opciones_existentes(self):
         entradas = ["1", "4", "1", "Nivel uno", "0", "5", "3", "0"]
         salida = io.StringIO()
-        with patch("builtins.input", side_effect=entradas), redirect_stdout(salida):
-            programa.main()
+        with tempfile.TemporaryDirectory() as carpeta:
+            with patch("builtins.input", side_effect=entradas), redirect_stdout(salida):
+                programa.main(pathlib.Path(carpeta) / "schos.json")
         texto = salida.getvalue()
         self.assertIn("Nivel registrado correctamente.", texto)
         self.assertIn("Niveles: 1", texto)
-        self.assertIn("todavía está pendiente", texto)
+        self.assertIn("Primero debes crear un periodo académico.", texto)
 
 
 if __name__ == "__main__":

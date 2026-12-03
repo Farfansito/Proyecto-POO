@@ -286,6 +286,10 @@ class AlmacenJSON:
             "niveles": niveles,
             "periodo": periodo,
             "matriculas": matriculas,
+            "candidatos_docente": {
+                codigo: list(ids)
+                for codigo, ids in sistema.candidatos_docente.items()
+            },
             "siguientes_ids": dict(sistema.siguientes_ids),
         }
 
@@ -313,6 +317,17 @@ class AlmacenJSON:
             datos["periodo"], dict
         ):
             raise ValueError("El campo 'periodo' debe ser un objeto o null.")
+
+        matriz = datos.get("candidatos_docente", {})
+        if not isinstance(matriz, dict):
+            raise ValueError("El campo candidatos_docente debe ser un objeto JSON.")
+        for codigo, ids in matriz.items():
+            if not isinstance(codigo, str) or not codigo.strip():
+                raise ValueError("Cada clave de candidatos_docente debe ser un código válido.")
+            if not isinstance(ids, list) or any(type(identificador) is not int or identificador <= 0 for identificador in ids):
+                raise ValueError(f"La lista de candidatos de {codigo!r} debe contener IDs positivos.")
+            if len(ids) != len(set(ids)):
+                raise ValueError(f"La lista de candidatos de {codigo!r} repite docentes.")
 
         contadores = datos.get("siguientes_ids")
 
@@ -422,6 +437,9 @@ class AlmacenJSON:
                     raise ValueError(
                         f"Asignatura referenciada no existe: {codigo!r}."
                     ) from error
+
+        for codigo, ids in datos.get("candidatos_docente", {}).items():
+            sistema.establecer_candidatos_docente(codigo, ids)
 
         matriculas = datos["matriculas"]
         periodo_datos = datos["periodo"]

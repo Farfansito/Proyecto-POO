@@ -24,6 +24,7 @@ from servicios.exportadores import exportadores_por_defecto
 from servicios.datos_horario import HorarioDelSistema
 from servicios.fachada_matricula import FachadaMatricula
 from servicios.gestor_horarios import GestorHorarios
+from servicios.servicio_generacion import ServicioGeneracion
 from servicios.registro_aulas import ServicioRegistroAulas
 from servicios.renderizador_horario import nombre_dia, nombre_sesion
 
@@ -48,13 +49,14 @@ PALETA = {
 class SCHOSApp(tk.Tk):
     """Ventana principal y flujo de interacción de SCHOS."""
 
-    def __init__(self):
+    def __init__(self, ruta_datos=None):
         super().__init__()
         self.title("SCHOS · Gestión académica")
         self.geometry("1360x860")
         self.minsize(1120, 720)
         self.configure(bg=PALETA["fondo"])
-        ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
+        if ruta_datos is None:
+            ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
         self.almacen = AlmacenJSON(ruta_datos)
         try:
             self.sistema = self.almacen.cargar()
@@ -643,8 +645,216 @@ class SCHOSApp(tk.Tk):
                 for horario in asignacion.horarios:
                     tabla.insert("", "end", values=(asignacion.asignatura.nombre, asignacion.docente.nombre, paralelo.codigo, horario.dia, f"{horario.hora_inicio:%H:%M}–{horario.hora_fin:%H:%M}", horario.aula.codigo_aula, horario.tipo_sesion))
         ttk.Button(agenda, text="Validar planificación", style="Secondary.TButton", command=lambda: self._validar_plan(gestor)).pack(anchor="w", pady=(10, 0))
-        aviso = self._tarjeta(self.contenido, "Generación automática", "La integración del generador se añadirá cuando Richard termine su parte. Mientras tanto, puedes crear los bloques desde el formulario.", grid={"row": 3, "column": 0, "sticky": "ew", "pady": (12, 0)})
-        tk.Label(aviso, text="EN INTEGRACIÓN", bg=PALETA["azul_claro"], fg=PALETA["azul"], font=("Segoe UI Semibold", 8), padx=9, pady=5).pack(anchor="w")
+        self._crear_panel_generacion(self.contenido, paralelos, docentes)
+
+    def _crear_panel_generacion(self, parent, paralelos, docentes):
+        asignaturas = {
+            asignatura.codigo: asignatura
+            for paralelo in paralelos
+            for asignatura in paralelo.nivel.obtener_asignaturas()
+        }
+        aviso = self._tarjeta(
+            parent,
+            "Generación automática",
+            "Define los docentes habilitados por asignatura. La propuesta se puede revisar antes de aplicarla.",
+            grid={"row": 3, "column": 0, "sticky": "ew", "pady": (12, 0)},
+        )
+        if not asignaturas:
+            ttk.Label(
+                aviso,
+                text="No hay asignaturas asociadas a los paralelos del periodo.",
+                style="CardMuted.TLabel",
+            ).pack(anchor="w", pady=(8, 0))
+            return
+
+        valores = [f"{a.codigo} · {a.nombre}" for a in sorted(asignaturas.values(), key=lambda a: (a.nombre.casefold(), a.codigo))]
+        _, materia_sel, control_materia = self._campo(aviso, "Asignatura", valores=valores)
+        ttk.Label(
+            aviso,
+            text="Selecciona uno o más docentes compatibles. Esta lista se guarda en el JSON del sistema.",
+            style="CardMuted.TLabel",
+            wraplength=850,
+        ).pack(anchor="w", pady=(3, 5))
+
+        marco_lista = ttk.Frame(aviso, style="Card.TFrame")
+        marco_lista.pack(fill="x", pady=(4, 8))
+        docentes = sorted(docentes, key=lambda d: d.id)
+        lista = tk.Listbox(
+            marco_lista,
+            selectmode=tk.MULTIPLE,
+            exportselection=False,
+            height=min(max(len(docentes), 3), 7),
+            bg=PALETA["blanco"],
+            fg=PALETA["tinta"],
+            selectbackground=PALETA["azul"],
+            selectforeground="white",
+            relief="flat",
+            highlightthickness=1,
+            highlightbackground=PALETA["borde"],
+            font=("Segoe UI", 9),
+        )
+        lista.pack(side="left", fill="x", expand=True)
+        scroll_lista = ttk.Scrollbar(marco_lista, orient="vertical", command=lista.yview)
+        scroll_lista.pack(side="right", fill="y")
+        lista.configure(yscrollcommand=scroll_lista.set)
+        for docente in docentes:
+            lista.insert("end", f"ID {docente.id} · {docente.nombre} · {docente.especialidad}")
+
+        estado_matriz = tk.StringVar(value="")
+        ttk.Label(aviso, textvariable=estado_matriz, style="CardMuted.TLabel").pack(anchor="w", pady=(0, 8))
+
+        def actualizar_seleccion(*_):
+            lista.selection_clear(0, "end")
+            codigo = materia_sel.get().split(" · ", 1)[0]
+            for indice, docente in enumerate(docentes):
+                if docente.id in self.sistema.candidatos_docente.get(codigo, ()):
+                    lista.selection_set(indice)
+            cantidad = len(self.sistema.candidatos_docente.get(codigo, ()))
+            estado_matriz.set(f"{cantidad} docente(s) habilitado(s) para esta asignatura.")
+
+        control_materia.bind("<<ComboboxSelected>>", actualizar_seleccion)
+        actualizar_seleccion()
+
+        acciones = ttk.Frame(aviso, style="Card.TFrame")
+        acciones.pack(fill="x", pady=(4, 0))
+
+        def guardar_candidatos():
+            codigo = materia_sel.get().split(" · ", 1)[0]
+            if codigo not in asignaturas:
+                raise ValueError("Selecciona una asignatura.")
+            ids = [docentes[indice].id for indice in lista.curselection()]
+            self.sistema.establecer_candidatos_docente(codigo, ids)
+
+        ttk.Button(
+            acciones,
+            text="Guardar docentes compatibles",
+            style="Secondary.TButton",
+            command=lambda: self._completar(guardar_candidatos),
+        ).pack(side="left", padx=(0, 8))
+        ttk.Button(
+            acciones,
+            text="Generar propuesta",
+            style="Primary.TButton",
+            command=self._generar_horario,
+            state="normal" if docentes else "disabled",
+        ).pack(side="left")
+
+    def _generar_horario(self):
+        try:
+            por_id = {
+                usuario.id: usuario
+                for usuario in self.sistema.usuarios.values()
+                if isinstance(usuario, Docente)
+            }
+            candidatos = {
+                codigo: tuple(por_id[identificador] for identificador in ids)
+                for codigo, ids in self.sistema.candidatos_docente.items()
+            }
+            self.servicio_generacion = ServicioGeneracion(self.sistema, candidatos)
+            resultado = self.servicio_generacion.generar()
+        except (ValueError, KeyError, TypeError) as error:
+            messagebox.showerror("No se pudo generar", str(error), parent=self)
+            return
+
+        if not resultado.exito:
+            self.servicio_generacion = None
+            detalle = resultado.motivo
+            if resultado.paralelos_omitidos:
+                detalle += "\n\nSe conservaron los paralelos ya asignados: " + ", ".join(resultado.paralelos_omitidos) + "."
+            messagebox.showwarning("No hay propuesta completa", detalle, parent=self)
+            return
+        self._mostrar_propuesta_generacion(resultado)
+
+    def _mostrar_propuesta_generacion(self, resultado):
+        propuesta = resultado.propuesta
+        ventana = tk.Toplevel(self)
+        ventana.title("Revisar propuesta de horario")
+        ventana.geometry("1000x560")
+        ventana.minsize(820, 420)
+        ventana.transient(self)
+        ventana.grab_set()
+        cuerpo = ttk.Frame(ventana, padding=18)
+        cuerpo.pack(fill="both", expand=True)
+        ttk.Label(cuerpo, text=resultado.motivo, wraplength=940, style="CardTitle.TLabel").pack(anchor="w", pady=(0, 12))
+        if resultado.paralelos_omitidos:
+            ttk.Label(
+                cuerpo,
+                text="Se mantienen sin cambios los paralelos ya asignados: " + ", ".join(resultado.paralelos_omitidos) + ".",
+                style="CardMuted.TLabel",
+            ).pack(anchor="w", pady=(0, 8))
+
+        columnas = ("paralelo", "asignatura", "docente", "dia", "hora", "aula", "sesion")
+        tabla = ttk.Treeview(cuerpo, columns=columnas, show="headings", height=14)
+        titulos = ("Paralelo", "Asignatura", "Docente", "Día", "Horario", "Aula", "Sesión")
+        anchos = (85, 220, 160, 105, 115, 95, 95)
+        for columna, titulo, ancho in zip(columnas, titulos, anchos):
+            tabla.heading(columna, text=titulo)
+            tabla.column(columna, width=ancho, minwidth=70, anchor="w")
+        scroll = ttk.Scrollbar(cuerpo, orient="vertical", command=tabla.yview)
+        tabla.configure(yscrollcommand=scroll.set)
+        tabla.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        paralelos = {p.codigo: p for p in self.sistema.periodo.paralelos}
+        docentes = {
+            d.id: d for d in self.sistema.usuarios.values() if isinstance(d, Docente)
+        }
+        for bloque in propuesta.bloques:
+            asignatura = self.sistema.asignaturas[bloque.codigo_asignatura]
+            docente = docentes[bloque.id_docente]
+            tabla.insert(
+                "",
+                "end",
+                values=(
+                    bloque.codigo_paralelo,
+                    asignatura.nombre,
+                    docente.nombre,
+                    bloque.dia,
+                    f"{bloque.hora_inicio:%H:%M}-{bloque.hora_fin:%H:%M}",
+                    bloque.codigo_aula,
+                    bloque.tipo_sesion,
+                ),
+            )
+
+        botones = ttk.Frame(cuerpo)
+        botones.pack(side="bottom", fill="x", pady=(12, 0))
+
+        def descartar():
+            self.servicio_generacion.descartar()
+            self.servicio_generacion = None
+            ventana.destroy()
+
+        def aceptar():
+            try:
+                creadas = self.servicio_generacion.aceptar()
+            except (ValueError, KeyError, TypeError) as error:
+                messagebox.showerror("No se pudo aplicar la propuesta", str(error), parent=ventana)
+                return
+            self.servicio_generacion = None
+            ventana.destroy()
+            self.mostrar_pagina("Planificación")
+            try:
+                self.almacen.guardar(self.sistema)
+            except (OSError, ValueError) as error:
+                self.estado.set("Horario aplicado; falta guardar")
+                self.estado_lbl.configure(fg=PALETA["ambar"])
+                messagebox.showwarning(
+                    "Horario aplicado en memoria",
+                    f"Se crearon {len(creadas)} asignaciones, pero no se pudo guardar el JSON: {error}\nUsa Guardar cambios para volver a intentarlo.",
+                    parent=self,
+                )
+                return
+            self.estado.set("Horario generado y guardado")
+            self.estado_lbl.configure(fg=PALETA["verde"])
+            messagebox.showinfo(
+                "Horario generado",
+                f"Propuesta aceptada: {len(creadas)} asignacion(es) creada(s) y guardada(s).",
+                parent=self,
+            )
+
+        ttk.Button(botones, text="Descartar", style="Secondary.TButton", command=descartar).pack(side="right", padx=(8, 0))
+        ttk.Button(botones, text="Aceptar y guardar", style="Primary.TButton", command=aceptar).pack(side="right")
+        ventana.protocol("WM_DELETE_WINDOW", descartar)
 
     def _validar_plan(self, gestor):
         observaciones = gestor.validar_planificacion()
