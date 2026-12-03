@@ -1,7 +1,12 @@
 """Pruebas del generador automático de horarios)."""
 import unittest
 from datetime import time as T
-
+from datos.escenario_generador_demo import crear_escenario_generador
+from servicios.generador_horarios import (
+    ConfiguracionGenerador,
+    dividir_en_bloques,
+    tareas_de_paralelo,
+)
 from servicios.propuesta_horario import (
     BloquePropuesto,
     PropuestaHorario,
@@ -60,6 +65,58 @@ class TestPropuestaHorario(unittest.TestCase):
         self.assertTrue(ok.exito)
         self.assertFalse(fallo.exito)
         self.assertTrue(fallo.limite_alcanzado)
+
+class TestEscenarioDemo(unittest.TestCase):
+    def test_escenario_tiene_paralelos_sin_planificar_y_candidatos(self):
+        esc = crear_escenario_generador()
+        self.assertEqual(sorted(esc.paralelos), ["A", "B"])
+        self.assertTrue(all(not p.asignaciones for p in esc.paralelos.values()))
+        self.assertEqual({d.id for d in esc.candidatos_docente["POO-101"]}, {1, 3})
+        self.assertEqual({d.id for d in esc.candidatos_docente["BD-101"]}, {2})
+        self.assertEqual(len(esc.aulas), 7)
+        self.assertEqual(esc.periodo.estado, "ABIERTO")
+
+    def test_escenario_acepta_otros_paralelos(self):
+        esc = crear_escenario_generador((("N", "NOCTURNA"),))
+        self.assertEqual(esc.paralelos["N"].jornada, "NOCTURNA")
+
+class TestDemanda(unittest.TestCase):
+    def test_horas_se_reparten_en_bloques(self):
+        self.assertEqual(dividir_en_bloques(2, 120), [120])
+        self.assertEqual(dividir_en_bloques(3, 120), [120, 60])
+        self.assertEqual(dividir_en_bloques(4, 120), [120, 120])
+        self.assertEqual(dividir_en_bloques(0, 120), [])
+        self.assertEqual(dividir_en_bloques(2, 60), [60, 60])
+
+    def test_tareas_cubren_todas_las_horas_del_nivel(self):
+        esc = crear_escenario_generador()
+        tareas = tareas_de_paralelo(esc.paralelos["A"], 120)
+        resumen = sorted((t.asignatura.codigo, t.tipo_sesion, t.minutos) for t in tareas)
+        self.assertEqual(resumen, [
+            ("BD-101", "TEORIA", 120),
+            ("POO-101", "PRACTICA", 120),
+            ("POO-101", "TEORIA", 120),
+        ])
+
+    def test_tareas_con_bloques_cortos(self):
+        esc = crear_escenario_generador()
+        tareas = tareas_de_paralelo(esc.paralelos["A"], 60)
+        self.assertEqual(sum(t.minutos for t in tareas), 6 * 60)
+        self.assertEqual(len(tareas), 6)
+
+    def test_configuracion_valida_y_rechazos(self):
+        self.assertEqual(ConfiguracionGenerador().duracion_bloque_min, 120)
+        casos = [
+            {"duracion_bloque_min": 0},
+            {"paso_min": 45},
+            {"paso_min": 60, "duracion_bloque_min": 90},
+            {"limite_nodos": -1},
+            {"limite_segundos": 0},
+            {"paso_min": True},
+        ]
+        for kwargs in casos:
+            with self.subTest(kwargs), self.assertRaises(ValueError):
+                ConfiguracionGenerador(**kwargs)
 
 
 if __name__ == "__main__":
