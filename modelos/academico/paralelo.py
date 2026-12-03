@@ -71,6 +71,13 @@ class Paralelo:
             raise ValueError("La asignatura ya está asignada a este paralelo")
         self._asignaciones.append(asignacion)
 
+    def quitar_asignacion(self, asignacion):
+        for indice, existente in enumerate(self._asignaciones):
+            if existente is asignacion:
+                del self._asignaciones[indice]
+                return
+        raise ValueError("La asignación no pertenece a este paralelo")
+
     @property
     def asignaciones(self):
         return self._asignaciones.copy()
