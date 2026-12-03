@@ -1,4 +1,5 @@
 from modelos.aulas.aula import Aula
+from modelos.aulas.equipos import GRABACION
 
 
 class SalaSustentacion(Aula):
@@ -8,3 +9,7 @@ class SalaSustentacion(Aula):
 
     def tipo(self) -> str:
         return "SUSTENTACION"
+
+    def equipos_disponibles(self) -> frozenset[str]:
+        base = super().equipos_disponibles()
+        return base | {GRABACION} if self.tiene_grabacion else base

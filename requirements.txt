@@ -1,0 +1,6 @@
+# Dependencias de SCHOS (instalar con: pip install -r requirements.txt)
+reportlab>=4.0   # exportación del horario a PDF
+pillow>=10.1     # exportación del horario a PNG
+
+# Opcional, solo para que las pruebas lean el texto del PDF exportado:
+# pypdf>=4.0

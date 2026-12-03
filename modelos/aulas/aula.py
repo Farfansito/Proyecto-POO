@@ -2,6 +2,9 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
+from configuracion import JORNADAS
+from modelos.aulas.equipos import PROYECTOR
+
 if TYPE_CHECKING:
     from modelos.horarios.horario import Horario
 
@@ -19,6 +22,7 @@ class Aula(ABC):
         self.piso = self._validar_piso(piso)
         self.tiene_proyector = self._validar_bool(tiene_proyector, "tiene_proyector")
         self._reservas: list[Horario] = []
+        self._jornadas_habilitadas = frozenset(JORNADAS)
 
     @staticmethod
     def _validar_codigo(codigo) -> str:
@@ -57,6 +61,40 @@ class Aula(ABC):
     def admite(self, tipo_sesion: str) -> bool:
         """TEORIA solo para AulaTeorica; PRACTICA solo para Laboratorio."""
         return False
+
+    def verificar_equipamiento(self) -> bool:
+        """Parte del contrato común: sin equipamiento exigible, se cumple por defecto.
+
+        Laboratorio lo redefine. Así quien consume un Aula no necesita
+        preguntar de qué subtipo es.
+        """
+        return True
+
+    def equipos_disponibles(self) -> frozenset[str]:
+        """Equipos con los que cuenta el aula, ya normalizados.
+
+        Cada subtipo amplía el conjunto con su equipo propio; así quien
+        valida requisitos no necesita conocer el subtipo del aula.
+        """
+        return frozenset({PROYECTOR}) if self.tiene_proyector else frozenset()
+
+    @property
+    def jornadas_habilitadas(self) -> frozenset[str]:
+        return self._jornadas_habilitadas
+
+    def habilitar_jornadas(self, *jornadas: str) -> None:
+        """Define en qué jornadas se puede usar el aula (por defecto, todas)."""
+        nuevas = set()
+        for jornada in jornadas:
+            if not isinstance(jornada, str) or jornada.strip().upper() not in JORNADAS:
+                raise ValueError(f"jornada inválida: {jornada!r}. Permitidas: {', '.join(JORNADAS)}.")
+            nuevas.add(jornada.strip().upper())
+        if not nuevas:
+            raise ValueError("el aula debe estar habilitada al menos en una jornada")
+        self._jornadas_habilitadas = frozenset(nuevas)
+
+    def habilitada_para(self, jornada: str) -> bool:
+        return str(jornada).strip().upper() in self._jornadas_habilitadas
 
     def verificar_disponibilidad(self, horario: Horario, ignorar: Horario | None = None) -> bool:
         """True si no se cruza con ninguna reserva (mismo día y horas solapadas).
