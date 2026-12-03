@@ -1,6 +1,7 @@
 """Pruebas del generador automático de horarios)."""
 import unittest
 from datetime import time as T
+from datos.escenario_generador_demo import crear_escenario_generador
 
 from servicios.propuesta_horario import (
     BloquePropuesto,
@@ -60,6 +61,20 @@ class TestPropuestaHorario(unittest.TestCase):
         self.assertTrue(ok.exito)
         self.assertFalse(fallo.exito)
         self.assertTrue(fallo.limite_alcanzado)
+
+class TestEscenarioDemo(unittest.TestCase):
+    def test_escenario_tiene_paralelos_sin_planificar_y_candidatos(self):
+        esc = crear_escenario_generador()
+        self.assertEqual(sorted(esc.paralelos), ["A", "B"])
+        self.assertTrue(all(not p.asignaciones for p in esc.paralelos.values()))
+        self.assertEqual({d.id for d in esc.candidatos_docente["POO-101"]}, {1, 3})
+        self.assertEqual({d.id for d in esc.candidatos_docente["BD-101"]}, {2})
+        self.assertEqual(len(esc.aulas), 7)
+        self.assertEqual(esc.periodo.estado, "ABIERTO")
+
+    def test_escenario_acepta_otros_paralelos(self):
+        esc = crear_escenario_generador((("N", "NOCTURNA"),))
+        self.assertEqual(esc.paralelos["N"].jornada, "NOCTURNA")
 
 
 if __name__ == "__main__":
