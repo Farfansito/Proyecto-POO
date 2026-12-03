@@ -53,13 +53,16 @@ práctica) y `BD-101` (2 de teoría y 0 de práctica). Devuelve diccionarios de
 niveles por número, asignaturas por código y candidatos por código de
 asignatura, usando las clases académicas reales.
 
-La matriz declara `POO-101` compatible con los docentes 1 y 3, y `BD-101` con
-el docente 2. Los IDs corresponden al escenario compartido de demostración; la
-compatibilidad está escrita explícitamente y no se infiere de
-`Docente.especialidad`. La función requiere las instancias reales de `Docente`
-en un mapeo por ID y rechaza candidatos ausentes o con un ID inconsistente.
-Disponibilidad, carga, jornada y aulas siguen siendo restricciones del
-planificador y no se deducen de esta matriz.
+Por defecto, la matriz declara `POO-101` compatible con los docentes 1 y 3, y
+`BD-101` con el docente 2. Los IDs corresponden al escenario compartido de
+demostración; la compatibilidad está escrita explícitamente y no se infiere de
+`Docente.especialidad`. Si cambian los datos, se puede pasar una matriz propia
+como segundo argumento, mapeando cada código de asignatura a una lista o tupla
+ordenada de IDs. Debe incluir todas las asignaturas; una secuencia vacía indica
+que no hay candidatos compatibles. Los códigos se normalizan sin distinguir
+mayúsculas y la función rechaza códigos desconocidos, IDs repetidos o
+inexistentes. Disponibilidad, carga, jornada y aulas siguen siendo restricciones
+del planificador y no se deducen de esta matriz.
 
 ## Clave de los paralelos
 
