@@ -8,9 +8,18 @@ disponibilidad, equipos ni carga máxima de los docentes.
 """
 from __future__ import annotations
 
+import time as reloj
+from collections import Counter
 from dataclasses import dataclass
+from datetime import time
 
-from configuracion import TIPOS_SESION
+from configuracion import DIAS, JORNADAS, TIPOS_SESION
+from modelos.academico.asignacion_academica import AsignacionAcademica
+from modelos.horarios.horario import Horario
+from servicios.contratos import VerificadorBloques
+from servicios.propuesta_horario import BloquePropuesto, PropuestaHorario, ResultadoGeneracion
+from servicios.reglas_bloque import reglas_estandar
+from servicios.validador_bloques import ValidadorBloques
 
 
 @dataclass(frozen=True)
@@ -74,3 +83,302 @@ def tareas_de_paralelo(paralelo, duracion_bloque_min: int) -> list[TareaBloque]:
             for minutos in dividir_en_bloques(asignatura.horas_requeridas(tipo), duracion_bloque_min):
                 tareas.append(TareaBloque(paralelo, asignatura, tipo, minutos))
     return tareas
+
+def _hora(minutos: int) -> time:
+    return time(minutos // 60, minutos % 60)
+
+
+def _minutos(hora: time) -> int:
+    return hora.hour * 60 + hora.minute
+
+
+@dataclass(frozen=True)
+class _Opcion:
+    """Una forma válida de ubicar una tarea: docente, día, hora y aula."""
+
+    docente: object
+    dia: str
+    inicio: int
+    fin: int
+    aula: object
+
+
+@dataclass(frozen=True)
+class _Aplicada:
+    """Lo que se hizo al ubicar una opción, para poder deshacerlo."""
+
+    clave: tuple
+    asignacion: AsignacionAcademica
+    horario: Horario
+    creo_asignacion: bool
+
+
+class _Busqueda:
+    """Búsqueda en profundidad con retroceso (una instancia por ejecución).
+
+    Trabaja con objetos temporales (AsignacionAcademica y Horario que NO se
+    registran en docentes, paralelos ni aulas reales), así que nunca modifica
+    la planificación vigente. Las reglas las decide el verificador de bloques.
+    """
+
+    def __init__(self, periodo, aulas, verificador, configuracion, tareas, candidatos):
+        self._periodo = periodo
+        self._aulas = aulas
+        self._verificador = verificador
+        self._config = configuracion
+        self._tareas = tareas
+        self._candidatos = candidatos
+        self._vigentes = [a for p in periodo.paralelos for a in p.asignaciones]
+        self._asignaciones: dict[tuple, AsignacionAcademica] = {}
+        self._carga_extra: dict[int, int] = {}
+        self._ocupacion: dict[str, list[Horario]] = {}
+        self._ids = iter(range(1, 10**9))
+        self.nodos = 0
+        self.limite_alcanzado = False
+        self._bloqueo = (-1, None, Counter())
+
+    # ---- estado temporal -------------------------------------------------
+    def _aplicar(self, tarea: TareaBloque, opcion: _Opcion) -> _Aplicada:
+        clave = (tarea.paralelo.codigo, tarea.asignatura.codigo)
+        asignacion = self._asignaciones.get(clave)
+        creo = asignacion is None
+        if creo:
+            asignacion = AsignacionAcademica(
+                next(self._ids), opcion.docente, tarea.asignatura, tarea.paralelo
+            )
+            self._asignaciones[clave] = asignacion
+            docente_id = opcion.docente.id
+            self._carga_extra[docente_id] = (
+                self._carga_extra.get(docente_id, 0) + asignacion.horas_semanales
+            )
+        horario = Horario(
+            next(self._ids), opcion.dia, _hora(opcion.inicio), _hora(opcion.fin),
+            opcion.aula, tarea.tipo_sesion,
+        )
+        asignacion.agregar_horario(horario)
+        self._ocupacion.setdefault(opcion.aula.codigo_aula, []).append(horario)
+        return _Aplicada(clave, asignacion, horario, creo)
+
+    def _deshacer(self, aplicada: _Aplicada) -> None:
+        self._ocupacion[aplicada.horario.aula.codigo_aula].remove(aplicada.horario)
+        aplicada.asignacion.quitar_horario(aplicada.horario)
+        if aplicada.creo_asignacion:
+            del self._asignaciones[aplicada.clave]
+            self._carga_extra[aplicada.asignacion.docente.id] -= aplicada.asignacion.horas_semanales
+
+    # ---- opciones de una tarea -------------------------------------------
+    def _docentes_para(self, tarea: TareaBloque, rechazos: Counter) -> list:
+        clave = (tarea.paralelo.codigo, tarea.asignatura.codigo)
+        existente = self._asignaciones.get(clave)
+        if existente is not None:
+            return [existente.docente]
+        horas = tarea.asignatura.horas_teoricas + tarea.asignatura.horas_practicas
+        docentes = []
+        for docente in self._candidatos[tarea.asignatura.codigo]:
+            carga = docente.horas_asignadas(self._periodo) + self._carga_extra.get(docente.id, 0)
+            if carga + horas > docente.max_horas_semanales:
+                rechazos[f"El docente {docente.nombre} superaría su máximo semanal "
+                         f"({carga + horas} > {docente.max_horas_semanales} horas)."] += 1
+            else:
+                docentes.append(docente)
+        return docentes
+
+    def _opciones(self, tarea: TareaBloque) -> tuple[list[_Opcion], Counter]:
+        rechazos: Counter = Counter()
+        clave = (tarea.paralelo.codigo, tarea.asignatura.codigo)
+        base = self._vigentes + list(self._asignaciones.values())
+        inicio_j, fin_j = (_minutos(h) for h in JORNADAS[tarea.paralelo.jornada])
+        opciones = []
+        for docente in self._docentes_para(tarea, rechazos):
+            asignacion = self._asignaciones.get(clave)
+            asignaciones = base
+            if asignacion is None:
+                asignacion = AsignacionAcademica(1, docente, tarea.asignatura, tarea.paralelo)
+                asignaciones = base + [asignacion]
+            for dia in DIAS:
+                for inicio in range(inicio_j, fin_j - tarea.minutos + 1, self._config.paso_min):
+                    fin = inicio + tarea.minutos
+                    for aula in self._aulas:
+                        candidato = Horario(
+                            1, dia, _hora(inicio), _hora(fin), aula, tarea.tipo_sesion
+                        )
+                        try:
+                            self._verificador.validar(asignacion, candidato, asignaciones)
+                        except ValueError as error:
+                            rechazos[str(error)] += 1
+                            continue
+                        if any(h.detectar_conflicto(candidato)
+                               for h in self._ocupacion.get(aula.codigo_aula, ())):
+                            rechazos[f"El aula {aula.codigo_aula} ya está ocupada en la propuesta."] += 1
+                            continue
+                        opciones.append(_Opcion(docente, dia, inicio, fin, aula))
+        return opciones, rechazos
+
+    # ---- diagnóstico -----------------------------------------------------
+    def _registrar_bloqueo(self, profundidad: int, rechazos: Counter) -> None:
+        if profundidad > self._bloqueo[0]:
+            self._bloqueo = (profundidad, self._tareas[profundidad], rechazos)
+
+    def descripcion_bloqueo(self) -> str:
+        profundidad, tarea, rechazos = self._bloqueo
+        if tarea is None:
+            return ""
+        # La carga máxima del docente es una causa estructural aunque se cuente una
+        # sola vez, así que se muestra primero; después, los motivos más frecuentes.
+        ordenados = sorted(rechazos.items(), key=lambda par: ("máximo semanal" not in par[0], -par[1]))
+        motivos = "; ".join(f"{texto} (x{veces})" for texto, veces in ordenados[:3])
+        return (
+            f" Bloqueo más profundo: no hubo ubicación posible para {tarea.asignatura.codigo} "
+            f"({tarea.tipo_sesion}, {tarea.minutos} min) del paralelo {tarea.paralelo.codigo}, "
+            f"tras ubicar {profundidad} de {len(self._tareas)} bloques. "
+            f"Motivos más frecuentes: {motivos}."
+        )
+
+    # ---- búsqueda --------------------------------------------------------
+    def _limite_superado(self, inicio: float) -> bool:
+        return (self.nodos >= self._config.limite_nodos
+                or reloj.monotonic() - inicio > self._config.limite_segundos)
+
+    def ejecutar(self) -> PropuestaHorario | None:
+        """Devuelve la primera propuesta completa o None (agotada o con tope)."""
+        total = len(self._tareas)
+        opciones: list = [None] * total
+        aplicadas: list = [None] * total
+        inicio_reloj = reloj.monotonic()
+        i = 0
+        while True:
+            if i == total:
+                return self._construir_propuesta()
+            if opciones[i] is None:
+                lista, rechazos = self._opciones(self._tareas[i])
+                if not lista:
+                    self._registrar_bloqueo(i, rechazos)
+                opciones[i] = iter(lista)
+            else:
+                self._deshacer(aplicadas[i])
+                aplicadas[i] = None
+            if self._limite_superado(inicio_reloj):
+                self.limite_alcanzado = True
+                return None
+            opcion = next(opciones[i], None)
+            if opcion is None:
+                opciones[i] = None
+                i -= 1
+                if i < 0:
+                    return None
+                continue
+            aplicadas[i] = self._aplicar(self._tareas[i], opcion)
+            self.nodos += 1
+            i += 1
+
+    def _construir_propuesta(self) -> PropuestaHorario:
+        bloques = [
+            BloquePropuesto(
+                asignacion.paralelo.codigo, asignacion.asignatura.codigo, asignacion.docente.id,
+                h.dia, h.hora_inicio, h.hora_fin, h.aula.codigo_aula, h.tipo_sesion,
+            )
+            for asignacion in self._asignaciones.values()
+            for h in asignacion.horarios
+        ]
+        bloques.sort(key=lambda b: (b.codigo_paralelo, DIAS.index(b.dia), b.hora_inicio, b.codigo_aula))
+        return PropuestaHorario(tuple(bloques))
+
+
+class GeneradorHorarios:
+    """Genera una propuesta de horario completa sin modificar el sistema.
+
+    candidatos_docente: {código de asignatura: docentes habilitados}. La
+    habilitación es explícita (matriz acordada con el catálogo); no se deduce
+    de la especialidad de texto libre del docente.
+
+    Solo planifica los paralelos que aún no tienen asignaciones; los demás se
+    respetan como horario vigente y se informan en `paralelos_omitidos`.
+    """
+
+    def __init__(self, periodo, aulas, candidatos_docente,
+                 verificador: VerificadorBloques | None = None,
+                 configuracion: ConfiguracionGenerador | None = None):
+        if periodo is None:
+            raise ValueError("El generador necesita un periodo académico.")
+        if isinstance(aulas, dict):
+            aulas = aulas.values()
+        self._periodo = periodo
+        # Aula más pequeña primero: se usa la que apenas cubre el cupo y se
+        # reservan las grandes para quien las necesite.
+        self._aulas = sorted(aulas, key=lambda a: (a.capacidad, a.codigo_aula))
+        self._verificador = verificador or ValidadorBloques(reglas_estandar(self._aulas))
+        self._config = configuracion or ConfiguracionGenerador()
+        self._candidatos = {
+            str(codigo).strip().upper(): tuple(docentes)
+            for codigo, docentes in dict(candidatos_docente).items()
+        }
+
+    def _fallo(self, motivo: str, omitidos=(), nodos=0, limite=False) -> ResultadoGeneracion:
+        return ResultadoGeneracion(None, motivo, nodos, limite, tuple(omitidos))
+
+    def _tareas_ordenadas(self, paralelos) -> list[TareaBloque]:
+        tareas = [t for p in paralelos for t in tareas_de_paralelo(p, self._config.duracion_bloque_min)]
+        # Lo más escaso primero: prácticas (pocos laboratorios), bloques largos
+        # y asignaturas con menos docentes candidatos.
+        tareas.sort(key=lambda t: (
+            t.tipo_sesion != "PRACTICA",
+            -t.minutos,
+            len(self._candidatos[t.asignatura.codigo]),
+            t.paralelo.codigo,
+            t.asignatura.codigo,
+        ))
+        return tareas
+
+    def generar(self) -> ResultadoGeneracion:
+        periodo = self._periodo
+        if periodo.estado != "ABIERTO":
+            return self._fallo("El periodo no está ABIERTO: no se puede generar un horario.")
+        paralelos = list(periodo.paralelos)
+        if not paralelos:
+            return self._fallo("El periodo no tiene paralelos que planificar.")
+        pendientes = [p for p in paralelos if not p.asignaciones]
+        omitidos = [p.codigo for p in paralelos if p.asignaciones]
+        if not pendientes:
+            return self._fallo(
+                "Todos los paralelos ya tienen asignaciones; no hay nada que generar.", omitidos
+            )
+
+        for paralelo in pendientes:
+            asignaturas = paralelo.nivel.obtener_asignaturas()
+            if not asignaturas:
+                return self._fallo(
+                    f"El nivel {paralelo.nivel.numero} del paralelo {paralelo.codigo} "
+                    "no tiene asignaturas.", omitidos)
+            sin_docente = [a.codigo for a in asignaturas if not self._candidatos.get(a.codigo)]
+            if sin_docente:
+                return self._fallo(
+                    "Faltan docentes candidatos (matriz materia-docente) para: "
+                    f"{', '.join(sin_docente)}.", omitidos)
+
+        tareas = self._tareas_ordenadas(pendientes)
+        if not tareas:
+            return self._fallo("Las asignaturas no tienen horas por planificar.", omitidos)
+
+        busqueda = _Busqueda(periodo, self._aulas, self._verificador, self._config,
+                             tareas, self._candidatos)
+        propuesta = busqueda.ejecutar()
+        if propuesta is None:
+            if busqueda.limite_alcanzado:
+                motivo = (
+                    f"Se alcanzó el límite de búsqueda ({self._config.limite_nodos} pasos o "
+                    f"{self._config.limite_segundos} s) sin una propuesta completa."
+                )
+            else:
+                motivo = (
+                    "No existe una propuesta completa con los datos y reglas actuales "
+                    f"(búsqueda agotada en {busqueda.nodos} pasos)."
+                )
+            return self._fallo(motivo + busqueda.descripcion_bloqueo(), omitidos,
+                               busqueda.nodos, busqueda.limite_alcanzado)
+
+        motivo = (
+            f"Propuesta completa: {len(propuesta)} bloques para {len(pendientes)} paralelo(s), "
+            f"con {propuesta.huecos_minutos} min de huecos. Es la primera solución válida "
+            f"encontrada ({busqueda.nodos} pasos de búsqueda)."
+        )
+        return ResultadoGeneracion(propuesta, motivo, busqueda.nodos, False, tuple(omitidos))
