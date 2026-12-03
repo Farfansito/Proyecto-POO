@@ -30,6 +30,19 @@ py main.py
 
 Las horas de teoría y práctica de cada asignatura se ingresan **por semana**. Los bloques del horario se programan manualmente desde el menú de planificación.
 
+## Generador automático de horarios
+
+El generador propone un horario completo (día, hora, docente y aula) para los paralelos que aún no tienen asignaciones. Una propuesta no cambia nada hasta que se acepta, y si no existe una propuesta válida informa el motivo y deja intacta la planificación.
+
+~~~console
+py demo_generador.py
+py demo_generador.py --conflicto
+~~~
+
+La primera orden genera, acepta, guarda, recarga y exporta el escenario de demostración. La segunda muestra el diagnóstico de un caso sin solución. Los detalles del contrato y sus límites están en docs/contrato_generador.md.
+
+La reducción de huecos es una heurística: no se afirma que el horario sea el mejor posible.
+
 ## Guardar y cargar datos
 
 Al iniciar, SCHOS carga el archivo datos/schos.json si existe. La opción **6. Guardar** almacena el estado actual. Si el archivo ya existía, se crea o actualiza el respaldo datos/schos.json.bak.
