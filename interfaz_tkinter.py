@@ -105,9 +105,30 @@ class SCHOSApp(tk.Tk):
         self.sidebar.grid(row=0, column=0, sticky="nsw")
         self.sidebar.grid_propagate(False)
         marca = tk.Frame(self.sidebar, bg=PALETA["sidebar"])
-        marca.pack(fill="x", padx=21, pady=(25, 32))
-        tk.Label(marca, text="SCHOS", bg=PALETA["sidebar"], fg="white", font=("Segoe UI Semibold", 20)).pack(anchor="w")
-        tk.Label(marca, text="GESTIÓN ACADÉMICA", bg=PALETA["sidebar"], fg="#98aec4", font=("Segoe UI Semibold", 8)).pack(anchor="w", pady=(3, 0))
+        marca.pack(fill="x", padx=20, pady=(22, 26))
+        ruta_logo = Path(__file__).resolve().parent / "assets" / "logo_schos_blanco.png"
+        ruta_icono = Path(__file__).resolve().parent / "assets" / "logo_schos.png"
+        self.logo_marca = None
+        if ruta_logo.exists():
+            try:
+                from PIL import Image, ImageTk
+                imagen = Image.open(ruta_logo).convert("RGBA")
+                imagen.thumbnail((170, 136), Image.Resampling.LANCZOS)
+                self.logo_marca = ImageTk.PhotoImage(imagen)
+                icono = Image.open(ruta_icono).convert("RGBA")
+                icono.thumbnail((48, 48), Image.Resampling.LANCZOS)
+                self.logo_icono = ImageTk.PhotoImage(icono)
+            except ImportError:
+                imagen = tk.PhotoImage(file=str(ruta_logo))
+                factor = max(1, (imagen.width() + 169) // 170)
+                self.logo_marca = imagen.subsample(factor, factor)
+                icono = tk.PhotoImage(file=str(ruta_icono))
+                self.logo_icono = icono.subsample(max(1, (icono.width() + 47) // 48))
+            tk.Label(marca, image=self.logo_marca, bg=PALETA["sidebar"]).pack(anchor="center", pady=(0, 7))
+            self.iconphoto(True, self.logo_icono)
+        else:
+            tk.Label(marca, text="SCHOS", bg=PALETA["sidebar"], fg="white", font=("Segoe UI Semibold", 20)).pack(anchor="center")
+        tk.Label(marca, text="GESTI\u00d3N ACAD\u00c9MICA", bg=PALETA["sidebar"], fg="#b8c9dc", font=("Segoe UI Semibold", 8)).pack(anchor="center")
         tk.Label(self.sidebar, text="ESPACIO DE TRABAJO", bg=PALETA["sidebar"], fg="#8098b0", font=("Segoe UI Semibold", 8)).pack(anchor="w", padx=21, pady=(0, 10))
         for nombre, icono in (("Inicio", "⌂"), ("Académico", "▦"), ("Personas y aulas", "◉"), ("Planificación", "▤"), ("Matrícula", "＋"), ("Exportar horarios", "⇩")):
             boton = tk.Button(
@@ -177,6 +198,25 @@ class SCHOSApp(tk.Tk):
             widget.destroy()
 
     def _encabezado(self, titulo, subtitulo):
+        if titulo == "Panel de control":
+            bloque = tk.Frame(self.contenido, bg="#173f70", height=112)
+            bloque.grid(row=0, column=0, sticky="ew", pady=(0, 22))
+            bloque.grid_propagate(False)
+            tk.Frame(bloque, bg="#4d9cff", width=5).pack(side="left", fill="y")
+            icono = tk.Canvas(bloque, width=58, height=58, bg="#e8f0fa", highlightthickness=0)
+            icono.pack(side="left", padx=(22, 16))
+            icono.create_rectangle(12, 13, 46, 47, fill="white", outline="#1d5da8", width=2)
+            icono.create_rectangle(12, 13, 46, 23, fill="#1d5da8", outline="#1d5da8")
+            icono.create_line(21, 9, 21, 17, fill="#1d5da8", width=3)
+            icono.create_line(37, 9, 37, 17, fill="#1d5da8", width=3)
+            for x in (21, 29, 37):
+                for y in (31, 39):
+                    icono.create_rectangle(x - 2, y - 2, x + 2, y + 2, fill="#5b8fcd", outline="")
+            textos = tk.Frame(bloque, bg="#173f70")
+            textos.pack(side="left", fill="both", expand=True, pady=23)
+            tk.Label(textos, text="Bienvenido al panel de control", bg="#173f70", fg="white", font=("Segoe UI Semibold", 20)).pack(anchor="w")
+            tk.Label(textos, text=subtitulo, bg="#173f70", fg="#d6e4f4", font=("Segoe UI", 10)).pack(anchor="w", pady=(5, 0))
+            return
         bloque = ttk.Frame(self.contenido)
         bloque.grid(row=0, column=0, sticky="ew", pady=(0, 22))
         ttk.Label(bloque, text=titulo, style="Title.TLabel").pack(anchor="w")
