@@ -20,6 +20,19 @@ class TestCatalogoAcademico(unittest.TestCase):
             "2026A", "Periodo 2026", date(2026, 1, 1), date(2026, 6, 30)
         )
 
+    @staticmethod
+    def _docentes_generador_demo(ids=(1, 2, 3)):
+        return {
+            id_docente: Docente(
+                id_docente,
+                f"Docente {id_docente}",
+                f"docente{id_docente}@example.test",
+                "Especialidad no usada por la matriz",
+                20,
+            )
+            for id_docente in ids
+        }
+
     def test_escenario_integrado_conserva_referencias_del_catalogo(self):
         sistema = SistemaSCHOS()
         periodo = PeriodoAcademico(
@@ -48,16 +61,7 @@ class TestCatalogoAcademico(unittest.TestCase):
         self.assertIs(periodo.paralelos[0], paralelo)
 
     def test_catalogo_generador_expone_demandas_y_candidatos_explicitos(self):
-        docentes = {
-            id_docente: Docente(
-                id_docente,
-                f"Docente {id_docente}",
-                f"docente{id_docente}@example.test",
-                "Especialidad no usada por la matriz",
-                20,
-            )
-            for id_docente in (1, 2, 3)
-        }
+        docentes = self._docentes_generador_demo()
 
         catalogo = crear_catalogo_generador_demo(docentes)
         nivel = catalogo["niveles"][1]
@@ -77,13 +81,35 @@ class TestCatalogoAcademico(unittest.TestCase):
         self.assertIs(catalogo["candidatos_docente"]["POO-101"][0], docentes[1])
 
     def test_catalogo_generador_rechaza_candidato_inexistente(self):
-        docentes = {
-            1: Docente(1, "Docente 1", "uno@example.test", "Prueba", 20),
-            2: Docente(2, "Docente 2", "dos@example.test", "Prueba", 20),
-        }
+        docentes = self._docentes_generador_demo((1, 2))
 
         with self.assertRaisesRegex(ValueError, "ID 3"):
             crear_catalogo_generador_demo(docentes)
+
+    def test_catalogo_generador_acepta_matriz_configurable_y_sin_candidatos(self):
+        docentes = self._docentes_generador_demo()
+        matriz = {" poo-101 ": (3, 1), "bd-101": ()}
+
+        catalogo = crear_catalogo_generador_demo(docentes, matriz)
+
+        self.assertEqual(
+            tuple(d.id for d in catalogo["candidatos_docente"]["POO-101"]),
+            (3, 1),
+        )
+        self.assertEqual(catalogo["candidatos_docente"]["BD-101"], ())
+
+    def test_catalogo_generador_rechaza_matriz_incompleta_o_invalida(self):
+        docentes = self._docentes_generador_demo()
+        matrices_invalidas = (
+            {"POO-101": (1,)},
+            {"POO-101": (1,), "BD-101": (), "OTRA": (2,)},
+            {"POO-101": (1, 1), "BD-101": ()},
+            {"POO-101": (True,), "BD-101": ()},
+        )
+
+        for matriz in matrices_invalidas:
+            with self.subTest(matriz=matriz), self.assertRaises(ValueError):
+                crear_catalogo_generador_demo(docentes, matriz)
 
     def test_rechaza_nivel_fuera_de_rango(self):
         for numero in (0, 10):
