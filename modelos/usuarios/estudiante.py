@@ -1,17 +1,19 @@
-from modelos.usuarios.usuario import Usuario
 from modelos.academico.matricula import Matricula
+from modelos.comun.validadores import CedulaDiezDigitos, TextoNoVacio
+from modelos.usuarios.usuario import Usuario
+
 
 class Estudiante(Usuario):
-    def __init__(self, id, nombre, correo, cedula, carrera):
+    _validar_cedula = CedulaDiezDigitos("La cédula debe tener 10 dígitos.")
+    _validar_carrera = TextoNoVacio("La carrera no puede estar vacía.")
+
+    def __init__(self, id, nombre, correo, cedula, carrera, fabrica_matricula=Matricula):
         super().__init__(id, nombre, correo)
         # Solo se revisa el formato: 10 dígitos
-        if not isinstance(cedula, str) or len(cedula.strip()) != 10 or not cedula.strip().isdigit():
-            raise ValueError("La cédula debe tener 10 dígitos.")
-        if not isinstance(carrera, str) or carrera.strip() == "":
-            raise ValueError("La carrera no puede estar vacía.")
-        self.cedula = cedula.strip()
-        self.carrera = carrera.strip()
+        self.cedula = self._validar_cedula.validar(cedula)
+        self.carrera = self._validar_carrera.validar(carrera)
         self._matriculas = []
+        self._fabrica_matricula = fabrica_matricula  # DI: se puede inyectar otra fábrica (p. ej. en pruebas)
 
     @property
     def matriculas(self):
@@ -22,9 +24,9 @@ class Estudiante(Usuario):
             raise ValueError("El periodo no está abierto.")
         # No puede tener otra matrícula pendiente o confirmada en el mismo periodo
         for m in self._matriculas:
-            if m.periodo is periodo and (m.estado == "PENDIENTE" or m.estado == "CONFIRMADA"):
+            if m.periodo is periodo and m.esta_activa:
                 raise ValueError("El estudiante ya tiene una matrícula activa en este periodo.")
-        matricula = Matricula(id_matricula, self, periodo)
+        matricula = self._fabrica_matricula(id_matricula, self, periodo)
         self._matriculas.append(matricula)
         return matricula
 
@@ -36,11 +38,9 @@ class Estudiante(Usuario):
                 return m
         raise ValueError("No hay una matrícula pendiente en ese periodo.")
 
-    def ver_horario(self, periodo):
+    def _asignaciones_visibles(self, periodo):
         # Solo cuenta la matrícula CONFIRMADA
-        horarios = []
-        for m in self._matriculas:
-            if m.periodo is periodo and m.estado == "CONFIRMADA":
-                for asignacion in m.paralelo.asignaciones:
-                    horarios.extend(asignacion.horarios)
-        return horarios
+        return [asignacion
+                for m in self._matriculas
+                if m.periodo is periodo and m.estado == "CONFIRMADA"
+                for asignacion in m.paralelo.asignaciones]
