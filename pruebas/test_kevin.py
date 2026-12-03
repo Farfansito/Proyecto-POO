@@ -3,10 +3,12 @@ from datetime import date, datetime
 from types import SimpleNamespace
 
 from aplicacion import SistemaSCHOS
+from datos.catalogo_generador_demo import crear_catalogo_generador_demo
 from modelos.academico.asignatura import Asignatura
 from modelos.academico.nivel import Nivel
 from modelos.academico.paralelo import Paralelo
 from modelos.academico.periodo_academico import PeriodoAcademico
+from modelos.usuarios.docente import Docente
 from servicios.gestor_horarios import GestorHorarios
 
 
@@ -44,6 +46,44 @@ class TestCatalogoAcademico(unittest.TestCase):
         self.assertIs(paralelo.nivel, nivel)
         self.assertIs(paralelo.periodo, periodo)
         self.assertIs(periodo.paralelos[0], paralelo)
+
+    def test_catalogo_generador_expone_demandas_y_candidatos_explicitos(self):
+        docentes = {
+            id_docente: Docente(
+                id_docente,
+                f"Docente {id_docente}",
+                f"docente{id_docente}@example.test",
+                "Especialidad no usada por la matriz",
+                20,
+            )
+            for id_docente in (1, 2, 3)
+        }
+
+        catalogo = crear_catalogo_generador_demo(docentes)
+        nivel = catalogo["niveles"][1]
+        poo = catalogo["asignaturas"]["POO-101"]
+        bases_datos = catalogo["asignaturas"]["BD-101"]
+
+        self.assertIs(nivel.buscar_asignatura("poo-101"), poo)
+        self.assertEqual(poo.demanda_semanal, {"TEORIA": 2, "PRACTICA": 2})
+        self.assertEqual(bases_datos.demanda_semanal, {"TEORIA": 2, "PRACTICA": 0})
+        self.assertEqual(
+            {
+                codigo: tuple(docente.id for docente in candidatos)
+                for codigo, candidatos in catalogo["candidatos_docente"].items()
+            },
+            {"POO-101": (1, 3), "BD-101": (2,)},
+        )
+        self.assertIs(catalogo["candidatos_docente"]["POO-101"][0], docentes[1])
+
+    def test_catalogo_generador_rechaza_candidato_inexistente(self):
+        docentes = {
+            1: Docente(1, "Docente 1", "uno@example.test", "Prueba", 20),
+            2: Docente(2, "Docente 2", "dos@example.test", "Prueba", 20),
+        }
+
+        with self.assertRaisesRegex(ValueError, "ID 3"):
+            crear_catalogo_generador_demo(docentes)
 
     def test_rechaza_nivel_fuera_de_rango(self):
         for numero in (0, 10):
