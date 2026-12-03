@@ -1,27 +1,69 @@
-"""Componentes visuales comunes de SCHOS construidos con CustomTkinter."""
+"""Tema visual y componentes reutilizables de SCHOS (CustomTkinter).
+
+Todos los colores, tipografías y componentes de la interfaz se centralizan
+aquí para que cada pantalla comparta el mismo lenguaje visual.
+"""
 
 from __future__ import annotations
 
-import tkinter as tk
 from tkinter import ttk as tkinter_ttk
 
 import customtkinter as ctk
 
+from iconos_schos import icono
 
-NAVY = "#142A43"
-NAVY_ACTIVE = "#21476F"
-BLUE = "#1766C2"
-BLUE_HOVER = "#0F55A8"
-PALE_BLUE = "#E8F0FA"
-INK = "#17243A"
-MUTED = "#66758B"
+# --- Paleta (derivada del logotipo: azul marino #082954 y azul #266EDD) -------
+NAVY = "#0A2647"
+NAVY_2 = "#12376A"
+NAVY_HOVER = "#173F77"
+BLUE = "#1F63D6"
+BLUE_HOVER = "#184FB0"
+BLUE_SOFT = "#E7F0FD"
+BLUE_SOFT_HOVER = "#D5E5FB"
+PALE_BLUE = BLUE_SOFT
+INK = "#0F2142"
+MUTED = "#5F6F89"
 WHITE = "#FFFFFF"
-BORDER = "#DCE5F0"
-CANVAS = "#F3F6FB"
+BORDER = "#DDE6F2"
+CANVAS = "#F1F5FB"
+ROW_ALT = "#F6F9FE"
+TABLE_HEAD = "#DCE8F8"
+TABLE_HEAD_INK = "#1E3A66"
+GREEN = "#14804F"
+GREEN_SOFT = "#E4F6EC"
+AMBER = "#B26A00"
+AMBER_SOFT = "#FFF3DC"
+RED = "#C0392B"
+RED_SOFT = "#FDECEA"
+SIDEBAR_TEXT = "#D3DFEF"
+SIDEBAR_MUTED = "#8FA6C4"
+SIDEBAR_LINE = "#264A7A"
+
+# Colores diferenciados para tarjetas estadísticas: (fondo, fondo del icono, icono)
+ACENTOS = {
+    "azul": ("#F1F7FF", "#DCEAFF", "#2563EB"),
+    "verde": ("#EEFAF4", "#D3F2E3", "#12946A"),
+    "morado": ("#F6F2FF", "#E6DDFF", "#6D3FD8"),
+    "naranja": ("#FFF7EC", "#FFE5C7", "#EE7A12"),
+}
+
+# --- Tipografía --------------------------------------------------------------
+FUENTE = "Segoe UI"
+F_TITULO = (FUENTE, 22, "bold")
+F_SUBTITULO = (FUENTE, 12)
+F_SECCION = (FUENTE, 15, "bold")
+F_TEXTO = (FUENTE, 12)
+F_PEQUENO = (FUENTE, 11)
+F_ETIQUETA = (FUENTE, 11, "bold")
+F_BOTON = (FUENTE, 12, "bold")
+F_METRICA = (FUENTE, 30, "bold")
+
+RADIO_TARJETA = 16
+RADIO_CONTROL = 10
 
 
 def iniciar_tema() -> None:
-    """Fija el aspecto claro y las proporciones para todas las pantallas."""
+    """Fija el aspecto claro para todas las pantallas."""
     ctk.set_appearance_mode("light")
     ctk.set_default_color_theme("blue")
 
@@ -44,13 +86,14 @@ class RoundedFrame(ctk.CTkFrame):
 
 class RoundedLabel(ctk.CTkLabel):
     _STYLES = {
-        "TLabel": (INK, ("Segoe UI", 12)),
-        "Card.TLabel": (INK, ("Segoe UI", 12)),
-        "Muted.TLabel": (MUTED, ("Segoe UI", 10)),
-        "CardMuted.TLabel": (MUTED, ("Segoe UI", 10)),
-        "Title.TLabel": (INK, ("Segoe UI", 24, "bold")),
-        "CardTitle.TLabel": (INK, ("Segoe UI", 14, "bold")),
-        "Metric.TLabel": (BLUE, ("Segoe UI", 28, "bold")),
+        "TLabel": (INK, F_TEXTO),
+        "Card.TLabel": (INK, F_TEXTO),
+        "Muted.TLabel": (MUTED, F_SUBTITULO),
+        "CardMuted.TLabel": (MUTED, F_PEQUENO),
+        "Field.TLabel": (INK, F_ETIQUETA),
+        "Title.TLabel": (INK, F_TITULO),
+        "CardTitle.TLabel": (INK, F_SECCION),
+        "Metric.TLabel": (INK, F_METRICA),
     }
 
     def __init__(self, master, **kwargs):
@@ -66,53 +109,77 @@ class RoundedLabel(ctk.CTkLabel):
 
 
 class RoundedButton(ctk.CTkButton):
+    """Botón con variantes: Primary, Secondary, Ghost y Danger."""
+
+    _VARIANTES = {
+        "Primary.TButton": (BLUE, BLUE_HOVER, WHITE),
+        "Secondary.TButton": (BLUE_SOFT, BLUE_SOFT_HOVER, BLUE),
+        "Ghost.TButton": ("transparent", BLUE_SOFT, BLUE),
+        "Danger.TButton": (RED_SOFT, "#F9D5D1", RED),
+    }
+
     def __init__(self, master, **kwargs):
         style = kwargs.pop("style", "Secondary.TButton")
         kwargs.pop("padding", None)
-        if style == "Primary.TButton":
-            kwargs.setdefault("fg_color", BLUE)
-            kwargs.setdefault("hover_color", BLUE_HOVER)
-            kwargs.setdefault("text_color", WHITE)
-        else:
-            kwargs.setdefault("fg_color", PALE_BLUE)
-            kwargs.setdefault("hover_color", "#D8E6F7")
-            kwargs.setdefault("text_color", BLUE)
-        kwargs.setdefault("height", 38)
-        kwargs.setdefault("corner_radius", 10)
-        kwargs.setdefault("font", ("Segoe UI", 11, "bold"))
+        fondo, hover, texto = self._VARIANTES.get(style, self._VARIANTES["Secondary.TButton"])
+        kwargs.setdefault("fg_color", fondo)
+        kwargs.setdefault("hover_color", hover)
+        kwargs.setdefault("text_color", texto)
+        kwargs.setdefault("text_color_disabled", "#9AA9C0")
+        kwargs.setdefault("height", 40)
+        kwargs.setdefault("corner_radius", RADIO_CONTROL)
+        kwargs.setdefault("font", F_BOTON)
+        kwargs.setdefault("cursor", "hand2")
+        if kwargs.get("image") is not None:
+            kwargs.setdefault("compound", "left")
         super().__init__(master, **kwargs)
 
 
 class RoundedEntry(ctk.CTkEntry):
     def __init__(self, master, **kwargs):
-        kwargs.setdefault("height", 38)
-        kwargs.setdefault("corner_radius", 9)
+        kwargs.setdefault("height", 40)
+        kwargs.setdefault("corner_radius", RADIO_CONTROL)
+        kwargs.setdefault("border_width", 1)
         kwargs.setdefault("border_color", BORDER)
-        kwargs.setdefault("fg_color", WHITE)
+        kwargs.setdefault("fg_color", "#FBFCFE")
         kwargs.setdefault("text_color", INK)
-        kwargs.setdefault("font", ("Segoe UI", 11))
+        kwargs.setdefault("font", F_TEXTO)
         super().__init__(master, **kwargs)
 
 
 class RoundedComboBox(ctk.CTkComboBox):
+    """Combo con tema SCHOS y soporte explícito de ``<<ComboboxSelected>>``."""
+
     def __init__(self, master, **kwargs):
+        self._selected_handlers = []
         self._selection_callback = kwargs.pop("command", None)
         if "textvariable" in kwargs:
             kwargs["variable"] = kwargs.pop("textvariable")
-        kwargs.setdefault("height", 38)
-        kwargs.setdefault("corner_radius", 9)
+        kwargs.setdefault("height", 40)
+        kwargs.setdefault("corner_radius", RADIO_CONTROL)
+        kwargs.setdefault("border_width", 1)
         kwargs.setdefault("border_color", BORDER)
-        kwargs.setdefault("fg_color", WHITE)
+        kwargs.setdefault("fg_color", "#FBFCFE")
         kwargs.setdefault("text_color", INK)
-        kwargs.setdefault("button_color", PALE_BLUE)
-        kwargs.setdefault("button_hover_color", "#D8E6F7")
+        kwargs.setdefault("button_color", BLUE_SOFT)
+        kwargs.setdefault("button_hover_color", BLUE_SOFT_HOVER)
         kwargs.setdefault("dropdown_fg_color", WHITE)
-        kwargs.setdefault("font", ("Segoe UI", 11))
+        kwargs.setdefault("dropdown_text_color", INK)
+        kwargs.setdefault("dropdown_hover_color", BLUE_SOFT)
+        kwargs.setdefault("font", F_TEXTO)
+        kwargs.setdefault("dropdown_font", F_TEXTO)
         kwargs["command"] = self._selection_changed
         super().__init__(master, **kwargs)
 
+    def bind(self, sequence=None, command=None, add=True):
+        if sequence == "<<ComboboxSelected>>":
+            self._selected_handlers.append(command)
+            return None
+        return super().bind(sequence, command, add)
+
     def _selection_changed(self, value):
-        self.event_generate("<<ComboboxSelected>>")
+        for manejador in list(self._selected_handlers):
+            manejador(None)
         if self._selection_callback:
             self._selection_callback(value)
 
@@ -121,42 +188,55 @@ class RoundedScrollbar(ctk.CTkScrollbar):
     def __init__(self, master, **kwargs):
         orientation = kwargs.pop("orient", kwargs.pop("orientation", "vertical"))
         kwargs.setdefault("orientation", orientation)
-        kwargs.setdefault("button_color", "#CBD8E8")
+        kwargs.setdefault("button_color", "#C7D6EA")
         kwargs.setdefault("button_hover_color", "#9FB5D0")
         super().__init__(master, **kwargs)
 
 
 class SCHOSTable(ctk.CTkFrame):
-    """Tabla ligera con cabecera azul pálido y filas limpias y redondeadas."""
+    """Tabla con cabecera personalizada, filas alternadas y estado vacío.
 
-    def __init__(self, master, columns, height=240, show=None, **kwargs):
+    Mantiene la interfaz mínima de ``ttk.Treeview`` usada por las pantallas
+    (``heading``, ``column``, ``insert``). Por defecto crece con su contenido y
+    la página hace el desplazamiento; con ``scroll=True`` usa altura fija y
+    desplazamiento propio (útil en ventanas emergentes).
+    """
+
+    def __init__(self, master, columns, height=240, show=None, scroll=False,
+                 vacio="Sin registros todavía.", **kwargs):
         super().__init__(
             master,
             fg_color=WHITE,
             border_color=BORDER,
             border_width=1,
             corner_radius=12,
-            height=height,
             **kwargs,
         )
         self._columns = tuple(columns)
         self._titles = {column: column for column in self._columns}
-        self._widths = {column: 140 for column in self._columns}
+        self._weights = {column: 1 for column in self._columns}
         self._rows = 0
-        self.grid_propagate(False)
-        self._header = ctk.CTkFrame(self, fg_color=PALE_BLUE, corner_radius=8, height=38)
-        self._header.pack(fill="x", padx=8, pady=(8, 2))
-        self._header.pack_propagate(False)
-        self._body = ctk.CTkScrollableFrame(
-            self,
-            fg_color=WHITE,
-            corner_radius=0,
-            scrollbar_button_color="#CBD8E8",
-            scrollbar_button_hover_color="#9FB5D0",
-        )
-        self._body.pack(fill="both", expand=True, padx=8, pady=(0, 8))
+        self._vacio_texto = vacio
+        self._vacio = None
+        self._header = ctk.CTkFrame(self, fg_color=TABLE_HEAD, corner_radius=10, height=40)
+        self._header.pack(fill="x", padx=6, pady=(6, 2))
+        if scroll:
+            self.configure(height=height)
+            self.pack_propagate(False)
+            self._body = ctk.CTkScrollableFrame(
+                self,
+                fg_color=WHITE,
+                corner_radius=0,
+                scrollbar_button_color="#C7D6EA",
+                scrollbar_button_hover_color="#9FB5D0",
+            )
+        else:
+            self._body = ctk.CTkFrame(self, fg_color=WHITE, corner_radius=0)
+        self._body.pack(fill="both", expand=True, padx=6, pady=(0, 6))
         self._render_header()
+        self._mostrar_vacio()
 
+    # -- API compatible con Treeview ------------------------------------------
     def heading(self, column, text=None, **_kwargs):
         if text is not None:
             self._titles[column] = text
@@ -164,46 +244,67 @@ class SCHOSTable(ctk.CTkFrame):
 
     def column(self, column, width=None, minwidth=None, anchor=None, **_kwargs):
         if width is not None:
-            self._widths[column] = max(width, minwidth or 0)
-
-    def _render_header(self):
-        for child in self._header.winfo_children():
-            child.destroy()
-        for index, column in enumerate(self._columns):
-            self._header.grid_columnconfigure(index, weight=self._widths[column], uniform="table")
-            label = ctk.CTkLabel(
-                self._header,
-                text=self._titles[column],
-                text_color="#29466B",
-                fg_color="transparent",
-                font=("Segoe UI", 10, "bold"),
-                anchor="w",
-            )
-            label.grid(row=0, column=index, sticky="ew", padx=(12 if index == 0 else 7, 7), pady=7)
+            self._weights[column] = max(1, round(max(width, minwidth or 0) / 60))
+            self._render_header()
 
     def insert(self, _parent, _index, values=(), **_kwargs):
-        row_color = WHITE if self._rows % 2 == 0 else "#F8FAFD"
-        row = ctk.CTkFrame(self._body, fg_color=row_color, corner_radius=7, height=48)
-        row.pack(fill="x", pady=1)
-        row.pack_propagate(False)
-        for index, column in enumerate(self._columns):
-            row.grid_columnconfigure(index, weight=self._widths[column], uniform="table")
-            value = values[index] if index < len(values) else ""
-            label = ctk.CTkLabel(
-                row,
-                text=str(value),
+        self._ocultar_vacio()
+        color = WHITE if self._rows % 2 == 0 else ROW_ALT
+        fila = ctk.CTkFrame(self._body, fg_color=color, corner_radius=8)
+        fila.pack(fill="x", pady=1)
+        for indice, column in enumerate(self._columns):
+            fila.grid_columnconfigure(indice, weight=self._weights[column], uniform="col")
+            valor = values[indice] if indice < len(values) else ""
+            etiqueta = ctk.CTkLabel(
+                fila,
+                text=str(valor),
                 text_color=INK,
                 fg_color="transparent",
-                font=("Segoe UI", 10),
+                font=F_PEQUENO,
                 anchor="w",
                 justify="left",
-                wraplength=max(self._widths[column] - 18, 70),
+                wraplength=240,
             )
-            label.grid(row=0, column=index, sticky="ew", padx=(12 if index == 0 else 7, 7), pady=6)
+            etiqueta.grid(row=0, column=indice, sticky="ew", padx=(14 if indice == 0 else 8, 8), pady=10)
         self._rows += 1
 
     def yview(self, *args):
-        self._body._parent_canvas.yview(*args)
+        canvas = getattr(self._body, "_parent_canvas", None)
+        if canvas is not None:
+            canvas.yview(*args)
+
+    # -- interno ----------------------------------------------------------------
+    def _render_header(self):
+        for hijo in self._header.winfo_children():
+            hijo.destroy()
+        for indice, column in enumerate(self._columns):
+            self._header.grid_columnconfigure(indice, weight=self._weights[column], uniform="col")
+            ctk.CTkLabel(
+                self._header,
+                text=self._titles[column],
+                text_color=TABLE_HEAD_INK,
+                fg_color="transparent",
+                font=F_ETIQUETA,
+                anchor="w",
+            ).grid(row=0, column=indice, sticky="ew", padx=(14 if indice == 0 else 8, 8), pady=9)
+
+    def _mostrar_vacio(self):
+        if self._vacio is not None:
+            return
+        titulo, detalle = (
+            self._vacio_texto if isinstance(self._vacio_texto, tuple) else (self._vacio_texto, "")
+        )
+        self._vacio = ctk.CTkFrame(self._body, fg_color="transparent")
+        self._vacio.pack(fill="x", pady=14)
+        ctk.CTkLabel(self._vacio, text="", image=icono("documento", 44, "#9DB4D6")).pack()
+        ctk.CTkLabel(self._vacio, text=titulo, text_color=INK, font=F_ETIQUETA).pack(pady=(6, 0))
+        if detalle:
+            ctk.CTkLabel(self._vacio, text=detalle, text_color=MUTED, font=F_PEQUENO).pack()
+
+    def _ocultar_vacio(self):
+        if self._vacio is not None:
+            self._vacio.destroy()
+            self._vacio = None
 
 
 class UIWidgets:
