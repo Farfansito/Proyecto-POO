@@ -34,13 +34,8 @@ La propuesta solo contiene códigos y horas. No referencia objetos vivos.
 
 Aula registrada, dentro de la jornada del paralelo, aforo mayor o igual que el cupo, aula habilitada en la jornada, tipo de sesión admitido, equipamiento del laboratorio, equipos requeridos por la asignatura, disponibilidad del docente, sin cruces de docente ni paralelo, aula libre (incluidas las reservas de la propia propuesta), horas exactas por tipo y máximo semanal del docente.
 
-## Cómo conecta la interfaz (Jorge)
+## Integración en Tkinter
 
-```python
-servicio = ServicioGeneracion(sistema, candidatos_docente)
-resultado = servicio.generar()      # mostrar resultado.motivo
-if resultado.exito:
-    servicio.pendiente              # PropuestaHorario para previsualizar
-    servicio.aceptar()              # aplica; lanza PropuestaNoAplicable si falla
-else:
-    ...                             # mostrar resultado.motivo; nada cambió
+En **Planificación**, se configura y persiste una lista explícita de docentes candidatos por asignatura. El botón **Generar propuesta** llama a `ServicioGeneracion.generar()` y muestra un resumen y una tabla de bloques para revisar.
+
+**Aceptar y guardar** aplica la propuesta con `ServicioGeneracion.aceptar()` (revalidando las reglas) y persiste el sistema. **Descartar** o cerrar la ventana olvida la propuesta sin cambiar la planificación. Si falla la generación, se muestra el motivo y el estado vigente se conserva. La alternativa de consola continúa con bloques manuales.

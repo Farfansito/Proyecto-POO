@@ -214,8 +214,9 @@ def menu_recursos_academicos(sistema):
             print(f"No se pudo completar la operación: {error}")
 
 
-def main():
-    ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
+def main(ruta_datos=None):
+    if ruta_datos is None:
+        ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
     almacen = AlmacenJSON(ruta_datos)
 
     try:

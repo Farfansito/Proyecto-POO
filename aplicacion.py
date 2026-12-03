@@ -5,6 +5,7 @@ class SistemaSCHOS:
         self.asignaturas = {}
         self.niveles = {}
         self.periodo = None
+        self.candidatos_docente = {}
 
         self.siguientes_ids = {
             "usuario": 1,
@@ -20,6 +21,33 @@ class SistemaSCHOS:
         identificador = self.siguientes_ids[entidad]
         self.siguientes_ids[entidad] += 1
         return identificador
+
+    def establecer_candidatos_docente(self, codigo_asignatura, ids_docentes):
+        """Guarda docentes explícitamente habilitados para una asignatura."""
+        from modelos.usuarios.docente import Docente
+
+        if not isinstance(codigo_asignatura, str) or not codigo_asignatura.strip():
+            raise ValueError("El código de asignatura es obligatorio.")
+        codigo = codigo_asignatura.strip().upper()
+        if codigo not in self.asignaturas:
+            raise ValueError(f"La asignatura {codigo} no está registrada.")
+        if isinstance(ids_docentes, (str, bytes)):
+            raise ValueError("Los docentes candidatos deben indicarse por ID.")
+        try:
+            ids = list(ids_docentes)
+        except TypeError as error:
+            raise ValueError("Los docentes candidatos deben indicarse por ID.") from error
+        if any(type(identificador) is not int or identificador <= 0 for identificador in ids):
+            raise ValueError("Cada ID de docente candidato debe ser un entero positivo.")
+        if len(ids) != len(set(ids)):
+            raise ValueError("No se puede repetir un docente candidato.")
+        for identificador in ids:
+            if not isinstance(self.usuarios.get(identificador), Docente):
+                raise ValueError(f"El ID {identificador} no corresponde a un docente registrado.")
+        if ids:
+            self.candidatos_docente[codigo] = tuple(ids)
+        else:
+            self.candidatos_docente.pop(codigo, None)
 
     def registrar_usuario(self, usuario):
         if usuario.id in self.usuarios:
