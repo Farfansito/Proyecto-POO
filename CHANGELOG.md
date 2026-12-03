@@ -6,6 +6,10 @@ Este archivo registra los cambios relevantes del proyecto.
 
 ### Added
 
+- Rediseño visual completo de la interfaz: barra lateral con logotipo, iconos propios,
+  tarjetas estadísticas, tablas con filas alternadas, formularios en rejilla y
+  ventanas emergentes con el estilo de SCHOS (`componentes_schos.py`,
+  `iconos_schos.py`, `dialogos_schos.py`). Sin cambios en modelos, servicios ni persistencia.
 - Se agregó el generador automático de horarios (`servicios/generador_horarios.py`),
   la propuesta inmutable (`servicios/propuesta_horario.py`), el aplicador atómico
   (`servicios/aplicador_propuesta.py`) y el servicio para la interfaz
