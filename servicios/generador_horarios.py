@@ -31,12 +31,15 @@ class ConfiguracionGenerador:
     paso_min: separación entre horas de inicio candidatas (60 = en punto).
     limite_nodos / limite_segundos: tope de la búsqueda. Si se alcanza sin una
         propuesta completa, el generador informa y no cambia nada.
+    minimizar_huecos: si es True, cada bloque prueba primero las ubicaciones
+        que dejan menos minutos libres entre clases del mismo paralelo.
     """
 
     duracion_bloque_min: int = 120
     paso_min: int = 60
     limite_nodos: int = 20_000
     limite_segundos: float = 15.0
+    minimizar_huecos: bool = True
 
     def __post_init__(self):
         for nombre in ("duracion_bloque_min", "paso_min", "limite_nodos"):
@@ -49,7 +52,8 @@ class ConfiguracionGenerador:
             raise ValueError("duracion_bloque_min debe ser múltiplo de paso_min.")
         if not isinstance(self.limite_segundos, (int, float)) or self.limite_segundos <= 0:
             raise ValueError("limite_segundos debe ser un número positivo.")
-
+        if not isinstance(self.minimizar_huecos, bool):
+            raise ValueError("minimizar_huecos debe ser verdadero o falso.")
 
 @dataclass(frozen=True)
 class TareaBloque:
@@ -90,6 +94,12 @@ def _hora(minutos: int) -> time:
 
 def _minutos(hora: time) -> int:
     return hora.hour * 60 + hora.minute
+
+def _minutos_de_huecos(intervalos: list[tuple[int, int]]) -> int:
+    """Minutos libres entre intervalos (inicio, fin) de un mismo día."""
+    ordenados = sorted(intervalos)
+    return sum(max(0, siguiente[0] - anterior[1])
+               for anterior, siguiente in zip(ordenados, ordenados[1:]))
 
 
 @dataclass(frozen=True)
@@ -183,6 +193,33 @@ class _Busqueda:
                 docentes.append(docente)
         return docentes
 
+    def _intervalos_del_paralelo(self, paralelo) -> dict[str, list[tuple[int, int]]]:
+        """Bloques ya ubicados del paralelo en esta búsqueda, por día."""
+        por_dia: dict[str, list[tuple[int, int]]] = {}
+        for (codigo, _), asignacion in self._asignaciones.items():
+            if codigo == paralelo.codigo:
+                for h in asignacion.horarios:
+                    por_dia.setdefault(h.dia, []).append((_minutos(h.hora_inicio), _minutos(h.hora_fin)))
+        return por_dia
+
+    def _ordenar_por_huecos(self, tarea: TareaBloque, opciones: list[_Opcion]) -> None:
+        """Heurística voraz: primero lo que menos huecos añade al paralelo.
+
+        Criterio (de mayor a menor prioridad): minutos de hueco que añade la
+        opción en su día, preferir un día ya usado por el paralelo, luego el
+        orden de la semana y la hora de inicio. A igualdad, se conserva el
+        orden de docentes y aulas. Solo ordena la búsqueda: no descarta nada.
+        """
+        por_dia = self._intervalos_del_paralelo(tarea.paralelo)
+
+        def costo(opcion: _Opcion):
+            previos = por_dia.get(opcion.dia, [])
+            adicional = (_minutos_de_huecos(previos + [(opcion.inicio, opcion.fin)])
+                         - _minutos_de_huecos(previos))
+            return (adicional, 0 if previos else 1, DIAS.index(opcion.dia), opcion.inicio)
+
+        opciones.sort(key=costo)
+
     def _opciones(self, tarea: TareaBloque) -> tuple[list[_Opcion], Counter]:
         rechazos: Counter = Counter()
         clave = (tarea.paralelo.codigo, tarea.asignatura.codigo)
@@ -212,6 +249,8 @@ class _Busqueda:
                             rechazos[f"El aula {aula.codigo_aula} ya está ocupada en la propuesta."] += 1
                             continue
                         opciones.append(_Opcion(docente, dia, inicio, fin, aula))
+                        if self._config.minimizar_huecos:
+                            self._ordenar_por_huecos(tarea, opciones)
         return opciones, rechazos
 
     # ---- diagnóstico -----------------------------------------------------
@@ -378,7 +417,10 @@ class GeneradorHorarios:
 
         motivo = (
             f"Propuesta completa: {len(propuesta)} bloques para {len(pendientes)} paralelo(s), "
-            f"con {propuesta.huecos_minutos} min de huecos. Es la primera solución válida "
-            f"encontrada ({busqueda.nodos} pasos de búsqueda)."
+            f"con {propuesta.huecos_minutos} min de huecos ({busqueda.nodos} pasos de búsqueda). "
+            + ("Se probaron primero las ubicaciones que dejan menos huecos; es una heurística, "
+               "no una prueba de que sea el mejor horario posible."
+               if self._config.minimizar_huecos else
+               "Es la primera solución válida encontrada, sin buscar reducir huecos.")
         )
         return ResultadoGeneracion(propuesta, motivo, busqueda.nodos, False, tuple(omitidos))
