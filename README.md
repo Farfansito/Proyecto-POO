@@ -1,10 +1,11 @@
 # SCHOS — Sistema de Organización de Horarios Académicos
 
-Aplicación de escritorio en Tkinter, con alternativa de consola, para gestionar periodos, recursos académicos, personas, aulas, horarios y matrículas.
+Aplicación de escritorio con CustomTkinter, basada en Tkinter, y alternativa de consola para gestionar periodos, recursos académicos, personas, aulas, horarios y matrículas.
 
 ## Requisitos
 
 - Python 3.10 o superior.
+- CustomTkinter 6.0.0 para la interfaz de escritorio.
 - reportlab para exportar a PDF.
 - pillow para exportar a PNG.
 

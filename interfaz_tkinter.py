@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import tkinter as tk
+import customtkinter as ctk
 from datetime import date, time
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox
 
 from aplicacion import SistemaSCHOS
 from configuracion import DIAS, JORNADAS
@@ -27,6 +28,7 @@ from servicios.gestor_horarios import GestorHorarios
 from servicios.servicio_generacion import ServicioGeneracion
 from servicios.registro_aulas import ServicioRegistroAulas
 from servicios.renderizador_horario import nombre_dia, nombre_sesion
+from tema_schos import iniciar_tema, widgets as ttk
 
 
 PALETA = {
@@ -46,15 +48,16 @@ PALETA = {
 }
 
 
-class SCHOSApp(tk.Tk):
+class SCHOSApp(ctk.CTk):
     """Ventana principal y flujo de interacción de SCHOS."""
 
     def __init__(self, ruta_datos=None):
+        iniciar_tema()
         super().__init__()
         self.title("SCHOS · Gestión académica")
         self.geometry("1360x860")
         self.minsize(1120, 720)
-        self.configure(bg=PALETA["fondo"])
+        self.configure(fg_color=PALETA["fondo"])
         if ruta_datos is None:
             ruta_datos = Path(__file__).resolve().parent / "datos" / "schos.json"
         self.almacen = AlmacenJSON(ruta_datos)
@@ -79,26 +82,7 @@ class SCHOSApp(tk.Tk):
         self.protocol("WM_DELETE_WINDOW", self._cerrar)
 
     def _configurar_estilos(self):
-        estilo = ttk.Style(self)
-        estilo.theme_use("clam")
-        estilo.configure("TFrame", background=PALETA["fondo"])
-        estilo.configure("Card.TFrame", background=PALETA["blanco"])
-        estilo.configure("TLabel", background=PALETA["fondo"], foreground=PALETA["tinta"], font=("Segoe UI", 10))
-        estilo.configure("Card.TLabel", background=PALETA["blanco"], foreground=PALETA["tinta"], font=("Segoe UI", 10))
-        estilo.configure("Muted.TLabel", background=PALETA["fondo"], foreground=PALETA["suave"], font=("Segoe UI", 9))
-        estilo.configure("CardMuted.TLabel", background=PALETA["blanco"], foreground=PALETA["suave"], font=("Segoe UI", 9))
-        estilo.configure("Title.TLabel", background=PALETA["fondo"], foreground=PALETA["tinta"], font=("Segoe UI Semibold", 23))
-        estilo.configure("CardTitle.TLabel", background=PALETA["blanco"], foreground=PALETA["tinta"], font=("Segoe UI Semibold", 13))
-        estilo.configure("Metric.TLabel", background=PALETA["blanco"], foreground=PALETA["azul"], font=("Segoe UI Semibold", 26))
-        estilo.configure("Primary.TButton", background=PALETA["azul"], foreground="white", padding=(13, 9), font=("Segoe UI Semibold", 9), borderwidth=0)
-        estilo.map("Primary.TButton", background=[("active", PALETA["azul_oscuro"]), ("disabled", "#aeb9c7")])
-        estilo.configure("Secondary.TButton", background=PALETA["azul_claro"], foreground=PALETA["azul"], padding=(11, 8), borderwidth=0)
-        estilo.map("Secondary.TButton", background=[("active", "#d9e6f5")])
-        estilo.configure("Treeview", background=PALETA["blanco"], fieldbackground=PALETA["blanco"], foreground=PALETA["tinta"], rowheight=32, borderwidth=0, font=("Segoe UI", 9))
-        estilo.configure("Treeview.Heading", background="#edf2f8", foreground=PALETA["suave"], font=("Segoe UI Semibold", 9), padding=(8, 9), borderwidth=0)
-        estilo.map("Treeview", background=[("selected", PALETA["azul_claro"])], foreground=[("selected", PALETA["tinta"])])
-        estilo.configure("TEntry", padding=8, fieldbackground=PALETA["blanco"])
-        estilo.configure("TCombobox", padding=7, fieldbackground=PALETA["blanco"])
+        """El tema de color y los widgets consistentes viven en tema_schos."""
 
     def _crear_estructura(self):
         self.columnconfigure(1, weight=1)
@@ -130,28 +114,23 @@ class SCHOSApp(tk.Tk):
             self.iconphoto(True, self.logo_icono)
         else:
             tk.Label(marca, text="SCHOS", bg=PALETA["sidebar"], fg="white", font=("Segoe UI Semibold", 20)).pack(anchor="center")
-        tk.Label(marca, text="GESTI\u00d3N ACAD\u00c9MICA", bg=PALETA["sidebar"], fg="#b8c9dc", font=("Segoe UI Semibold", 8)).pack(anchor="center")
-        tk.Label(self.sidebar, text="ESPACIO DE TRABAJO", bg=PALETA["sidebar"], fg="#8098b0", font=("Segoe UI Semibold", 8)).pack(anchor="w", padx=21, pady=(0, 10))
+        tk.Label(marca, text="GESTI\u00d3N ACAD\u00c9MICA", bg=PALETA["sidebar"], fg="#b8c9dc", font=("Segoe UI Semibold", 9)).pack(anchor="center")
+        tk.Label(self.sidebar, text="ESPACIO DE TRABAJO", bg=PALETA["sidebar"], fg="#8098b0", font=("Segoe UI Semibold", 9)).pack(anchor="w", padx=21, pady=(0, 10))
         for nombre, icono in (("Inicio", "⌂"), ("Académico", "▦"), ("Personas y aulas", "◉"), ("Planificación", "▤"), ("Matrícula", "＋"), ("Exportar horarios", "⇩")):
-            boton = tk.Button(
+            boton = ctk.CTkButton(
                 self.sidebar,
                 text=f"{icono}   {nombre}",
                 anchor="w",
                 command=lambda pagina=nombre: self.mostrar_pagina(pagina),
-                bg=PALETA["sidebar"],
-                fg=PALETA["sidebar_texto"],
-                activebackground=PALETA["sidebar_activo"],
-                activeforeground="white",
-                relief="flat",
-                bd=0,
-                padx=19,
-                pady=12,
-                font=("Segoe UI", 10),
+                fg_color=PALETA["sidebar"],
+                text_color=PALETA["sidebar_texto"],
+                hover_color=PALETA["sidebar_activo"],
+                corner_radius=11,
+                height=42,
+                font=("Segoe UI", 11),
                 cursor="hand2",
             )
-            boton.pack(fill="x", padx=10, pady=2)
-            boton.bind("<Enter>", lambda e, b=boton: b.configure(bg=PALETA["sidebar_activo"]))
-            boton.bind("<Leave>", lambda e, b=boton: self._restaurar_boton(b))
+            boton.pack(fill="x", padx=10, pady=3)
             boton.pagina = nombre
             if not hasattr(self, "botones_nav"):
                 self.botones_nav = []
@@ -159,15 +138,15 @@ class SCHOSApp(tk.Tk):
         tk.Frame(self.sidebar, bg="#34506c", height=1).pack(fill="x", padx=18, pady=(25, 14))
         tk.Label(self.sidebar, text="Proyecto de clase · POO", bg=PALETA["sidebar"], fg="#98aec4", font=("Segoe UI", 9)).pack(anchor="w", padx=21)
 
-        self.area = ttk.Frame(self)
+        self.area = ctk.CTkFrame(self, fg_color="transparent", corner_radius=0)
         self.area.grid(row=0, column=1, sticky="nsew")
         self.area.rowconfigure(1, weight=1)
         self.area.columnconfigure(0, weight=1)
-        self.topbar = tk.Frame(self.area, bg=PALETA["blanco"], height=65)
+        self.topbar = ctk.CTkFrame(self.area, fg_color=PALETA["blanco"], corner_radius=0, height=65)
         self.topbar.grid(row=0, column=0, sticky="ew")
         self.topbar.grid_propagate(False)
-        tk.Label(self.topbar, text="Sistema de Organización de Horarios Académicos", bg=PALETA["blanco"], fg=PALETA["suave"], font=("Segoe UI", 10)).pack(side="left", padx=28)
-        self.estado_lbl = tk.Label(self.topbar, textvariable=self.estado, bg=PALETA["blanco"], fg=PALETA["verde"], font=("Segoe UI", 9))
+        tk.Label(self.topbar, text="Sistema de Organización de Horarios Académicos", bg=PALETA["blanco"], fg=PALETA["suave"], font=("Segoe UI", 11)).pack(side="left", padx=28)
+        self.estado_lbl = ctk.CTkLabel(self.topbar, textvariable=self.estado, fg_color="transparent", text_color=PALETA["verde"], font=("Segoe UI", 10))
         self.estado_lbl.pack(side="right", padx=(0, 14))
         ttk.Button(self.topbar, text="Guardar cambios", style="Secondary.TButton", command=self.guardar).pack(side="right", pady=10)
 
@@ -176,10 +155,21 @@ class SCHOSApp(tk.Tk):
         self.scroll = ttk.Scrollbar(self.area, orient="vertical", command=self.canvas.yview)
         self.scroll.grid(row=1, column=1, sticky="ns")
         self.canvas.configure(yscrollcommand=self.scroll.set)
-        self.contenido = ttk.Frame(self.canvas, padding=(30, 25, 30, 28))
-        self.ventana_contenido = self.canvas.create_window((0, 0), window=self.contenido, anchor="nw")
-        self.contenido.bind("<Configure>", lambda _e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        self.canvas.bind("<Configure>", lambda evento: self.canvas.itemconfigure(self.ventana_contenido, width=evento.width))
+        self.contenido = ctk.CTkFrame(self.canvas, fg_color="transparent", corner_radius=0)
+        self.ventana_contenido = self.canvas.create_window((28, 24), window=self.contenido, anchor="nw")
+
+        def actualizar_region(_evento=None):
+            caja = self.canvas.bbox("all")
+            if caja:
+                self.canvas.configure(scrollregion=(caja[0], caja[1], caja[2], caja[3] + 24))
+
+        self.contenido.bind("<Configure>", actualizar_region)
+
+        def ajustar_ancho(evento):
+            self.canvas.itemconfigure(self.ventana_contenido, width=max(evento.width - 56, 200))
+            actualizar_region()
+
+        self.canvas.bind("<Configure>", ajustar_ancho)
         self.canvas.bind_all("<MouseWheel>", self._rueda)
         self.contenido.columnconfigure(0, weight=1)
         self.area.bind("<Configure>", lambda _e: self._ajustar_sidebar())
@@ -192,8 +182,11 @@ class SCHOSApp(tk.Tk):
         self.canvas.yview_scroll(int(-evento.delta / 120), "units")
 
     def _restaurar_boton(self, boton):
-        color = PALETA["sidebar_activo"] if boton.pagina == self.pagina_actual else PALETA["sidebar"]
-        boton.configure(bg=color)
+        activo = boton.pagina == self.pagina_actual
+        boton.configure(
+            fg_color=PALETA["sidebar_activo"] if activo else PALETA["sidebar"],
+            text_color="white" if activo else PALETA["sidebar_texto"],
+        )
 
     def _limpiar(self):
         for widget in self.contenido.winfo_children():
@@ -201,7 +194,7 @@ class SCHOSApp(tk.Tk):
 
     def _encabezado(self, titulo, subtitulo):
         if titulo == "Panel de control":
-            bloque = tk.Frame(self.contenido, bg="#173f70", height=112)
+            bloque = ctk.CTkFrame(self.contenido, fg_color="#173f70", corner_radius=18, height=112)
             bloque.grid(row=0, column=0, sticky="ew", pady=(0, 22))
             bloque.grid_propagate(False)
             tk.Frame(bloque, bg="#4d9cff", width=5).pack(side="left", fill="y")
@@ -214,10 +207,25 @@ class SCHOSApp(tk.Tk):
             for x in (21, 29, 37):
                 for y in (31, 39):
                     icono.create_rectangle(x - 2, y - 2, x + 2, y + 2, fill="#5b8fcd", outline="")
+            campus = tk.Canvas(
+                bloque,
+                width=190,
+                height=92,
+                bg="#173f70",
+                highlightthickness=0,
+            )
+            campus.pack(side="right", padx=(8, 20), pady=10)
+            tinta_dibujo = "#2b5e98"
+            campus.create_polygon(28, 42, 94, 12, 160, 42, outline=tinta_dibujo, fill="", width=3)
+            campus.create_line(36, 46, 152, 46, fill=tinta_dibujo, width=3)
+            campus.create_rectangle(42, 47, 146, 76, outline=tinta_dibujo, width=3)
+            for x in (55, 78, 101, 124):
+                campus.create_line(x, 49, x, 74, fill=tinta_dibujo, width=4)
+            campus.create_line(30, 78, 158, 78, fill=tinta_dibujo, width=3)
             textos = tk.Frame(bloque, bg="#173f70")
             textos.pack(side="left", fill="both", expand=True, pady=23)
             tk.Label(textos, text="Bienvenido al panel de control", bg="#173f70", fg="white", font=("Segoe UI Semibold", 20)).pack(anchor="w")
-            tk.Label(textos, text=subtitulo, bg="#173f70", fg="#d6e4f4", font=("Segoe UI", 10)).pack(anchor="w", pady=(5, 0))
+            tk.Label(textos, text=subtitulo, bg="#173f70", fg="#d6e4f4", font=("Segoe UI", 12)).pack(anchor="w", pady=(5, 0))
             return
         bloque = ttk.Frame(self.contenido)
         bloque.grid(row=0, column=0, sticky="ew", pady=(0, 22))
@@ -225,11 +233,17 @@ class SCHOSApp(tk.Tk):
         ttk.Label(bloque, text=subtitulo, style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
 
     def _tarjeta(self, parent, titulo=None, texto=None, grid=None):
-        tarjeta = tk.Frame(parent, bg=PALETA["blanco"], highlightbackground=PALETA["borde"], highlightthickness=1, bd=0)
+        tarjeta = ctk.CTkFrame(
+            parent,
+            fg_color=PALETA["blanco"],
+            border_color=PALETA["borde"],
+            border_width=1,
+            corner_radius=16,
+        )
         tarjeta.grid(**(grid or {}))
         tarjeta.columnconfigure(0, weight=1)
-        interior = ttk.Frame(tarjeta, style="Card.TFrame", padding=18)
-        interior.pack(fill="both", expand=True)
+        interior = ctk.CTkFrame(tarjeta, fg_color="transparent", corner_radius=14)
+        interior.pack(fill="both", expand=True, padx=17, pady=15)
         if titulo:
             ttk.Label(interior, text=titulo, style="CardTitle.TLabel").pack(anchor="w")
         if texto:
@@ -252,16 +266,11 @@ class SCHOSApp(tk.Tk):
 
     @staticmethod
     def _tabla(parent, columnas, encabezados, alturas=6):
-        marco = ttk.Frame(parent, style="Card.TFrame")
-        marco.pack(fill="both", expand=True, pady=(12, 0))
-        tabla = ttk.Treeview(marco, columns=columnas, show="headings", height=alturas)
+        tabla = ttk.Treeview(parent, columns=columnas, show="headings", height=max(170, alturas * 42))
+        tabla.pack(fill="both", expand=True, pady=(12, 0))
         for col, titulo in zip(columnas, encabezados):
             tabla.heading(col, text=titulo)
             tabla.column(col, width=135, anchor="w")
-        scroll = ttk.Scrollbar(marco, orient="vertical", command=tabla.yview)
-        tabla.configure(yscrollcommand=scroll.set)
-        tabla.pack(side="left", fill="both", expand=True)
-        scroll.pack(side="right", fill="y")
         return tabla
 
     def _completar(self, callback):
@@ -278,12 +287,12 @@ class SCHOSApp(tk.Tk):
         try:
             self.almacen.guardar(self.sistema)
             self.estado.set("Guardado ahora")
-            self.estado_lbl.configure(fg=PALETA["verde"])
+            self.estado_lbl.configure(text_color=PALETA["verde"])
             if not silencioso:
                 messagebox.showinfo("SCHOS", "Los datos se guardaron correctamente.", parent=self)
         except (OSError, ValueError) as error:
             self.estado.set("No se pudo guardar")
-            self.estado_lbl.configure(fg="#b44343")
+            self.estado_lbl.configure(text_color="#b44343")
             if not silencioso:
                 messagebox.showerror("Error al guardar", str(error), parent=self)
 
@@ -679,36 +688,37 @@ class SCHOSApp(tk.Tk):
         marco_lista = ttk.Frame(aviso, style="Card.TFrame")
         marco_lista.pack(fill="x", pady=(4, 8))
         docentes = sorted(docentes, key=lambda d: d.id)
-        lista = tk.Listbox(
+        lista = ctk.CTkScrollableFrame(
             marco_lista,
-            selectmode=tk.MULTIPLE,
-            exportselection=False,
-            height=min(max(len(docentes), 3), 7),
-            bg=PALETA["blanco"],
-            fg=PALETA["tinta"],
-            selectbackground=PALETA["azul"],
-            selectforeground="white",
-            relief="flat",
-            highlightthickness=1,
-            highlightbackground=PALETA["borde"],
-            font=("Segoe UI", 9),
+            fg_color=PALETA["blanco"],
+            corner_radius=10,
+            height=170,
         )
-        lista.pack(side="left", fill="x", expand=True)
-        scroll_lista = ttk.Scrollbar(marco_lista, orient="vertical", command=lista.yview)
-        scroll_lista.pack(side="right", fill="y")
-        lista.configure(yscrollcommand=scroll_lista.set)
+        lista.pack(fill="x", expand=True)
+        docente_vars = {}
         for docente in docentes:
-            lista.insert("end", f"ID {docente.id} · {docente.nombre} · {docente.especialidad}")
+            seleccion = tk.BooleanVar(value=False)
+            docente_vars[docente.id] = seleccion
+            ctk.CTkCheckBox(
+                lista,
+                text=f"{docente.nombre} · {docente.especialidad}",
+                variable=seleccion,
+                text_color=PALETA["tinta"],
+                fg_color=PALETA["azul"],
+                hover_color=PALETA["azul_oscuro"],
+                border_color=PALETA["borde"],
+                corner_radius=5,
+                font=("Segoe UI", 11),
+            ).pack(anchor="w", fill="x", padx=10, pady=6)
 
         estado_matriz = tk.StringVar(value="")
         ttk.Label(aviso, textvariable=estado_matriz, style="CardMuted.TLabel").pack(anchor="w", pady=(0, 8))
 
         def actualizar_seleccion(*_):
-            lista.selection_clear(0, "end")
             codigo = materia_sel.get().split(" · ", 1)[0]
-            for indice, docente in enumerate(docentes):
-                if docente.id in self.sistema.candidatos_docente.get(codigo, ()):
-                    lista.selection_set(indice)
+            ids_guardados = self.sistema.candidatos_docente.get(codigo, ())
+            for identificador, variable in docente_vars.items():
+                variable.set(identificador in ids_guardados)
             cantidad = len(self.sistema.candidatos_docente.get(codigo, ()))
             estado_matriz.set(f"{cantidad} docente(s) habilitado(s) para esta asignatura.")
 
@@ -722,7 +732,7 @@ class SCHOSApp(tk.Tk):
             codigo = materia_sel.get().split(" · ", 1)[0]
             if codigo not in asignaturas:
                 raise ValueError("Selecciona una asignatura.")
-            ids = [docentes[indice].id for indice in lista.curselection()]
+            ids = [identificador for identificador, variable in docente_vars.items() if variable.get()]
             self.sistema.establecer_candidatos_docente(codigo, ids)
 
         ttk.Button(
@@ -773,8 +783,8 @@ class SCHOSApp(tk.Tk):
         ventana.minsize(820, 420)
         ventana.transient(self)
         ventana.grab_set()
-        cuerpo = ttk.Frame(ventana, padding=18)
-        cuerpo.pack(fill="both", expand=True)
+        cuerpo = ttk.Frame(ventana)
+        cuerpo.pack(fill="both", expand=True, padx=18, pady=18)
         ttk.Label(cuerpo, text=resultado.motivo, wraplength=940, style="CardTitle.TLabel").pack(anchor="w", pady=(0, 12))
         if resultado.paralelos_omitidos:
             ttk.Label(
@@ -784,16 +794,13 @@ class SCHOSApp(tk.Tk):
             ).pack(anchor="w", pady=(0, 8))
 
         columnas = ("paralelo", "asignatura", "docente", "dia", "hora", "aula", "sesion")
-        tabla = ttk.Treeview(cuerpo, columns=columnas, show="headings", height=14)
+        tabla = ttk.Treeview(cuerpo, columns=columnas, show="headings", height=420)
         titulos = ("Paralelo", "Asignatura", "Docente", "Día", "Horario", "Aula", "Sesión")
         anchos = (85, 220, 160, 105, 115, 95, 95)
         for columna, titulo, ancho in zip(columnas, titulos, anchos):
             tabla.heading(columna, text=titulo)
             tabla.column(columna, width=ancho, minwidth=70, anchor="w")
-        scroll = ttk.Scrollbar(cuerpo, orient="vertical", command=tabla.yview)
-        tabla.configure(yscrollcommand=scroll.set)
-        tabla.pack(side="left", fill="both", expand=True)
-        scroll.pack(side="right", fill="y")
+        tabla.pack(fill="both", expand=True)
 
         paralelos = {p.codigo: p for p in self.sistema.periodo.paralelos}
         docentes = {
@@ -837,7 +844,7 @@ class SCHOSApp(tk.Tk):
                 self.almacen.guardar(self.sistema)
             except (OSError, ValueError) as error:
                 self.estado.set("Horario aplicado; falta guardar")
-                self.estado_lbl.configure(fg=PALETA["ambar"])
+                self.estado_lbl.configure(text_color=PALETA["ambar"])
                 messagebox.showwarning(
                     "Horario aplicado en memoria",
                     f"Se crearon {len(creadas)} asignaciones, pero no se pudo guardar el JSON: {error}\nUsa Guardar cambios para volver a intentarlo.",
@@ -845,7 +852,7 @@ class SCHOSApp(tk.Tk):
                 )
                 return
             self.estado.set("Horario generado y guardado")
-            self.estado_lbl.configure(fg=PALETA["verde"])
+            self.estado_lbl.configure(text_color=PALETA["verde"])
             messagebox.showinfo(
                 "Horario generado",
                 f"Propuesta aceptada: {len(creadas)} asignacion(es) creada(s) y guardada(s).",
