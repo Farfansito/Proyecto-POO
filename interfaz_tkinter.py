@@ -277,7 +277,11 @@ class SCHOSApp(ctk.CTk):
     @staticmethod
     def _tabla(parent, columnas, encabezados, alturas=6, vacio=MENSAJE_TABLA_VACIA, scroll=False):
         tabla = ttk.Treeview(parent, columns=columnas, show="headings", height=max(170, alturas * 42), vacio=vacio, scroll=scroll)
-        tabla.pack(fill="both", expand=True, pady=(4, 0))
+        if scroll:
+            # Altura fija: el contenedor no crece con los registros, solo se desplaza por dentro.
+            tabla.pack(fill="x", expand=False, pady=(4, 0))
+        else:
+            tabla.pack(fill="both", expand=True, pady=(4, 0))
         for col, titulo in zip(columnas, encabezados):
             tabla.heading(col, text=titulo)
             tabla.column(col, width=135, anchor="w")
@@ -663,7 +667,7 @@ class SCHOSApp(ctk.CTk):
         self._boton(aulas, "Registrar aula", lambda: self._completar(registrar_aula), "Secondary.TButton", "mas").pack(anchor="w", pady=(10, 0))
 
         listado = self._tarjeta(cuerpo, "Registros actuales", "Docentes, estudiantes y aulas ya registrados.", grid={"row": 1, "column": 1, "sticky": "nsew", "padx": (8, 0), "pady": 8}, simbolo="lista")
-        tabla = self._tabla(listado, ("tipo", "nombre", "detalle"), ("Tipo", "Nombre", "Detalle"), alturas=9)
+        tabla = self._tabla(listado, ("tipo", "nombre", "detalle"), ("Tipo", "Nombre", "Detalle"), alturas=9, scroll=True)
         for usuario in self.sistema.usuarios.values():
             if isinstance(usuario, Docente):
                 tabla.insert("", "end", values=("Docente", usuario.nombre, f"{usuario.especialidad} · {usuario.max_horas_semanales} h/sem"))

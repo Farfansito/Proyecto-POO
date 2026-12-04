@@ -193,6 +193,9 @@ class RoundedScrollbar(ctk.CTkScrollbar):
         super().__init__(master, **kwargs)
 
 
+SCROLLBAR_ANCHO = 16  # ancho de la barra de CTkScrollableFrame (en píxeles)
+
+
 class SCHOSTable(ctk.CTkFrame):
     """Tabla con cabecera personalizada, filas alternadas y estado vacío.
 
@@ -219,7 +222,9 @@ class SCHOSTable(ctk.CTkFrame):
         self._vacio_texto = vacio
         self._vacio = None
         self._header = ctk.CTkFrame(self, fg_color=TABLE_HEAD, corner_radius=10, height=40)
-        self._header.pack(fill="x", padx=6, pady=(6, 2))
+        # Con desplazamiento propio, la cabecera reserva el ancho de la barra
+        # vertical para que sus columnas queden alineadas con las filas.
+        self._header.pack(fill="x", padx=(6, 6 + (SCROLLBAR_ANCHO if scroll else 0)), pady=(6, 2))
         if scroll:
             self.configure(height=height)
             self.pack_propagate(False)
