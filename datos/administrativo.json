@@ -1,0 +1,1874 @@
+{
+  "version": 2,
+  "docentes": [
+    {
+      "id": 1,
+      "nombre": "Marcos Alcívar Zambrano",
+      "correo": "marcos.alcivar@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniero en Software",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nombre": "Diana Cedeño Loor",
+      "correo": "diana.cedeno@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniera en Software",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nombre": "Luis Mero Intriago",
+      "correo": "luis.mero@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniero en TI",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nombre": "Karla Vera Mendoza",
+      "correo": "karla.vera@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniera en TI",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nombre": "Jorge Párraga Delgado",
+      "correo": "jorge.parraga@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniero en Sistemas",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "nombre": "Verónica Macías Pico",
+      "correo": "veronica.macias@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniera en Sistemas",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "nombre": "Andrés Zambrano Chávez",
+      "correo": "andres.zambrano@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniero en Telematica",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "nombre": "Paola Moreira Bravo",
+      "correo": "paola.moreira@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniera en Telematica",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "nombre": "Fabricio Cevallos Mieles",
+      "correo": "fabricio.cevallos@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniero en Informatica",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "nombre": "Gabriela Sabando Rivas",
+      "correo": "gabriela.sabando@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniera en Informatica",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "nombre": "Wilmer Loor Santana",
+      "correo": "wilmer.loor@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniero en Software",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "nombre": "Mariuxi Delgado Cobeña",
+      "correo": "mariuxi.delgado@uleam.edu.ec",
+      "tipo": "DOCENTE",
+      "especialidad": "Ingeniera en TI",
+      "max_horas_semanales": 20,
+      "disponibilidades": [
+        {
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        },
+        {
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "18:00"
+        }
+      ]
+    }
+  ],
+  "estudiantes": [
+    {
+      "id": 13,
+      "nombre": "Darwin Intriago Alcívar",
+      "correo": "darwin.intriago@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1355626258",
+      "carrera": "Software"
+    },
+    {
+      "id": 14,
+      "nombre": "Sebastián Mero García",
+      "correo": "sebastian.mero@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1355414465",
+      "carrera": "Software"
+    },
+    {
+      "id": 15,
+      "nombre": "Josué Lucas Cañarte",
+      "correo": "josue.lucas@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1316762754",
+      "carrera": "Software"
+    },
+    {
+      "id": 16,
+      "nombre": "Paola Fernández Muñoz",
+      "correo": "paola.fernandez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1310574817",
+      "carrera": "Software"
+    },
+    {
+      "id": 17,
+      "nombre": "Ariana Vélez Anchundia",
+      "correo": "ariana.velez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1302491194",
+      "carrera": "Software"
+    },
+    {
+      "id": 18,
+      "nombre": "Ingrid Giler Mero",
+      "correo": "ingrid.giler@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1333301495",
+      "carrera": "Software"
+    },
+    {
+      "id": 19,
+      "nombre": "Katherine Zambrano Briones",
+      "correo": "katherine.zambrano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1351925704",
+      "carrera": "Software"
+    },
+    {
+      "id": 20,
+      "nombre": "Josué García Menéndez",
+      "correo": "josue.garcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1344867732",
+      "carrera": "Software"
+    },
+    {
+      "id": 21,
+      "nombre": "Byron Sabando Cevallos",
+      "correo": "byron.sabando@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1340749827",
+      "carrera": "Software"
+    },
+    {
+      "id": 22,
+      "nombre": "Cristian Vera Guillén",
+      "correo": "cristian.vera@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1304762477",
+      "carrera": "Software"
+    },
+    {
+      "id": 23,
+      "nombre": "Odalys Palacios Sabando",
+      "correo": "odalys.palacios@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1323986800",
+      "carrera": "Software"
+    },
+    {
+      "id": 24,
+      "nombre": "Henry Napa Macías",
+      "correo": "henry.napa@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1316943453",
+      "carrera": "Software"
+    },
+    {
+      "id": 25,
+      "nombre": "Kimberly Basurto Rivas",
+      "correo": "kimberly.basurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1323113462",
+      "carrera": "Software"
+    },
+    {
+      "id": 26,
+      "nombre": "Jorge Espinales Demera",
+      "correo": "jorge.espinales@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1310693492",
+      "carrera": "Software"
+    },
+    {
+      "id": 27,
+      "nombre": "Paola Andrade Intriago",
+      "correo": "paola.andrade@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1346413683",
+      "carrera": "Software"
+    },
+    {
+      "id": 28,
+      "nombre": "Andrea Intriago Farfán",
+      "correo": "andrea.intriago@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1315662021",
+      "carrera": "Software"
+    },
+    {
+      "id": 29,
+      "nombre": "Ingrid Mora Chávez",
+      "correo": "ingrid.mora@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1314137330",
+      "carrera": "Software"
+    },
+    {
+      "id": 30,
+      "nombre": "Andrés Pico Plúa",
+      "correo": "andres.pico@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1342827167",
+      "carrera": "Software"
+    },
+    {
+      "id": 31,
+      "nombre": "Ingrid García Valencia",
+      "correo": "ingrid.garcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1307227734",
+      "carrera": "Software"
+    },
+    {
+      "id": 32,
+      "nombre": "Nelson Andrade Rivas",
+      "correo": "nelson.andrade@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1341339701",
+      "carrera": "Software"
+    },
+    {
+      "id": 33,
+      "nombre": "Óscar Anchundia Rivas",
+      "correo": "oscar.anchundia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1330362995",
+      "carrera": "Software"
+    },
+    {
+      "id": 34,
+      "nombre": "Fernando Cedeño Palacios",
+      "correo": "fernando.cedeno@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1319446744",
+      "carrera": "Software"
+    },
+    {
+      "id": 35,
+      "nombre": "Luis Loor Cedeño",
+      "correo": "luis.loor@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1318818240",
+      "carrera": "Software"
+    },
+    {
+      "id": 36,
+      "nombre": "Byron Menéndez Carvajal",
+      "correo": "byron.menendez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1343524755",
+      "carrera": "Software"
+    },
+    {
+      "id": 37,
+      "nombre": "Fernando Pincay Pincay",
+      "correo": "fernando.pincay@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1330526839",
+      "carrera": "Software"
+    },
+    {
+      "id": 38,
+      "nombre": "Sofía Quijije Solórzano",
+      "correo": "sofia.quijije@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1325591103",
+      "carrera": "Software"
+    },
+    {
+      "id": 39,
+      "nombre": "Cristina Jaramillo Solórzano",
+      "correo": "cristina.jaramillo@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1308377017",
+      "carrera": "Software"
+    },
+    {
+      "id": 40,
+      "nombre": "Nayeli Cusme García",
+      "correo": "nayeli.cusme@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1326446158",
+      "carrera": "Software"
+    },
+    {
+      "id": 41,
+      "nombre": "Belén Cañarte Barcia",
+      "correo": "belen.canarte@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1334027594",
+      "carrera": "Software"
+    },
+    {
+      "id": 42,
+      "nombre": "Nicole Cusme Pazmiño",
+      "correo": "nicole.cusme@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1308620119",
+      "carrera": "Software"
+    },
+    {
+      "id": 43,
+      "nombre": "Dayana Salazar Cevallos",
+      "correo": "dayana.salazar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1331791598",
+      "carrera": "Software"
+    },
+    {
+      "id": 44,
+      "nombre": "Carlos Demera Quijije",
+      "correo": "carlos.demera@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1315752798",
+      "carrera": "Software"
+    },
+    {
+      "id": 45,
+      "nombre": "Anthony Ortiz Zamora",
+      "correo": "anthony.ortiz@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1346107871",
+      "carrera": "Software"
+    },
+    {
+      "id": 46,
+      "nombre": "Evelyn Villavicencio Anchundia",
+      "correo": "evelyn.villavicencio@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1336676554",
+      "carrera": "Software"
+    },
+    {
+      "id": 47,
+      "nombre": "Camila Macías García",
+      "correo": "camila.macias@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1346339060",
+      "carrera": "Software"
+    },
+    {
+      "id": 48,
+      "nombre": "Erick Vélez Vera",
+      "correo": "erick.velez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1349907996",
+      "carrera": "Software"
+    },
+    {
+      "id": 49,
+      "nombre": "Jamileth Alcívar Rodríguez",
+      "correo": "jamileth.alcivar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1339181487",
+      "carrera": "Software"
+    },
+    {
+      "id": 50,
+      "nombre": "Andrea Espinales Guillén",
+      "correo": "andrea.espinales@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1322374818",
+      "carrera": "Software"
+    },
+    {
+      "id": 51,
+      "nombre": "Evelyn Cedeño Cobeña",
+      "correo": "evelyn.cedeno@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1320665563",
+      "carrera": "Software"
+    },
+    {
+      "id": 52,
+      "nombre": "Wilson Cusme Macías",
+      "correo": "wilson.cusme@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1356586840",
+      "carrera": "Software"
+    },
+    {
+      "id": 53,
+      "nombre": "Xavier Párraga Barcia",
+      "correo": "xavier.parraga@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1352244220",
+      "carrera": "Software"
+    },
+    {
+      "id": 54,
+      "nombre": "Carlos Santana Cusme",
+      "correo": "carlos.santana@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1311029357",
+      "carrera": "Software"
+    },
+    {
+      "id": 55,
+      "nombre": "José Loor Toala",
+      "correo": "jose.loor@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1358266433",
+      "carrera": "Software"
+    },
+    {
+      "id": 56,
+      "nombre": "Katherine Farfán Menéndez",
+      "correo": "katherine.farfan@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1336041577",
+      "carrera": "Software"
+    },
+    {
+      "id": 57,
+      "nombre": "Darwin Briones Santana",
+      "correo": "darwin.briones@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1324969219",
+      "carrera": "Software"
+    },
+    {
+      "id": 58,
+      "nombre": "Sebastián Zamora Barcia",
+      "correo": "sebastian.zamora@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1306289768",
+      "carrera": "Software"
+    },
+    {
+      "id": 59,
+      "nombre": "Ana Cobeña Alcívar",
+      "correo": "ana.cobena@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1301132690",
+      "carrera": "Software"
+    },
+    {
+      "id": 60,
+      "nombre": "Gabriela Cedeño Palacios",
+      "correo": "gabriela.cedeno@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1345125189",
+      "carrera": "Software"
+    },
+    {
+      "id": 61,
+      "nombre": "Erick Sánchez Cobeña",
+      "correo": "erick.sanchez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1315457463",
+      "carrera": "Software"
+    },
+    {
+      "id": 62,
+      "nombre": "Sebastián Loor Cevallos",
+      "correo": "sebastian.loor@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1353695388",
+      "carrera": "Software"
+    },
+    {
+      "id": 63,
+      "nombre": "Iván Alarcón Chávez",
+      "correo": "ivan.alarcon@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1330312750",
+      "carrera": "Software"
+    },
+    {
+      "id": 64,
+      "nombre": "Jennifer Mero Salazar",
+      "correo": "jennifer.mero@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1354076844",
+      "carrera": "Software"
+    },
+    {
+      "id": 65,
+      "nombre": "Estefanía Zamora Muñoz",
+      "correo": "estefania.zamora@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1344688070",
+      "carrera": "Software"
+    },
+    {
+      "id": 66,
+      "nombre": "Jennifer Mieles Reyes",
+      "correo": "jennifer.mieles@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1301881023",
+      "carrera": "Software"
+    },
+    {
+      "id": 67,
+      "nombre": "Anthony Barcia Cobos",
+      "correo": "anthony.barcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1329603532",
+      "carrera": "Software"
+    },
+    {
+      "id": 68,
+      "nombre": "Yadira Mero Cobos",
+      "correo": "yadira.mero@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1327617492",
+      "carrera": "Software"
+    },
+    {
+      "id": 69,
+      "nombre": "Nicole Anchundia Cobos",
+      "correo": "nicole.anchundia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1339245522",
+      "carrera": "Software"
+    },
+    {
+      "id": 70,
+      "nombre": "Rosa Sabando Moreira",
+      "correo": "rosa.sabando@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1303652760",
+      "carrera": "Software"
+    },
+    {
+      "id": 71,
+      "nombre": "Camila Demera Moreira",
+      "correo": "camila.demera@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1338642190",
+      "carrera": "Software"
+    },
+    {
+      "id": 72,
+      "nombre": "Yadira Moreira Cevallos",
+      "correo": "yadira.moreira@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1358529087",
+      "carrera": "Software"
+    },
+    {
+      "id": 73,
+      "nombre": "Jennifer Pico Vargas",
+      "correo": "jennifer.pico@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1309706594",
+      "carrera": "Software"
+    },
+    {
+      "id": 74,
+      "nombre": "Sebastián Santana Fernández",
+      "correo": "sebastian.santana@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1357586591",
+      "carrera": "Software"
+    },
+    {
+      "id": 75,
+      "nombre": "Andrea Solórzano Sabando",
+      "correo": "andrea.solorzano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1314986017",
+      "carrera": "Software"
+    },
+    {
+      "id": 76,
+      "nombre": "Nayeli Salazar Alcívar",
+      "correo": "nayeli.salazar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1308448487",
+      "carrera": "Software"
+    },
+    {
+      "id": 77,
+      "nombre": "Lucía Pincay Barcia",
+      "correo": "lucia.pincay@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1348380336",
+      "carrera": "Software"
+    },
+    {
+      "id": 78,
+      "nombre": "Evelyn Santana Macías",
+      "correo": "evelyn.santana@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1335430508",
+      "carrera": "Software"
+    },
+    {
+      "id": 79,
+      "nombre": "Paola Basurto Delgado",
+      "correo": "paola.basurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1314731082",
+      "carrera": "Software"
+    },
+    {
+      "id": 80,
+      "nombre": "Génesis Palacios Chávez",
+      "correo": "genesis.palacios@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1334082557",
+      "carrera": "Software"
+    },
+    {
+      "id": 81,
+      "nombre": "Kimberly Alcívar Demera",
+      "correo": "kimberly.alcivar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1339567388",
+      "carrera": "Software"
+    },
+    {
+      "id": 82,
+      "nombre": "Cristina Basurto Macías",
+      "correo": "cristina.basurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1354786517",
+      "carrera": "Software"
+    },
+    {
+      "id": 83,
+      "nombre": "Ricardo Vera Cedeño",
+      "correo": "ricardo.vera@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1324495439",
+      "carrera": "Software"
+    },
+    {
+      "id": 84,
+      "nombre": "Lissette Macías Salazar",
+      "correo": "lissette.macias@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1328120736",
+      "carrera": "Software"
+    },
+    {
+      "id": 85,
+      "nombre": "Gema Delgado Zambrano",
+      "correo": "gema.delgado@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1343065098",
+      "carrera": "Software"
+    },
+    {
+      "id": 86,
+      "nombre": "Pamela Pincay Solórzano",
+      "correo": "pamela.pincay@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1316745593",
+      "carrera": "Software"
+    },
+    {
+      "id": 87,
+      "nombre": "Mario Pincay Farfán",
+      "correo": "mario.pincay@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1343008437",
+      "carrera": "Software"
+    },
+    {
+      "id": 88,
+      "nombre": "Ariana Macías Palacios",
+      "correo": "ariana.macias@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1338611807",
+      "carrera": "Software"
+    },
+    {
+      "id": 89,
+      "nombre": "Jhon Fernández Cedeño",
+      "correo": "jhon.fernandez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1326922562",
+      "carrera": "Software"
+    },
+    {
+      "id": 90,
+      "nombre": "Fabián Alarcón Cobos",
+      "correo": "fabian.alarcon@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1359639620",
+      "carrera": "Software"
+    },
+    {
+      "id": 91,
+      "nombre": "Alex Pico Rodríguez",
+      "correo": "alex.pico@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321319657",
+      "carrera": "Software"
+    },
+    {
+      "id": 92,
+      "nombre": "Jennifer Alcívar Plúa",
+      "correo": "jennifer.alcivar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1313803619",
+      "carrera": "Software"
+    },
+    {
+      "id": 93,
+      "nombre": "Miguel Briones Basurto",
+      "correo": "miguel.briones@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1316580826",
+      "carrera": "Software"
+    },
+    {
+      "id": 94,
+      "nombre": "Cristina Menéndez Rivas",
+      "correo": "cristina.menendez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1307884443",
+      "carrera": "Software"
+    },
+    {
+      "id": 95,
+      "nombre": "Camila Intriago Vargas",
+      "correo": "camila.intriago@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1315203628",
+      "carrera": "Software"
+    },
+    {
+      "id": 96,
+      "nombre": "Melanie Mora Pazmiño",
+      "correo": "melanie.mora@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1320075482",
+      "carrera": "Software"
+    },
+    {
+      "id": 97,
+      "nombre": "Wilson Valencia Bravo",
+      "correo": "wilson.valencia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321109587",
+      "carrera": "Software"
+    },
+    {
+      "id": 98,
+      "nombre": "David Cusme Plúa",
+      "correo": "david.cusme@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1325367355",
+      "carrera": "Software"
+    },
+    {
+      "id": 99,
+      "nombre": "Génesis Giler Briones",
+      "correo": "genesis.giler@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1336932841",
+      "carrera": "Software"
+    },
+    {
+      "id": 100,
+      "nombre": "Sofía Rodríguez Fernández",
+      "correo": "sofia.rodriguez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1306261395",
+      "carrera": "Software"
+    },
+    {
+      "id": 101,
+      "nombre": "Carla Anchundia Macías",
+      "correo": "carla.anchundia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1339632489",
+      "carrera": "Software"
+    },
+    {
+      "id": 102,
+      "nombre": "Joel Zamora Zamora",
+      "correo": "joel.zamora@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1354547604",
+      "carrera": "Software"
+    },
+    {
+      "id": 103,
+      "nombre": "Génesis Alcívar Demera",
+      "correo": "genesis.alcivar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1333866042",
+      "carrera": "Software"
+    },
+    {
+      "id": 104,
+      "nombre": "Iván Moreira Jaramillo",
+      "correo": "ivan.moreira@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1326800925",
+      "carrera": "Software"
+    },
+    {
+      "id": 105,
+      "nombre": "Iván Lucas Salazar",
+      "correo": "ivan.lucas@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1313212050",
+      "carrera": "Software"
+    },
+    {
+      "id": 106,
+      "nombre": "Joel Muñoz Salazar",
+      "correo": "joel.munoz@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1304247834",
+      "carrera": "Software"
+    },
+    {
+      "id": 107,
+      "nombre": "Sebastián Cedeño Cobos",
+      "correo": "sebastian.cedeno@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1306031640",
+      "carrera": "Software"
+    },
+    {
+      "id": 108,
+      "nombre": "Iván Pazmiño Anchundia",
+      "correo": "ivan.pazmino@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1327384291",
+      "carrera": "Software"
+    },
+    {
+      "id": 109,
+      "nombre": "Leslie Párraga Briones",
+      "correo": "leslie.parraga@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1359765581",
+      "carrera": "Software"
+    },
+    {
+      "id": 110,
+      "nombre": "Leonardo Basurto Reyes",
+      "correo": "leonardo.basurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1345583916",
+      "carrera": "Software"
+    },
+    {
+      "id": 111,
+      "nombre": "Leslie Barcia Sánchez",
+      "correo": "leslie.barcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1358972014",
+      "carrera": "Software"
+    },
+    {
+      "id": 112,
+      "nombre": "David Valencia Cañarte",
+      "correo": "david.valencia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1318864855",
+      "carrera": "Software"
+    },
+    {
+      "id": 113,
+      "nombre": "Josué Sabando Toala",
+      "correo": "josue.sabando@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1352279960",
+      "carrera": "Software"
+    },
+    {
+      "id": 114,
+      "nombre": "Estefanía Cobos Sánchez",
+      "correo": "estefania.cobos@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1346346636",
+      "carrera": "Software"
+    },
+    {
+      "id": 115,
+      "nombre": "Fabián Alcívar Chávez",
+      "correo": "fabian.alcivar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1323420891",
+      "carrera": "Software"
+    },
+    {
+      "id": 116,
+      "nombre": "Carlos Cobos Guillén",
+      "correo": "carlos.cobos@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1336620214",
+      "carrera": "Software"
+    },
+    {
+      "id": 117,
+      "nombre": "Rosa Cañarte Napa",
+      "correo": "rosa.canarte@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1309862058",
+      "carrera": "Software"
+    },
+    {
+      "id": 118,
+      "nombre": "Carlos García Guillén",
+      "correo": "carlos.garcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1356633907",
+      "carrera": "Software"
+    },
+    {
+      "id": 119,
+      "nombre": "Juan Mendoza Alarcón",
+      "correo": "juan.mendoza@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1347274555",
+      "carrera": "Software"
+    },
+    {
+      "id": 120,
+      "nombre": "Ricardo Giler Rodríguez",
+      "correo": "ricardo.giler@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1333077749",
+      "carrera": "Software"
+    },
+    {
+      "id": 121,
+      "nombre": "Steven Plúa Salazar",
+      "correo": "steven.plua@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1314443076",
+      "carrera": "Software"
+    },
+    {
+      "id": 122,
+      "nombre": "Alex Moreira Pincay",
+      "correo": "alex.moreira@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1305296269",
+      "carrera": "Software"
+    },
+    {
+      "id": 123,
+      "nombre": "Odalys Lucas Napa",
+      "correo": "odalys.lucas@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1303498610",
+      "carrera": "Software"
+    },
+    {
+      "id": 124,
+      "nombre": "Carla Salazar Villavicencio",
+      "correo": "carla.salazar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321170589",
+      "carrera": "Software"
+    },
+    {
+      "id": 125,
+      "nombre": "Wilson Palacios Rodríguez",
+      "correo": "wilson.palacios@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1331361814",
+      "carrera": "Software"
+    },
+    {
+      "id": 126,
+      "nombre": "Dayana Cañarte Espinales",
+      "correo": "dayana.canarte@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1315807303",
+      "carrera": "Software"
+    },
+    {
+      "id": 127,
+      "nombre": "Odalys Zambrano Cañarte",
+      "correo": "odalys.zambrano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1313648113",
+      "carrera": "Software"
+    },
+    {
+      "id": 128,
+      "nombre": "Pamela Mendoza Cevallos",
+      "correo": "pamela.mendoza@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1358882205",
+      "carrera": "Software"
+    },
+    {
+      "id": 129,
+      "nombre": "Jamileth Rodríguez Briones",
+      "correo": "jamileth.rodriguez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1328501927",
+      "carrera": "Software"
+    },
+    {
+      "id": 130,
+      "nombre": "Dayana Santana Sabando",
+      "correo": "dayana.santana@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1338483165",
+      "carrera": "Software"
+    },
+    {
+      "id": 131,
+      "nombre": "Sebastián Farfán Mieles",
+      "correo": "sebastian.farfan@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1306630235",
+      "carrera": "Software"
+    },
+    {
+      "id": 132,
+      "nombre": "José Zambrano Mendoza",
+      "correo": "jose.zambrano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1354685040",
+      "carrera": "Software"
+    },
+    {
+      "id": 133,
+      "nombre": "Pamela Intriago Jaramillo",
+      "correo": "pamela.intriago@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1309423463",
+      "carrera": "Software"
+    },
+    {
+      "id": 134,
+      "nombre": "Pamela Barcia Mendoza",
+      "correo": "pamela.barcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1339889352",
+      "carrera": "Software"
+    },
+    {
+      "id": 135,
+      "nombre": "Byron Ortiz Chávez",
+      "correo": "byron.ortiz@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1337648529",
+      "carrera": "Software"
+    },
+    {
+      "id": 136,
+      "nombre": "Priscila Espinales Pico",
+      "correo": "priscila.espinales@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1314550748",
+      "carrera": "Software"
+    },
+    {
+      "id": 137,
+      "nombre": "Ana Guillén Cobos",
+      "correo": "ana.guillen@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1333194965",
+      "carrera": "Software"
+    },
+    {
+      "id": 138,
+      "nombre": "Lissette Mieles Rivas",
+      "correo": "lissette.mieles@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1345258782",
+      "carrera": "Software"
+    },
+    {
+      "id": 139,
+      "nombre": "Estefanía Farfán Mendoza",
+      "correo": "estefania.farfan@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1338538133",
+      "carrera": "Software"
+    },
+    {
+      "id": 140,
+      "nombre": "Jamileth Briones Briones",
+      "correo": "jamileth.briones@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1315714418",
+      "carrera": "Software"
+    },
+    {
+      "id": 141,
+      "nombre": "Paola Salazar Muñoz",
+      "correo": "paola.salazar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1346273616",
+      "carrera": "Software"
+    },
+    {
+      "id": 142,
+      "nombre": "Ricardo Bazurto Pazmiño",
+      "correo": "ricardo.bazurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321416743",
+      "carrera": "Software"
+    },
+    {
+      "id": 143,
+      "nombre": "Leslie Reyes Lucas",
+      "correo": "leslie.reyes@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1307283588",
+      "carrera": "Software"
+    },
+    {
+      "id": 144,
+      "nombre": "Erick Lucas Briones",
+      "correo": "erick.lucas@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1317569992",
+      "carrera": "Software"
+    },
+    {
+      "id": 145,
+      "nombre": "Lissette Rodríguez Basurto",
+      "correo": "lissette.rodriguez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1340020245",
+      "carrera": "Software"
+    },
+    {
+      "id": 146,
+      "nombre": "Nicole Bazurto Basurto",
+      "correo": "nicole.bazurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1348008895",
+      "carrera": "Software"
+    },
+    {
+      "id": 147,
+      "nombre": "Mayra Rodríguez Toala",
+      "correo": "mayra.rodriguez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1330376557",
+      "carrera": "Software"
+    },
+    {
+      "id": 148,
+      "nombre": "Joel Lucas Briones",
+      "correo": "joel.lucas@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1306008135",
+      "carrera": "Software"
+    },
+    {
+      "id": 149,
+      "nombre": "Iván Vera Alarcón",
+      "correo": "ivan.vera@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1353239351",
+      "carrera": "Software"
+    },
+    {
+      "id": 150,
+      "nombre": "Diana Carvajal Barcia",
+      "correo": "diana.carvajal@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1334388319",
+      "carrera": "Software"
+    },
+    {
+      "id": 151,
+      "nombre": "Paola Vera Cedeño",
+      "correo": "paola.vera@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1300617055",
+      "carrera": "Software"
+    },
+    {
+      "id": 152,
+      "nombre": "Katherine Espinales Pincay",
+      "correo": "katherine.espinales@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1332456746",
+      "carrera": "Software"
+    },
+    {
+      "id": 153,
+      "nombre": "Wilson Zamora Alarcón",
+      "correo": "wilson.zamora@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1322331131",
+      "carrera": "Software"
+    },
+    {
+      "id": 154,
+      "nombre": "Jennifer Sabando Alcívar",
+      "correo": "jennifer.sabando@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1328732696",
+      "carrera": "Software"
+    },
+    {
+      "id": 155,
+      "nombre": "Rafael Alcívar Intriago",
+      "correo": "rafael.alcivar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1337009722",
+      "carrera": "Software"
+    },
+    {
+      "id": 156,
+      "nombre": "Camila Bazurto Giler",
+      "correo": "camila.bazurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1338167735",
+      "carrera": "Software"
+    },
+    {
+      "id": 157,
+      "nombre": "Lucía Palacios Delgado",
+      "correo": "lucia.palacios@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1347615922",
+      "carrera": "Software"
+    },
+    {
+      "id": 158,
+      "nombre": "Jorge Bazurto Pazmiño",
+      "correo": "jorge.bazurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1327270565",
+      "carrera": "Software"
+    },
+    {
+      "id": 159,
+      "nombre": "Gabriela Quijije Sabando",
+      "correo": "gabriela.quijije@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1328771934",
+      "carrera": "Software"
+    },
+    {
+      "id": 160,
+      "nombre": "Gabriel Sabando Mora",
+      "correo": "gabriel.sabando@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321024042",
+      "carrera": "Software"
+    },
+    {
+      "id": 161,
+      "nombre": "Fernanda Intriago Rivas",
+      "correo": "fernanda.intriago@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1333234431",
+      "carrera": "Software"
+    },
+    {
+      "id": 162,
+      "nombre": "Rafael Loor Sabando",
+      "correo": "rafael.loor@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1312732884",
+      "carrera": "Software"
+    },
+    {
+      "id": 163,
+      "nombre": "Nayeli Zambrano Briones",
+      "correo": "nayeli.zambrano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321510578",
+      "carrera": "Software"
+    },
+    {
+      "id": 164,
+      "nombre": "Carla Chávez Alarcón",
+      "correo": "carla.chavez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1301854574",
+      "carrera": "Software"
+    },
+    {
+      "id": 165,
+      "nombre": "Andrea Zambrano Moreira",
+      "correo": "andrea.zambrano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1359397856",
+      "carrera": "Software"
+    },
+    {
+      "id": 166,
+      "nombre": "Diana Barcia Alarcón",
+      "correo": "diana.barcia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1355738947",
+      "carrera": "Software"
+    },
+    {
+      "id": 167,
+      "nombre": "Dayana Andrade Giler",
+      "correo": "dayana.andrade@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1328353436",
+      "carrera": "Software"
+    },
+    {
+      "id": 168,
+      "nombre": "Ana Napa Pazmiño",
+      "correo": "ana.napa@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1307334985",
+      "carrera": "Software"
+    },
+    {
+      "id": 169,
+      "nombre": "Miguel Valencia Ortiz",
+      "correo": "miguel.valencia@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1355562347",
+      "carrera": "Software"
+    },
+    {
+      "id": 170,
+      "nombre": "Karen Intriago Delgado",
+      "correo": "karen.intriago@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1345480329",
+      "carrera": "Software"
+    },
+    {
+      "id": 171,
+      "nombre": "Rafael Farfán Guillén",
+      "correo": "rafael.farfan@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1318012505",
+      "carrera": "Software"
+    },
+    {
+      "id": 172,
+      "nombre": "Bryan Moreira Zamora",
+      "correo": "bryan.moreira@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1304095977",
+      "carrera": "Software"
+    },
+    {
+      "id": 173,
+      "nombre": "Evelyn Andrade Palacios",
+      "correo": "evelyn.andrade@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1342873690",
+      "carrera": "Software"
+    },
+    {
+      "id": 174,
+      "nombre": "Karen Mieles Cusme",
+      "correo": "karen.mieles@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1321332114",
+      "carrera": "Software"
+    },
+    {
+      "id": 175,
+      "nombre": "Camila Lucas Sabando",
+      "correo": "camila.lucas@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1322174036",
+      "carrera": "Software"
+    },
+    {
+      "id": 176,
+      "nombre": "Mauricio Quijije Salazar",
+      "correo": "mauricio.quijije@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1320486218",
+      "carrera": "Software"
+    },
+    {
+      "id": 177,
+      "nombre": "Luis Pazmiño García",
+      "correo": "luis.pazmino@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1314287143",
+      "carrera": "Software"
+    },
+    {
+      "id": 178,
+      "nombre": "Jamileth Párraga Reyes",
+      "correo": "jamileth.parraga@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1305817155",
+      "carrera": "Software"
+    },
+    {
+      "id": 179,
+      "nombre": "Ximena Solórzano Alarcón",
+      "correo": "ximena.solorzano@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1308421914",
+      "carrera": "Software"
+    },
+    {
+      "id": 180,
+      "nombre": "Mauricio Salazar Pazmiño",
+      "correo": "mauricio.salazar@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1316384245",
+      "carrera": "Software"
+    },
+    {
+      "id": 181,
+      "nombre": "Byron Chávez Intriago",
+      "correo": "byron.chavez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1342594312",
+      "carrera": "Software"
+    },
+    {
+      "id": 182,
+      "nombre": "Ariana Bravo Bravo",
+      "correo": "ariana.bravo@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1306523182",
+      "carrera": "Software"
+    },
+    {
+      "id": 183,
+      "nombre": "Kimberly Bazurto Bravo",
+      "correo": "kimberly.bazurto@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1349229508",
+      "carrera": "Software"
+    },
+    {
+      "id": 184,
+      "nombre": "Carla Jaramillo Mieles",
+      "correo": "carla.jaramillo@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1324789104",
+      "carrera": "Software"
+    },
+    {
+      "id": 185,
+      "nombre": "Joel Vélez Espinales",
+      "correo": "joel.velez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1343857460",
+      "carrera": "Software"
+    },
+    {
+      "id": 186,
+      "nombre": "Yadira Cobos Reyes",
+      "correo": "yadira.cobos@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1348031798",
+      "carrera": "Software"
+    },
+    {
+      "id": 187,
+      "nombre": "Melanie Mieles Intriago",
+      "correo": "melanie.mieles@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1345319576",
+      "carrera": "Software"
+    },
+    {
+      "id": 188,
+      "nombre": "Byron Sabando Rodríguez",
+      "correo": "byron.sabando2@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1358253894",
+      "carrera": "Software"
+    },
+    {
+      "id": 189,
+      "nombre": "David Menéndez Pincay",
+      "correo": "david.menendez@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1331969152",
+      "carrera": "Software"
+    },
+    {
+      "id": 190,
+      "nombre": "Evelyn Carvajal Intriago",
+      "correo": "evelyn.carvajal@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1330321660",
+      "carrera": "Software"
+    },
+    {
+      "id": 191,
+      "nombre": "Andrés Cusme Alarcón",
+      "correo": "andres.cusme@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1323971471",
+      "carrera": "Software"
+    },
+    {
+      "id": 192,
+      "nombre": "Fernando Alarcón Quijije",
+      "correo": "fernando.alarcon@live.uleam.edu.ec",
+      "tipo": "ESTUDIANTE",
+      "cedula": "1331222438",
+      "carrera": "Software"
+    }
+  ],
+  "administradores": [],
+  "siguientes_ids": {
+    "usuario": 193,
+    "asignacion": 31,
+    "horario": 77,
+    "matricula": 181
+  }
+}
