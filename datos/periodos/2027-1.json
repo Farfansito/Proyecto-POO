@@ -433,840 +433,210 @@
       "paralelo": "1SOFTA",
       "asignatura": "ALG-104",
       "docente": 6,
-      "horarios": [
-        {
-          "id": 6,
-          "dia": "MARTES",
-          "hora_inicio": "10:00",
-          "hora_fin": "12:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 7,
-          "dia": "MARTES",
-          "hora_inicio": "12:00",
-          "hora_fin": "13:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 8,
-          "dia": "MIERCOLES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 2,
       "paralelo": "1SOFTA",
       "asignatura": "ALP-103",
       "docente": 1,
-      "horarios": [
-        {
-          "id": 1,
-          "dia": "LUNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL01",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 2,
-          "dia": "LUNES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL01",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 9,
-          "dia": "MIERCOLES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 3,
       "paralelo": "1SOFTA",
       "asignatura": "ARC-102",
       "docente": 5,
-      "horarios": [
-        {
-          "id": 3,
-          "dia": "LUNES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AL01",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 10,
-          "dia": "MIERCOLES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 4,
       "paralelo": "1SOFTA",
       "asignatura": "CAT-105",
       "docente": 4,
-      "horarios": [
-        {
-          "id": 5,
-          "dia": "MARTES",
-          "hora_inicio": "09:00",
-          "hora_fin": "10:00",
-          "aula": "AL03",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 11,
-          "dia": "JUEVES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 5,
       "paralelo": "1SOFTA",
       "asignatura": "FIS-101",
       "docente": 1,
-      "horarios": [
-        {
-          "id": 4,
-          "dia": "MARTES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL01",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 12,
-          "dia": "JUEVES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 13,
-          "dia": "JUEVES",
-          "hora_inicio": "11:00",
-          "hora_fin": "12:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 6,
       "paralelo": "1SOFTB",
       "asignatura": "ALG-104",
       "docente": 10,
-      "horarios": [
-        {
-          "id": 19,
-          "dia": "MARTES",
-          "hora_inicio": "10:00",
-          "hora_fin": "12:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 20,
-          "dia": "MARTES",
-          "hora_inicio": "12:00",
-          "hora_fin": "13:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 21,
-          "dia": "MIERCOLES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 7,
       "paralelo": "1SOFTB",
       "asignatura": "ALP-103",
       "docente": 3,
-      "horarios": [
-        {
-          "id": 14,
-          "dia": "LUNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL02",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 15,
-          "dia": "LUNES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL02",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 22,
-          "dia": "MIERCOLES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 8,
       "paralelo": "1SOFTB",
       "asignatura": "ARC-102",
       "docente": 7,
-      "horarios": [
-        {
-          "id": 16,
-          "dia": "LUNES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AL02",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 23,
-          "dia": "MIERCOLES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 9,
       "paralelo": "1SOFTB",
       "asignatura": "CAT-105",
       "docente": 6,
-      "horarios": [
-        {
-          "id": 18,
-          "dia": "MARTES",
-          "hora_inicio": "09:00",
-          "hora_fin": "10:00",
-          "aula": "AL04",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 24,
-          "dia": "JUEVES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 10,
       "paralelo": "1SOFTB",
       "asignatura": "FIS-101",
       "docente": 2,
-      "horarios": [
-        {
-          "id": 17,
-          "dia": "MARTES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL02",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 25,
-          "dia": "JUEVES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 26,
-          "dia": "JUEVES",
-          "hora_inicio": "11:00",
-          "hora_fin": "12:00",
-          "aula": "AT02",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 11,
       "paralelo": "2SOFTA",
       "asignatura": "ADE-205",
       "docente": 4,
-      "horarios": [
-        {
-          "id": 30,
-          "dia": "MARTES",
-          "hora_inicio": "07:00",
-          "hora_fin": "08:00",
-          "aula": "AL06",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 34,
-          "dia": "MIERCOLES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 12,
       "paralelo": "2SOFTA",
       "asignatura": "IRQ-201",
       "docente": 2,
-      "horarios": [
-        {
-          "id": 27,
-          "dia": "LUNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL03",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 35,
-          "dia": "MIERCOLES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 36,
-          "dia": "MIERCOLES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 13,
       "paralelo": "2SOFTA",
       "asignatura": "MAD-204",
       "docente": 12,
-      "horarios": [
-        {
-          "id": 31,
-          "dia": "MARTES",
-          "hora_inicio": "08:00",
-          "hora_fin": "10:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 32,
-          "dia": "MARTES",
-          "hora_inicio": "10:00",
-          "hora_fin": "12:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 33,
-          "dia": "MARTES",
-          "hora_inicio": "12:00",
-          "hora_fin": "13:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 14,
       "paralelo": "2SOFTA",
       "asignatura": "PRE-203",
       "docente": 9,
-      "horarios": [
-        {
-          "id": 28,
-          "dia": "LUNES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL03",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 37,
-          "dia": "JUEVES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 39,
-          "dia": "JUEVES",
-          "hora_inicio": "11:00",
-          "hora_fin": "12:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 15,
       "paralelo": "2SOFTA",
       "asignatura": "SOP-202",
       "docente": 8,
-      "horarios": [
-        {
-          "id": 29,
-          "dia": "LUNES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AL03",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 38,
-          "dia": "JUEVES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT03",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 16,
       "paralelo": "2SOFTB",
       "asignatura": "ADE-205",
       "docente": 4,
-      "horarios": [
-        {
-          "id": 42,
-          "dia": "LUNES",
-          "hora_inicio": "11:00",
-          "hora_fin": "12:00",
-          "aula": "AL06",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 48,
-          "dia": "MIERCOLES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 17,
       "paralelo": "2SOFTB",
       "asignatura": "IRQ-201",
       "docente": 11,
-      "horarios": [
-        {
-          "id": 40,
-          "dia": "LUNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL04",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 45,
-          "dia": "MARTES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 46,
-          "dia": "MARTES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 18,
       "paralelo": "2SOFTB",
       "asignatura": "MAD-204",
       "docente": 12,
-      "horarios": [
-        {
-          "id": 43,
-          "dia": "LUNES",
-          "hora_inicio": "12:00",
-          "hora_fin": "13:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 47,
-          "dia": "MIERCOLES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 49,
-          "dia": "MIERCOLES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 19,
       "paralelo": "2SOFTB",
       "asignatura": "PRE-203",
       "docente": 3,
-      "horarios": [
-        {
-          "id": 44,
-          "dia": "MARTES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL03",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 50,
-          "dia": "JUEVES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 52,
-          "dia": "JUEVES",
-          "hora_inicio": "11:00",
-          "hora_fin": "12:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 20,
       "paralelo": "2SOFTB",
       "asignatura": "SOP-202",
       "docente": 5,
-      "horarios": [
-        {
-          "id": 41,
-          "dia": "LUNES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL04",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 51,
-          "dia": "JUEVES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT04",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 21,
       "paralelo": "3SOFTA",
       "asignatura": "BDD-305",
       "docente": 10,
-      "horarios": [
-        {
-          "id": 53,
-          "dia": "LUNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL05",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 60,
-          "dia": "MIERCOLES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 22,
       "paralelo": "3SOFTA",
       "asignatura": "EDD-304",
       "docente": 10,
-      "horarios": [
-        {
-          "id": 54,
-          "dia": "LUNES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL05",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 61,
-          "dia": "MIERCOLES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 64,
-          "dia": "JUEVES",
-          "hora_inicio": "11:00",
-          "hora_fin": "12:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 23,
       "paralelo": "3SOFTA",
       "asignatura": "MOO-301",
       "docente": 2,
-      "horarios": [
-        {
-          "id": 55,
-          "dia": "LUNES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AL04",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 58,
-          "dia": "MARTES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 24,
       "paralelo": "3SOFTA",
       "asignatura": "POO-303",
       "docente": 11,
-      "horarios": [
-        {
-          "id": 56,
-          "dia": "MARTES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL04",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 59,
-          "dia": "MIERCOLES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 62,
-          "dia": "JUEVES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 25,
       "paralelo": "3SOFTA",
       "asignatura": "RED-302",
       "docente": 7,
-      "horarios": [
-        {
-          "id": 57,
-          "dia": "MARTES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL01",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 63,
-          "dia": "JUEVES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT05",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 26,
       "paralelo": "3SOFTB",
       "asignatura": "BDD-305",
       "docente": 6,
-      "horarios": [
-        {
-          "id": 65,
-          "dia": "LUNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL06",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 72,
-          "dia": "MIERCOLES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AT06",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 27,
       "paralelo": "3SOFTB",
       "asignatura": "EDD-304",
       "docente": 10,
-      "horarios": [
-        {
-          "id": 68,
-          "dia": "MARTES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AL05",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 74,
-          "dia": "JUEVES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT06",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 75,
-          "dia": "JUEVES",
-          "hora_inicio": "09:00",
-          "hora_fin": "10:00",
-          "aula": "AT06",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 28,
       "paralelo": "3SOFTB",
       "asignatura": "MOO-301",
       "docente": 2,
-      "horarios": [
-        {
-          "id": 66,
-          "dia": "LUNES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL06",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 71,
-          "dia": "MIERCOLES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT06",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 29,
       "paralelo": "3SOFTB",
       "asignatura": "POO-303",
       "docente": 1,
-      "horarios": [
-        {
-          "id": 67,
-          "dia": "LUNES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AL05",
-          "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 70,
-          "dia": "MARTES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT06",
-          "tipo_sesion": "TEORIA"
-        },
-        {
-          "id": 73,
-          "dia": "MIERCOLES",
-          "hora_inicio": "11:00",
-          "hora_fin": "13:00",
-          "aula": "AT06",
-          "tipo_sesion": "TEORIA"
-        }
-      ]
+      "horarios": []
     },
     {
       "id": 30,
       "paralelo": "3SOFTB",
       "asignatura": "RED-302",
       "docente": 8,
-      "horarios": [
-        {
-          "id": 69,
-          "dia": "MARTES",
-          "hora_inicio": "09:00",
-          "hora_fin": "11:00",
-          "aula": "AL02",
-          "tipo_sesion": "PRACTICA"
-        }
-      ]
+      "horarios": []
     }
   ],
   "matriculas": [
