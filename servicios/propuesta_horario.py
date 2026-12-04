@@ -56,7 +56,8 @@ def minutos_de_huecos(bloques) -> int:
 def problemas_de_reglas_diarias(bloques, codigos_paralelo, dias) -> list[str]:
     """Comprueba las reglas diarias de una propuesta; devuelve los problemas.
 
-    1. Cada paralelo debe tener al menos una clase en cada día de `dias`.
+    1. Cada paralelo debe tener al menos una clase en cada día de `dias`
+       (solo si tiene tantos bloques como días; con menos no es posible).
     2. Una misma asignatura no puede aparecer dos veces el mismo día en un
        paralelo, sea teoría o práctica.
     La lista vacía significa que la propuesta cumple ambas reglas.
@@ -70,7 +71,8 @@ def problemas_de_reglas_diarias(bloques, codigos_paralelo, dias) -> list[str]:
     for codigo, del_paralelo in por_paralelo.items():
         usados = {b.dia for b in del_paralelo}
         vacios = [d for d in dias if d not in usados]
-        if vacios:
+        # Con menos bloques que días es imposible cubrirlos todos: no se exige.
+        if vacios and len(del_paralelo) >= len(dias):
             problemas.append(f"El paralelo {codigo} no tiene clases el/los día(s): {', '.join(vacios)}.")
         vistos: set[tuple[str, str]] = set()
         for b in del_paralelo:

@@ -75,8 +75,9 @@ class TestIntegracionGeneracionSCHOS(unittest.TestCase):
         with tempfile.TemporaryDirectory() as carpeta:
             ruta = Path(carpeta) / "schos.json"
             almacen = AlmacenJSON(ruta)
-            almacen.guardar(self.sistema)
-            datos = json.loads(ruta.read_text(encoding="utf-8"))
+            # Formato anterior: un único schos.json (sin matriz de candidatos),
+            # que la persistencia migra a los archivos divididos al cargar.
+            datos = AlmacenJSON._serializar(self.sistema)
             datos.pop("candidatos_docente")
             ruta.write_text(json.dumps(datos), encoding="utf-8")
             recuperado = almacen.cargar()

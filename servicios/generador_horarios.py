@@ -257,6 +257,9 @@ class _Busqueda:
         dias_con_clase = self._dias_de(tarea.paralelo)
         dias_vacios = len([d for d in DIAS if d not in dias_con_clase])
         restantes = self._tareas_restantes_tras(posicion, tarea.paralelo)
+        # Solo se exigen clases todos los días si el paralelo tiene bloques
+        # suficientes para cubrirlos; con menos, se reparten sin repetir día.
+        exige_todos_los_dias = len(self._posiciones[tarea.paralelo.codigo]) >= len(DIAS)
         rechazos: Counter = Counter()
         clave = (tarea.paralelo.codigo, tarea.asignatura.codigo)
         base = self._vigentes + list(self._asignaciones.values())
@@ -274,7 +277,7 @@ class _Busqueda:
                              f"en el paralelo {tarea.paralelo.codigo}."] += 1
                     continue
                 vacios_tras = dias_vacios - (0 if dia in dias_con_clase else 1)
-                if vacios_tras > restantes:
+                if exige_todos_los_dias and vacios_tras > restantes:
                     rechazos[f"Ubicar el bloque el {dia} dejaría días sin clases en el "
                              f"paralelo {tarea.paralelo.codigo}."] += 1
                     continue
@@ -430,12 +433,6 @@ class GeneradorHorarios:
         dias = len(DIAS)
         for paralelo in paralelos:
             tareas = tareas_de_paralelo(paralelo, self._config.duracion_bloque_min)
-            if len(tareas) < dias:
-                return (
-                    f"No fue posible generar un horario válido: el paralelo {paralelo.codigo} "
-                    f"solo tiene {len(tareas)} bloque(s) por ubicar y necesita al menos {dias} "
-                    f"para tener clases todos los días ({', '.join(DIAS)})."
-                )
             por_asignatura = Counter(t.asignatura.codigo for t in tareas)
             for codigo, bloques in por_asignatura.items():
                 if bloques > dias:
@@ -492,7 +489,7 @@ class GeneradorHorarios:
             else:
                 motivo = (
                     "No fue posible generar un horario válido: no existe una propuesta completa "
-                    "(todos los días con clases, sin repetir asignatura en un día) con los datos y reglas actuales "
+                    "(sin repetir asignatura en un día y, si hay bloques suficientes, con clases todos los días) con los datos y reglas actuales "
                     f"(búsqueda agotada en {busqueda.nodos} pasos)."
                 )
             return self._fallo(motivo + busqueda.descripcion_bloqueo(), omitidos,
