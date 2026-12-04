@@ -40,6 +40,13 @@ py main.py
 
 Las horas teóricas y prácticas se ingresan por semana. La propuesta no modifica la planificación hasta que se acepta.
 
+## Periodos académicos
+
+- Al iniciar, SCHOS carga el periodo no inhabilitado con la fecha de inicio más reciente.
+- El selector **Periodo** de la barra superior cambia de periodo; antes de cambiar se guarda el actual y solo se reescribe el archivo de ese periodo.
+- En **Académico → Periodos académicos** se puede inhabilitar el periodo activo (conserva todos sus datos) y volver a habilitar cualquier periodo inhabilitado.
+- En **Planificación → Horario del periodo** se selecciona un bloque de la tabla y se elimina de forma individual con **Eliminar bloque seleccionado**; los demás bloques no cambian.
+
 ## Generador automático de horarios
 
 Desde **Planificación** selecciona los docentes habilitados para cada asignatura y pulsa **Generar propuesta**. SCHOS muestra los bloques propuestos para revisar antes de aplicar. Puedes aceptar la propuesta o descartarla; si no existe una solución válida, el horario vigente no cambia.

@@ -6,6 +6,13 @@ Este archivo registra los cambios relevantes del proyecto.
 
 ### Added
 
+- Selector de periodo en la barra superior, gestión de periodos en **Académico**
+  (inhabilitar el periodo activo y volver a habilitar los inhabilitados) y
+  `servicios/servicio_periodos.py`. `AlmacenJSON` incorpora `inhabilitar_periodo`
+  y `habilitar_periodo`, que solo modifican `inhabilitados.json`.
+- Eliminación individual de bloques horarios (incluidos los generados) desde
+  **Planificación**; `SCHOSTable` admite filas seleccionables (`seleccionable=True`).
+- Pruebas de periodos y bloques en `pruebas/test_periodos.py`.
 - Rediseño visual completo de la interfaz: barra lateral con logotipo, iconos propios,
   tarjetas estadísticas, tablas con filas alternadas, formularios en rejilla y
   ventanas emergentes con el estilo de SCHOS (`ui/componentes_schos.py`,

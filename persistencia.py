@@ -103,6 +103,46 @@ class AlmacenJSON:
         except (KeyError, TypeError) as error:
             raise ValueError(f"{INHABILITADOS} tiene un formato inválido: {error!r}.") from error
 
+    # ---- inhabilitar / habilitar periodos ---------------------------------
+    def inhabilitar_periodo(self, codigo, motivo: str = "") -> None:
+        """Registra un periodo con archivo propio como inhabilitado.
+
+        Solo modifica inhabilitados.json: el archivo del periodo no se toca, de
+        modo que conserva paralelos, asignaciones, horarios y matrículas. Los
+        datos del periodo activo deben haberse guardado antes.
+        """
+        clave = _clave(codigo)
+        resumen = self.archivos.resumen_periodos()
+        if clave not in resumen:
+            raise ValueError(f"No existe el periodo {codigo!r}.")
+        if clave in self._claves_inhabilitados():
+            raise ValueError(f"El periodo {codigo!r} ya está inhabilitado.")
+        periodo = self.archivos.leer(resumen[clave]["ruta"])["periodo"]
+        contenido = self.archivos.leer(INHABILITADOS)
+        contenido["periodos"].append({
+            "codigo": periodo["codigo"],
+            "nombre": periodo["nombre"],
+            "fecha_inicio": periodo["fecha_inicio"],
+            "fecha_fin": periodo["fecha_fin"],
+            "estado_previo": periodo["estado"],
+            "motivo": (motivo or "").strip(),
+        })
+        self.archivos.escribir({INHABILITADOS: contenido})
+
+    def habilitar_periodo(self, codigo) -> None:
+        """Quita un periodo de inhabilitados.json para que vuelva a poder seleccionarse.
+
+        El archivo del periodo no cambia y recupera el estado que tenía antes de
+        inhabilitarse.
+        """
+        clave = _clave(codigo)
+        contenido = self.archivos.leer(INHABILITADOS)
+        restantes = [p for p in contenido["periodos"] if _clave(p["codigo"]) != clave]
+        if len(restantes) == len(contenido["periodos"]):
+            raise ValueError(f"El periodo {codigo!r} no está inhabilitado.")
+        contenido["periodos"] = restantes
+        self.archivos.escribir({INHABILITADOS: contenido})
+
     # ---- guardar ---------------------------------------------------------
     def guardar(self, sistema: SistemaSCHOS) -> None:
         """Guarda administrativo, inhabilitados y el archivo del periodo activo, todo o nada."""
@@ -880,4 +920,4 @@ class AlmacenJSON:
         return {
             clave: max(guardados[clave], maximos[clave] + 1)
             for clave in _ENTIDADES_ID
-        }
+        }

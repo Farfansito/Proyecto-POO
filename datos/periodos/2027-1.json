@@ -1265,14 +1265,6 @@
           "hora_fin": "11:00",
           "aula": "AL02",
           "tipo_sesion": "PRACTICA"
-        },
-        {
-          "id": 76,
-          "dia": "VIERNES",
-          "hora_inicio": "07:00",
-          "hora_fin": "09:00",
-          "aula": "AT01",
-          "tipo_sesion": "TEORIA"
         }
       ]
     }

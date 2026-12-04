@@ -43,6 +43,7 @@ from servicios.fachada_matricula import FachadaMatricula
 from servicios.gestor_horarios import GestorHorarios
 from servicios.servicio_generacion import ServicioGeneracion
 from servicios.registro_aulas import ServicioRegistroAulas
+from servicios.servicio_periodos import ServicioPeriodos
 from servicios.renderizador_horario import nombre_dia, nombre_sesion
 from ui.tema_schos import iniciar_tema, widgets as ttk
 
@@ -94,17 +95,152 @@ class SCHOSApp(ctk.CTk):
                 f"Se abrirá un sistema vacío. Revisa el archivo de datos.\n\n{error}",
                 parent=self,
             )
-        self.servicio_aulas = ServicioRegistroAulas(self.sistema, crear_catalogo_por_defecto())
-        self.servicio_exportacion = ServicioExportacion(
-            HorarioDelSistema(self.sistema), exportadores_por_defecto()
-        )
+        self.servicio_periodos = ServicioPeriodos(self.almacen)
+        self._crear_servicios()
         self.estado = tk.StringVar(value="●  Datos guardados")
         self.pagina_actual = "Inicio"
-        self.servicio_generacion = None
         self._crear_estructura()
         self.mostrar_pagina("Inicio")
         self.protocol("WM_DELETE_WINDOW", self._cerrar)
         self.after(250, self._poner_icono_ventana)
+
+    def _crear_servicios(self):
+        """(Re)crea los servicios que dependen del sistema cargado."""
+        self.servicio_aulas = ServicioRegistroAulas(self.sistema, crear_catalogo_por_defecto())
+        self.servicio_exportacion = ServicioExportacion(
+            HorarioDelSistema(self.sistema), exportadores_por_defecto()
+        )
+        self.servicio_generacion = None
+
+    # ------------------------------------------------------------------ periodos
+    @staticmethod
+    def _etiqueta_periodo(periodo):
+        return f"{periodo['nombre']} · {periodo['codigo']}"
+
+    def _actualizar_selector_periodo(self):
+        """Sincroniza el selector superior con los periodos no inhabilitados."""
+        try:
+            disponibles = self.servicio_periodos.disponibles()
+        except (OSError, ValueError):
+            disponibles = []
+        self._periodos_por_etiqueta = {self._etiqueta_periodo(p): p["codigo"] for p in disponibles}
+        activo = self.sistema.periodo
+        actual = "Sin periodo"
+        if activo is not None:
+            actual = next(
+                (e for e, c in self._periodos_por_etiqueta.items() if c.strip().upper() == activo.codigo.strip().upper()),
+                f"{activo.nombre} · {activo.codigo}",
+            )
+        self.topbar.selector_periodo(list(self._periodos_por_etiqueta), actual, self._cambiar_periodo)
+
+    def _cambiar_periodo(self, etiqueta):
+        codigo = self._periodos_por_etiqueta.get(etiqueta)
+        activo = self.sistema.periodo
+        if codigo is None or (activo is not None and activo.codigo.strip().upper() == codigo.strip().upper()):
+            return
+        self._reemplazar_sistema(
+            lambda: self.servicio_periodos.cambiar(self.sistema, codigo),
+            "Periodo cargado",
+            "No se pudo cambiar de periodo",
+        )
+
+    def _reemplazar_sistema(self, operacion, mensaje, titulo_error="No se pudo completar"):
+        """Ejecuta una operación de ``ServicioPeriodos`` y adopta el sistema recargado."""
+        try:
+            self.sistema = operacion()
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            dialogos.showerror(titulo_error, str(error), parent=self)
+            self._actualizar_selector_periodo()
+            return False
+        self._crear_servicios()
+        self._actualizar_selector_periodo()
+        self._fijar_estado(mensaje, "ok")
+        self.mostrar_pagina(self.pagina_actual)
+        return True
+
+    def _tarjeta_periodos(self, fila):
+        """Lista de periodos con las acciones de inhabilitar y volver a habilitar."""
+        tarjeta = self._tarjeta(
+            self.contenido,
+            "Periodos académicos",
+            "Cambia de periodo desde el selector superior. Un periodo inhabilitado conserva todos sus datos y puede habilitarse de nuevo.",
+            grid={"row": fila, "column": 0, "sticky": "ew", "pady": (16, 0)},
+            simbolo="reloj",
+        )
+        try:
+            periodos = self.servicio_periodos.listar()
+        except (OSError, ValueError) as error:
+            ttk.Label(tarjeta, text=f"No se pudo leer la lista de periodos: {error}", style="CardMuted.TLabel", wraplength=720, justify="left").pack(anchor="w")
+            return
+        activo = self.sistema.periodo
+        clave_activo = activo.codigo.strip().upper() if activo is not None else None
+        tabla = self._tabla(
+            tarjeta,
+            ("codigo", "nombre", "estado", "condicion"),
+            ("Código", "Nombre", "Estado", "Condición"),
+            alturas=3,
+            vacio=("No hay periodos guardados", "Crea un periodo para comenzar."),
+        )
+        for p in periodos:
+            if p["inhabilitado"]:
+                condicion = "Inhabilitado"
+            elif p["codigo"].strip().upper() == clave_activo:
+                condicion = "Activo"
+            else:
+                condicion = "Disponible"
+            tabla.insert("", "end", values=(p["codigo"], p["nombre"], p["estado"] or "—", condicion))
+
+        inhabilitados = {self._etiqueta_periodo(p): p["codigo"] for p in periodos if p["inhabilitado"]}
+        ttk.Label(tarjeta, text="Habilitar de nuevo", style="Field.TLabel").pack(anchor="w", pady=(16, 0))
+        if inhabilitados:
+            _, elegido, _ = self._campo(tarjeta, "Periodo inhabilitado", valores=list(inhabilitados))
+            elegido.set(next(iter(inhabilitados)))
+
+            def habilitar():
+                codigo = inhabilitados.get(elegido.get())
+                if codigo is None:
+                    dialogos.showwarning("Habilitar periodo", "Selecciona un periodo inhabilitado.", parent=self)
+                    return
+                if not self._reemplazar_sistema(
+                    lambda: self.servicio_periodos.habilitar(self.sistema, codigo),
+                    f"Periodo {codigo} habilitado",
+                    "No se pudo habilitar el periodo",
+                ):
+                    return
+                ya_activo = self.sistema.periodo is not None and self.sistema.periodo.codigo.strip().upper() == codigo.strip().upper()
+                if not ya_activo and dialogos.askyesno(
+                    "Periodo habilitado",
+                    f"El periodo {codigo} ya aparece en el selector.\n\n¿Quieres abrirlo ahora?",
+                    parent=self,
+                ):
+                    self._reemplazar_sistema(
+                        lambda: self.servicio_periodos.cambiar(self.sistema, codigo),
+                        "Periodo cargado",
+                        "No se pudo cambiar de periodo",
+                    )
+
+            self._boton(tarjeta, "Habilitar periodo", habilitar, "Primary.TButton", "check").pack(anchor="w", pady=(8, 0))
+        else:
+            ttk.Label(tarjeta, text="No hay periodos inhabilitados.", style="CardMuted.TLabel").pack(anchor="w", pady=(4, 0))
+
+        if activo is not None:
+            ttk.Label(tarjeta, text="Inhabilitar el periodo activo", style="Field.TLabel").pack(anchor="w", pady=(18, 0))
+            _, motivo, _ = self._campo(tarjeta, "Motivo (opcional)")
+
+            def inhabilitar():
+                if not dialogos.askyesno(
+                    "Inhabilitar periodo",
+                    f"El periodo {activo.nombre} dejará de estar disponible, pero conservará todos sus datos y podrás habilitarlo de nuevo.\n\nSe cargará el periodo más reciente que quede disponible.\n\n¿Continuar?",
+                    parent=self,
+                ):
+                    return
+                self._reemplazar_sistema(
+                    lambda: self.servicio_periodos.inhabilitar(self.sistema, motivo.get()),
+                    "Periodo inhabilitado",
+                    "No se pudo inhabilitar el periodo",
+                )
+
+            self._boton(tarjeta, f"Inhabilitar {activo.nombre}", inhabilitar, "Danger.TButton").pack(anchor="w", pady=(8, 0))
 
     # ------------------------------------------------------------------ estructura
     def _poner_icono_ventana(self):
@@ -131,6 +267,7 @@ class SCHOSApp(ctk.CTk):
         self.area.columnconfigure(0, weight=1)
         self.topbar = BarraSuperior(self.area, self.estado, self.guardar)
         self.topbar.grid(row=0, column=0, columnspan=2, sticky="ew")
+        self._actualizar_selector_periodo()
         ctk.CTkFrame(self.area, fg_color=tema.BORDER, height=1, corner_radius=0).grid(
             row=1, column=0, columnspan=2, sticky="ew"
         )
@@ -275,8 +412,9 @@ class SCHOSApp(ctk.CTk):
         return resultado
 
     @staticmethod
-    def _tabla(parent, columnas, encabezados, alturas=6, vacio=MENSAJE_TABLA_VACIA, scroll=False):
-        tabla = ttk.Treeview(parent, columns=columnas, show="headings", height=max(170, alturas * 42), vacio=vacio, scroll=scroll)
+    def _tabla(parent, columnas, encabezados, alturas=6, vacio=MENSAJE_TABLA_VACIA, scroll=False, seleccionable=False):
+        opciones = {"seleccionable": True} if seleccionable else {}
+        tabla = ttk.Treeview(parent, columns=columnas, show="headings", height=max(170, alturas * 42), vacio=vacio, scroll=scroll, **opciones)
         if scroll:
             # Altura fija: el contenedor no crece con los registros, solo se desplaza por dentro.
             tabla.pack(fill="x", expand=False, pady=(4, 0))
@@ -508,6 +646,7 @@ class SCHOSApp(ctk.CTk):
                 self.sistema.establecer_periodo(periodo)
 
             self._boton(tarjeta, "Crear periodo", lambda: self._completar(crear_periodo), "Primary.TButton", "mas").pack(anchor="w", pady=(12, 0))
+            self._tarjeta_periodos(2)
             return
 
         periodo = self.sistema.periodo
@@ -588,6 +727,7 @@ class SCHOSApp(ctk.CTk):
         tabla_par = self._tabla(tarjeta_par, ("codigo", "nivel", "jornada", "cupo"), ("Código", "Nivel", "Jornada", "Ocupación"), alturas=4)
         for paralelo in periodo.paralelos:
             tabla_par.insert("", "end", values=(paralelo.codigo, paralelo.nivel.nombre, paralelo.jornada, f"{paralelo.numero_estudiantes}/{paralelo.cupo_maximo}"))
+        self._tarjeta_periodos(4)
 
     # ------------------------------------------------------------ personas y aulas
     def _pagina_personas(self):
@@ -770,13 +910,40 @@ class SCHOSApp(ctk.CTk):
 
         self._boton(bloque_card, "Agregar bloque", lambda: self._completar(crear_bloque), "Primary.TButton", "mas").pack(anchor="w", pady=(12, 0))
 
-        agenda = self._tarjeta(self.contenido, "Horario del periodo", "Bloques programados en todos los paralelos.", grid={"row": 2, "column": 0, "sticky": "nsew", "pady": (16, 0)}, simbolo="lista")
-        tabla = self._tabla(agenda, ("asignatura", "docente", "paralelo", "dia", "hora", "aula", "tipo"), ("Asignatura", "Docente", "Paralelo", "Día", "Hora", "Aula", "Sesión"), alturas=6, vacio=("No hay bloques planificados aún", "Comienza agregando bloques de horarios."))
+        agenda = self._tarjeta(self.contenido, "Horario del periodo", "Bloques programados en todos los paralelos. Selecciona uno para eliminarlo: los demás no se modifican.", grid={"row": 2, "column": 0, "sticky": "nsew", "pady": (16, 0)}, simbolo="lista")
+        tabla = self._tabla(agenda, ("asignatura", "docente", "paralelo", "dia", "hora", "aula", "tipo"), ("Asignatura", "Docente", "Paralelo", "Día", "Hora", "Aula", "Sesión"), alturas=6, vacio=("No hay bloques planificados aún", "Comienza agregando bloques de horarios."), seleccionable=True)
+        bloques = {}
         for paralelo in paralelos:
             for asignacion in paralelo.asignaciones:
                 for horario in asignacion.horarios:
-                    tabla.insert("", "end", values=(asignacion.asignatura.nombre, asignacion.docente.nombre, paralelo.codigo, horario.dia, f"{horario.hora_inicio:%H:%M}–{horario.hora_fin:%H:%M}", horario.aula.codigo_aula, horario.tipo_sesion))
-        self._boton(agenda, "Validar planificación", lambda: self._validar_plan(gestor), "Secondary.TButton", "check").pack(anchor="w", pady=(12, 0))
+                    iid = str(horario.id_horario)
+                    bloques[iid] = (asignacion, horario)
+                    tabla.insert("", "end", iid=iid, values=(asignacion.asignatura.nombre, asignacion.docente.nombre, paralelo.codigo, horario.dia, f"{horario.hora_inicio:%H:%M}–{horario.hora_fin:%H:%M}", horario.aula.codigo_aula, horario.tipo_sesion))
+
+        def describir_bloque(asignacion, horario):
+            return f"{asignacion.asignatura.nombre} · {asignacion.paralelo.codigo} · {horario.dia} {horario.hora_inicio:%H:%M}–{horario.hora_fin:%H:%M} · aula {horario.aula.codigo_aula}"
+
+        seleccionado = tk.StringVar(value="Ningún bloque seleccionado.")
+        ttk.Label(agenda, textvariable=seleccionado, style="CardMuted.TLabel", wraplength=900, justify="left").pack(anchor="w", pady=(12, 0))
+        tabla.al_seleccionar(lambda iid: seleccionado.set("Seleccionado: " + describir_bloque(*bloques[iid]) if iid in bloques else "Ningún bloque seleccionado."))
+
+        def eliminar_bloque():
+            elegido = tabla.selection()
+            if not elegido:
+                dialogos.showwarning("Eliminar bloque", "Selecciona en la tabla el bloque que deseas eliminar.", parent=self)
+                return
+            asignacion, horario = bloques[elegido[0]]
+            if dialogos.askyesno(
+                "Eliminar bloque",
+                f"Se eliminará únicamente este bloque:\n\n{describir_bloque(asignacion, horario)}\n\nLos demás bloques y horarios no se modifican. ¿Continuar?",
+                parent=self,
+            ):
+                self._completar(lambda: gestor.eliminar_horario(asignacion, horario))
+
+        acciones_agenda = ttk.Frame(agenda)
+        acciones_agenda.pack(fill="x", pady=(8, 0))
+        self._boton(acciones_agenda, "Validar planificación", lambda: self._validar_plan(gestor), "Secondary.TButton", "check").pack(side="left", padx=(0, 8))
+        self._boton(acciones_agenda, "Eliminar bloque seleccionado", eliminar_bloque, "Danger.TButton", state="normal" if bloques else "disabled").pack(side="left")
         self._crear_panel_generacion(self.contenido, paralelos, docentes)
 
     def _crear_panel_generacion(self, parent, paralelos, docentes):

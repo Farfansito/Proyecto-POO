@@ -13,7 +13,7 @@ import customtkinter as ctk
 
 from ui import tema_schos as tema
 from ui.iconos_schos import decoracion_campus, icono
-from ui.tema_schos import RoundedButton
+from ui.tema_schos import RoundedButton, RoundedComboBox
 
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_LOGO_BLANCO = RAIZ / "assets" / "logo_schos_blanco.png"
@@ -179,6 +179,34 @@ class BarraSuperior(ctk.CTkFrame):
             font=(tema.FUENTE, 11, "bold"),
         )
         self.estado_lbl.pack(side="right")
+        self._selector = None
+
+    def selector_periodo(self, valores, actual: str, al_cambiar) -> None:
+        """Muestra (o actualiza) el selector de periodo académico.
+
+        ``al_cambiar(etiqueta)`` se llama al elegir otra opción de ``valores``.
+        """
+        valores = list(valores)
+        if self._selector is None:
+            marco = ctk.CTkFrame(self, fg_color="transparent")
+            marco.pack(side="right", padx=(0, 14))
+            ctk.CTkLabel(marco, text="Periodo", text_color=tema.MUTED, font=tema.F_ETIQUETA).pack(
+                side="left", padx=(0, 8)
+            )
+            self._periodo_var = tk.StringVar()
+            self._selector = RoundedComboBox(
+                marco,
+                values=valores or [""],
+                textvariable=self._periodo_var,
+                state="readonly",
+                width=230,
+                height=36,
+                command=al_cambiar,
+            )
+            self._selector.pack(side="left")
+        else:
+            self._selector.configure(values=valores or [""])
+        self._periodo_var.set(actual)
 
     def titulo(self, titulo: str, subtitulo: str = "") -> None:
         self._titulo.configure(text=titulo)

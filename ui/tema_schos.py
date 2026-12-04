@@ -6,6 +6,7 @@ aquí para que cada pantalla comparta el mismo lenguaje visual.
 
 from __future__ import annotations
 
+import tkinter as tk
 from tkinter import ttk as tkinter_ttk
 
 import customtkinter as ctk
@@ -203,10 +204,14 @@ class SCHOSTable(ctk.CTkFrame):
     (``heading``, ``column``, ``insert``). Por defecto crece con su contenido y
     la página hace el desplazamiento; con ``scroll=True`` usa altura fija y
     desplazamiento propio (útil en ventanas emergentes).
+
+    Con ``seleccionable=True`` cada fila se puede elegir con un clic (una sola a
+    la vez): ``selection()`` devuelve su ``iid``, ``item(iid, "values")`` sus
+    valores y ``al_seleccionar(callback)`` avisa de cada cambio.
     """
 
     def __init__(self, master, columns, height=240, show=None, scroll=False,
-                 vacio="Sin registros todavía.", **kwargs):
+                 vacio="Sin registros todavía.", seleccionable=False, **kwargs):
         super().__init__(
             master,
             fg_color=WHITE,
@@ -221,6 +226,11 @@ class SCHOSTable(ctk.CTkFrame):
         self._rows = 0
         self._vacio_texto = vacio
         self._vacio = None
+        self._seleccionable = seleccionable
+        self._filas = {}          # iid -> (fila, color base)
+        self._valores = {}        # iid -> valores de la fila
+        self._seleccionada = None
+        self._al_seleccionar = None
         self._header = ctk.CTkFrame(self, fg_color=TABLE_HEAD, corner_radius=10, height=40)
         # Con desplazamiento propio, la cabecera reserva el ancho de la barra
         # vertical para que sus columnas queden alineadas con las filas.
@@ -255,8 +265,10 @@ class SCHOSTable(ctk.CTkFrame):
     def insert(self, _parent, _index, values=(), **_kwargs):
         self._ocultar_vacio()
         color = WHITE if self._rows % 2 == 0 else ROW_ALT
+        iid = str(_kwargs.get("iid", self._rows))
         fila = ctk.CTkFrame(self._body, fg_color=color, corner_radius=8)
         fila.pack(fill="x", pady=1)
+        partes = [fila]
         for indice, column in enumerate(self._columns):
             fila.grid_columnconfigure(indice, weight=self._weights[column], uniform="col")
             valor = values[indice] if indice < len(values) else ""
@@ -271,7 +283,47 @@ class SCHOSTable(ctk.CTkFrame):
                 wraplength=240,
             )
             etiqueta.grid(row=0, column=indice, sticky="ew", padx=(14 if indice == 0 else 8, 8), pady=10)
+            partes.append(etiqueta)
+        self._valores[iid] = tuple(values)
+        if self._seleccionable:
+            self._filas[iid] = (fila, color)
+            for parte in partes:
+                parte.bind("<Button-1>", lambda _evento, i=iid: self.selection_set(i))
+                try:
+                    tk.Misc.configure(parte, cursor="hand2")
+                except tk.TclError:
+                    pass
         self._rows += 1
+        return iid
+
+    def selection(self):
+        return (self._seleccionada,) if self._seleccionada is not None else ()
+
+    def selection_set(self, iid):
+        iid = str(iid)
+        if iid not in self._filas:
+            return
+        if self._seleccionada in self._filas:
+            self._pintar(self._seleccionada, False)
+        self._seleccionada = iid
+        self._pintar(iid, True)
+        if self._al_seleccionar is not None:
+            self._al_seleccionar(iid)
+
+    def selection_clear(self):
+        if self._seleccionada in self._filas:
+            self._pintar(self._seleccionada, False)
+        self._seleccionada = None
+        if self._al_seleccionar is not None:
+            self._al_seleccionar(None)
+
+    def item(self, iid, option=None):
+        valores = self._valores[str(iid)]
+        return valores if option in (None, "values") else None
+
+    def al_seleccionar(self, callback):
+        """Registra ``callback(iid)``; recibe ``None`` si se limpia la selección."""
+        self._al_seleccionar = callback
 
     def yview(self, *args):
         canvas = getattr(self._body, "_parent_canvas", None)
@@ -292,6 +344,13 @@ class SCHOSTable(ctk.CTkFrame):
                 font=F_ETIQUETA,
                 anchor="w",
             ).grid(row=0, column=indice, sticky="ew", padx=(14 if indice == 0 else 8, 8), pady=9)
+
+    def _pintar(self, iid, seleccionada):
+        fila, base = self._filas[iid]
+        if seleccionada:
+            fila.configure(fg_color=BLUE_SOFT_HOVER, border_width=1, border_color=BLUE)
+        else:
+            fila.configure(fg_color=base, border_width=0)
 
     def _mostrar_vacio(self):
         if self._vacio is not None:
