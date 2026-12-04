@@ -3,10 +3,8 @@
 from __future__ import annotations
 
 import json
-import os
 import shutil
-import tempfile
-from datetime import date, time
+from datetime import date, datetime, time
 from pathlib import Path
 
 from aplicacion import SistemaSCHOS
@@ -15,6 +13,7 @@ from modelos.academico.matricula import Matricula
 from modelos.academico.nivel import Nivel
 from modelos.academico.paralelo import Paralelo
 from modelos.academico.periodo_academico import PeriodoAcademico
+from modelos.academico.periodo_inhabilitado import PeriodoInhabilitado
 from modelos.aulas.auditorio import Auditorio
 from modelos.aulas.aula_teorica import AulaTeorica
 from modelos.aulas.laboratorio import Laboratorio
@@ -22,99 +21,291 @@ from modelos.aulas.sala_sustentacion import SalaSustentacion
 from modelos.usuarios.administrador import Administrador
 from modelos.usuarios.docente import Docente
 from modelos.usuarios.estudiante import Estudiante
+from persistencia_dividida import (
+    ADMINISTRATIVO,
+    ARCHIVO_HEREDADO,
+    ASIGNACIONES_HEREDADO,
+    CARPETA_PERIODOS,
+    HEREDADOS,
+    INHABILITADOS,
+    RECURSOS_HEREDADO,
+    RESPALDO_MIGRACION,
+    VERSION as _VERSION_ARCHIVOS,
+    ArchivosSCHOS,
+    ErrorDatos,
+    archivo_periodo_activo,
+    dividir_datos,
+    unir_datos,
+    unir_heredado,
+    validar_integridad,
+)
 from servicios.gestor_horarios import GestorHorarios
 
 
-_VERSION = 1
+_VERSION = 1  # versión del diccionario interno (formato de schos.json y de _serializar)
 _ENTIDADES_ID = ("usuario", "asignacion", "horario", "matricula")
 _CAMPOS_CONTADOR = frozenset(_ENTIDADES_ID)
 
 
+def _clave(codigo) -> str:
+    return str(codigo).strip().upper()
+
+
 class AlmacenJSON:
-    """Persiste un periodo y sus relaciones usando identificadores estables."""
+    """Persiste el sistema y sus relaciones usando identificadores estables.
+
+    Estructura dentro de la carpeta de `ruta` (ver persistencia_dividida):
+    administrativo.json (docentes y estudiantes), inhabilitados.json y
+    periodos/<periodo>.json (un archivo por periodo académico con sus niveles,
+    paralelos, asignaturas, recursos, asignaciones, horarios y matrículas).
+
+    `cargar(periodo)` carga los datos administrativos y únicamente el periodo
+    seleccionado; `guardar` solo reescribe el archivo de ese periodo, por lo que
+    los demás no se ven afectados. Al crear un periodo en un sistema cargado con
+    este almacén, su archivo se genera automáticamente.
+
+    `ruta` conserva el significado histórico: el archivo único `schos.json`.
+    Los datos de versiones anteriores (schos.json o los cuatro archivos sin
+    carpeta periodos/) se migran automáticamente al primer arranque.
+    """
 
     def __init__(self, ruta="datos/schos.json"):
-        self.ruta = Path(ruta)
+        ruta = Path(ruta)
+        if ruta.is_dir():
+            ruta = ruta / ARCHIVO_HEREDADO
+        self.ruta = ruta                      # archivo heredado (origen de la migración)
+        self.archivos = ArchivosSCHOS(ruta.parent)
 
+    @property
+    def carpeta(self) -> Path:
+        return self.archivos.carpeta
+
+    # ---- consulta de periodos --------------------------------------------
+    def periodos_disponibles(self) -> list[dict]:
+        """Periodos con archivo propio, del más antiguo al más reciente."""
+        inhabilitados = self._claves_inhabilitados()
+        resumen = sorted(self.archivos.resumen_periodos().items(), key=lambda par: (par[1]["fecha_inicio"], par[0]))
+        return [
+            {
+                "codigo": datos["codigo"],
+                "nombre": datos["nombre"],
+                "estado": datos["estado"],
+                "inhabilitado": clave in inhabilitados,
+            }
+            for clave, datos in resumen
+        ]
+
+    def _claves_inhabilitados(self) -> set[str]:
+        if not self.archivos.existe(INHABILITADOS):
+            return set()
+        try:
+            return {_clave(p["codigo"]) for p in self.archivos.leer(INHABILITADOS)["periodos"]}
+        except (KeyError, TypeError) as error:
+            raise ValueError(f"{INHABILITADOS} tiene un formato inválido: {error!r}.") from error
+
+    # ---- guardar ---------------------------------------------------------
     def guardar(self, sistema: SistemaSCHOS) -> None:
+        """Guarda administrativo, inhabilitados y el archivo del periodo activo, todo o nada."""
         if not isinstance(sistema, SistemaSCHOS):
             raise ValueError("Solo se puede guardar un SistemaSCHOS.")
 
         datos = self._serializar(sistema)
-        self.ruta.parent.mkdir(parents=True, exist_ok=True)
-        temporal = None
+        rutas = {clave: v["ruta"] for clave, v in self.archivos.resumen_periodos().items()}
+        existentes = {}
+        for inhabilitado in datos["inhabilitados"]:
+            ruta = rutas.get(_clave(inhabilitado["codigo"]))
+            if ruta is not None:
+                existentes[ruta] = self.archivos.leer(ruta)
 
+        archivos = dividir_datos(datos, rutas, existentes)
+        validar_integridad(archivos)          # nunca se escribe un conjunto con referencias rotas
+        self.archivos.escribir(archivos)
+
+    def _al_establecer_periodo(self, sistema: SistemaSCHOS, periodo) -> None:
+        """Genera el archivo JSON del periodo recién creado (y guarda lo pendiente)."""
+        if _clave(periodo.codigo) in self.archivos.resumen_periodos():
+            raise ValueError(f"Ya existe un archivo de datos para el periodo {periodo.codigo}.")
         try:
-            with tempfile.NamedTemporaryFile(
-                mode="w",
-                encoding="utf-8",
-                newline="\n",
-                dir=self.ruta.parent,
-                prefix=f".{self.ruta.name}.",
-                suffix=".tmp",
-                delete=False,
-            ) as archivo:
-                temporal = Path(archivo.name)
-                json.dump(datos, archivo, ensure_ascii=False, indent=2)
-                archivo.write("\n")
-                archivo.flush()
-                os.fsync(archivo.fileno())
+            self.guardar(sistema)
+        except OSError as error:
+            raise ValueError(f"No se pudo crear el archivo del periodo {periodo.codigo}: {error}") from error
 
-            if self.ruta.exists():
-                respaldo = self.ruta.with_suffix(self.ruta.suffix + ".bak")
-                respaldo_temporal = None
+    # ---- cargar ----------------------------------------------------------
+    def cargar(self, periodo=None) -> SistemaSCHOS:
+        """Carga los datos administrativos y únicamente el periodo seleccionado.
 
-                try:
-                    with tempfile.NamedTemporaryFile(
-                        mode="wb",
-                        dir=self.ruta.parent,
-                        prefix=f".{respaldo.name}.",
-                        suffix=".tmp",
-                        delete=False,
-                    ) as copia:
-                        respaldo_temporal = Path(copia.name)
-                        with self.ruta.open("rb") as anterior:
-                            shutil.copyfileobj(anterior, copia)
-                        copia.flush()
-                        os.fsync(copia.fileno())
+        `periodo` es el código (o nombre) de un periodo no inhabilitado. Sin
+        indicarlo se carga el más reciente que no esté inhabilitado. Si hay
+        datos de una versión anterior se migran antes. Sin ningún dato inicia
+        un sistema vacío.
+        """
+        formato = self._formato()
+        if formato == "heredado":
+            self._migrar(heredado=True)
+        elif formato == "unico":
+            self._migrar(heredado=False)
+        elif formato == "vacio":
+            return self._enlazar(SistemaSCHOS())
+        return self._enlazar(self._cargar_periodos(periodo))
 
-                    os.replace(respaldo_temporal, respaldo)
+    def _enlazar(self, sistema: SistemaSCHOS) -> SistemaSCHOS:
+        sistema.al_establecer_periodo = self._al_establecer_periodo
+        return sistema
 
-                except OSError:
-                    if respaldo_temporal is not None:
-                        respaldo_temporal.unlink(missing_ok=True)
-                    raise
-
-            os.replace(temporal, self.ruta)
-
-        except OSError:
-            if temporal is not None:
-                temporal.unlink(missing_ok=True)
-            raise
-
-    def cargar(self) -> SistemaSCHOS:
-        """Carga los datos; si no existe el archivo, inicia un sistema vacío."""
-        if not self.ruta.exists():
-            return SistemaSCHOS()
-
-        try:
-            with self.ruta.open("r", encoding="utf-8") as archivo:
-                datos = json.load(archivo)
-        except (json.JSONDecodeError, UnicodeDecodeError) as error:
+    def _formato(self) -> str:
+        """nuevo | heredado | unico | vacio; falla si los datos están incompletos."""
+        archivos = self.archivos
+        if archivos.existe(ADMINISTRATIVO):
+            try:
+                version = archivos.leer(ADMINISTRATIVO).get("version")
+            except (ErrorDatos, AttributeError) as error:
+                raise ValueError(f"No se pudieron recuperar los datos de SCHOS: {error}") from error
+            if version == _VERSION_ARCHIVOS:
+                if not archivos.existe(INHABILITADOS):
+                    raise ValueError(f"Los datos de SCHOS están incompletos: falta {INHABILITADOS} en {self.carpeta}.")
+                return "nuevo"
+            faltan = [n for n in HEREDADOS if not archivos.existe(n)]
+            if faltan:
+                raise ValueError(
+                    f"Los datos de SCHOS están incompletos: faltan {', '.join(faltan)} en {self.carpeta}. "
+                    "Restaura los archivos antes de iniciar."
+                )
+            return "heredado"
+        if any(archivos.existe(n) for n in HEREDADOS) or archivos.resumen_periodos():
             raise ValueError(
-                f"El archivo de datos no contiene JSON válido: {error}"
-            ) from error
-        except OSError:
-            raise
+                f"Los datos de SCHOS están incompletos: falta {ADMINISTRATIVO} en {self.carpeta}. "
+                "Restaura los archivos antes de iniciar."
+            )
+        return "unico" if self.ruta.exists() else "vacio"
 
-        self._validar_formato(datos)
+    def _elegir_periodo(self, solicitado, resumen: dict, inhabilitados: set):
+        """Clave del periodo a cargar, o None si no hay ninguno disponible."""
+        if solicitado is not None:
+            clave = _clave(solicitado)
+            if clave not in resumen:
+                por_nombre = [k for k, v in resumen.items() if _clave(v["nombre"]) == clave]
+                if len(por_nombre) != 1:
+                    raise ValueError(f"No existe el periodo {solicitado!r}.")
+                clave = por_nombre[0]
+            if clave in inhabilitados:
+                raise ValueError(f"El periodo {solicitado!r} está inhabilitado y no puede seleccionarse.")
+            return clave
+        disponibles = [k for k in resumen if k not in inhabilitados]
+        if not disponibles:
+            return None
+        return max(disponibles, key=lambda k: (resumen[k]["fecha_inicio"], k))
 
+    def _cargar_periodos(self, solicitado=None) -> SistemaSCHOS:
+        archivos = self.archivos
         try:
+            contenido = {ADMINISTRATIVO: archivos.leer(ADMINISTRATIVO), INHABILITADOS: archivos.leer(INHABILITADOS)}
+            resumen = archivos.resumen_periodos()
+            inhabilitados = {_clave(p["codigo"]) for p in contenido[INHABILITADOS]["periodos"]}
+            activo = self._elegir_periodo(solicitado, resumen, inhabilitados)
+            for clave in inhabilitados | ({activo} if activo else set()):
+                if clave in resumen:
+                    contenido[resumen[clave]["ruta"]] = archivos.leer(resumen[clave]["ruta"])
+            validar_integridad(contenido)
+            datos = unir_datos(contenido, resumen[activo]["codigo"] if activo else None)
+            self._validar_formato(datos)
             return self._reconstruir(datos)
         except (KeyError, TypeError, ValueError, OverflowError) as error:
-            raise ValueError(
-                f"No se pudieron recuperar los datos de SCHOS: {error}"
-            ) from error
+            raise ValueError(f"No se pudieron recuperar los datos de SCHOS: {error}") from error
+
+    # ---- migración -------------------------------------------------------
+    def _migrar(self, heredado: bool) -> None:
+        """Reparte los datos anteriores en la estructura por periodos.
+
+        Antes de escribir se valida todo: los datos deben cargar completos, el
+        reparto debe pasar la validación de integridad y volver a unirlo debe
+        reproducir exactamente el mismo sistema. Los archivos que se van a
+        reemplazar se copian a respaldo_migracion/ (y se comprueba la copia).
+        Tras escribir se vuelven a leer los archivos nuevos y solo si coinciden
+        con el original se retiran los archivos de la versión anterior que ya
+        no se usan; si algo falla se restaura el estado inicial.
+        """
+        try:
+            if heredado:
+                datos = unir_heredado({n: self.archivos.leer(n) for n in HEREDADOS})
+            else:
+                with self.ruta.open("r", encoding="utf-8") as archivo:
+                    datos = json.load(archivo)
+        except (ErrorDatos, json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError) as error:
+            raise ValueError(f"Migración cancelada: los datos originales no son válidos: {error}") from error
+
+        try:
+            self._validar_formato(datos)
+            sistema = self._reconstruir(datos)
+            archivos = dividir_datos(datos)
+            validar_integridad(archivos)
+            codigo = datos["periodo"]["codigo"] if datos["periodo"] else None
+            comprobado = self._reconstruir(unir_datos(archivos, codigo))
+            if self._canonico(self._serializar(comprobado)) != self._canonico(self._serializar(sistema)):
+                raise ValueError("el reparto no reproduce los datos originales")
+        except (KeyError, TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f"Migración cancelada, no se modificó ningún archivo: {error}") from error
+
+        originales = [n for n in HEREDADOS if self.archivos.existe(n)] if heredado else []
+        respaldos = self._respaldar(originales)
+        try:
+            self.archivos.escribir(archivos, respaldo=False)
+        except OSError as error:
+            raise ValueError(f"Migración cancelada, no se pudieron escribir los archivos nuevos: {error}") from error
+
+        try:
+            releido = self._cargar_periodos(None)
+            if self._canonico(self._serializar(releido)) != self._canonico(self._serializar(sistema)):
+                raise ValueError("los archivos nuevos no reproducen los datos originales")
+        except ValueError as error:
+            self._deshacer_migracion(originales, respaldos, [n for n in archivos if n.startswith(CARPETA_PERIODOS + "/")])
+            raise ValueError(f"Migración cancelada, se restauraron los datos originales: {error}") from error
+
+        # Migración confirmada: los archivos de la versión anterior que ya no se usan
+        # quedan solo en respaldo_migracion/.
+        for nombre in (RECURSOS_HEREDADO, ASIGNACIONES_HEREDADO):
+            if nombre in originales:
+                self.archivos.ruta(nombre).unlink(missing_ok=True)
+
+    def _respaldar(self, nombres: list[str]) -> dict[str, Path]:
+        carpeta = self.archivos.ruta(RESPALDO_MIGRACION)
+        copias: dict[str, Path] = {}
+        try:
+            carpeta.mkdir(parents=True, exist_ok=True)
+            for nombre in nombres:
+                origen = self.archivos.ruta(nombre)
+                destino = carpeta / nombre
+                if destino.exists() and destino.read_bytes() != origen.read_bytes():
+                    destino = carpeta / f"{Path(nombre).stem}.{datetime.now():%Y%m%d%H%M%S}{Path(nombre).suffix}"
+                if not destino.exists():
+                    shutil.copy2(origen, destino)
+                if destino.read_bytes() != origen.read_bytes():
+                    raise OSError(f"la copia de {nombre} no coincide con el original")
+                copias[nombre] = destino
+        except OSError as error:
+            raise ValueError(f"Migración cancelada, no se pudo respaldar {RESPALDO_MIGRACION}: {error}") from error
+        return copias
+
+    def _deshacer_migracion(self, originales: list[str], respaldos: dict[str, Path], nuevos: list[str]) -> None:
+        for nombre in nuevos:
+            self.archivos.ruta(nombre).unlink(missing_ok=True)
+        carpeta = self.archivos.ruta(CARPETA_PERIODOS)
+        if carpeta.is_dir() and not any(carpeta.iterdir()):
+            carpeta.rmdir()
+        for nombre in originales:
+            shutil.copy2(respaldos[nombre], self.archivos.ruta(nombre))
+
+    @staticmethod
+    def _canonico(datos: dict) -> dict:
+        """Forma comparable: el orden de usuarios entre archivos no es significativo."""
+        copia = dict(datos)
+        copia["usuarios"] = sorted(datos["usuarios"], key=lambda u: u["id"])
+        return copia
+
+    @staticmethod
+    def instantanea_periodo(sistema: SistemaSCHOS) -> tuple[dict, list]:
+        """Datos serializados del periodo activo y sus matrículas (para inhabilitarlo)."""
+        datos = AlmacenJSON._serializar(sistema)
+        return datos["periodo"], datos["matriculas"]
 
     @staticmethod
     def _serializar(sistema: SistemaSCHOS) -> dict:
@@ -291,6 +482,10 @@ class AlmacenJSON:
                 for codigo, ids in sistema.candidatos_docente.items()
             },
             "siguientes_ids": dict(sistema.siguientes_ids),
+            "inhabilitados": [
+                inhabilitado.a_diccionario()
+                for inhabilitado in sistema.periodos_inhabilitados.values()
+            ],
         }
 
     @staticmethod
@@ -632,6 +827,11 @@ class AlmacenJSON:
 
             periodo.estado = estado_guardado
 
+        for registro in datos.get("inhabilitados", []):
+            sistema.registrar_periodo_inhabilitado(
+                PeriodoInhabilitado.desde_diccionario(registro)
+            )
+
         sistema.siguientes_ids = AlmacenJSON._contadores_seguros(
             datos["siguientes_ids"],
             sistema,
@@ -658,6 +858,16 @@ class AlmacenJSON:
                             maximos["horario"],
                             horario.id_horario,
                         )
+
+        # Los IDs de periodos inhabilitados siguen reservados: no se reutilizan.
+        for inhabilitado in sistema.periodos_inhabilitados.values():
+            for paralelo in inhabilitado.paralelos:
+                for asignacion in paralelo.get("asignaciones", []):
+                    maximos["asignacion"] = max(maximos["asignacion"], asignacion["id"])
+                    for horario in asignacion.get("horarios", []):
+                        maximos["horario"] = max(maximos["horario"], horario["id"])
+            for matricula in inhabilitado.matriculas:
+                maximos["matricula"] = max(maximos["matricula"], matricula["id"])
 
         for usuario in sistema.usuarios.values():
             if isinstance(usuario, Estudiante):

@@ -6,8 +6,8 @@ paralelos SIN planificar. Lo usan las pruebas y demo_generador.py, de modo que
 la ejecución es reproducible.
 
 Docentes (IDs acordados con Kevin en la matriz de candidatos):
-  1 Dra. Mora  - POO, lunes y martes 07:00-18:00
-  2 Ing. Ruiz  - BD,  lunes y martes 07:00-18:00
+  1 Dra. Mora  - POO, lunes a viernes 07:00-18:00
+  2 Ing. Ruiz  - BD,  lunes a viernes 07:00-18:00
   3 Ing. Vera  - POO, lunes 18:00-22:00 (solo jornada nocturna)
 """
 from __future__ import annotations
@@ -23,6 +23,7 @@ from modelos.aulas.auditorio import Auditorio
 from modelos.aulas.aula_teorica import AulaTeorica
 from modelos.aulas.laboratorio import Laboratorio
 from modelos.aulas.sala_sustentacion import SalaSustentacion
+from configuracion import DIAS
 from modelos.usuarios.docente import Docente
 
 
@@ -51,7 +52,7 @@ def crear_escenario_generador(paralelos=(("A", "MATUTINA"), ("B", "MATUTINA"))) 
         2: Docente(2, "Ing. Ruiz", "ruiz@uleam.edu.ec", "BD", 20),
         3: Docente(3, "Ing. Vera", "vera@uleam.edu.ec", "POO", 20),
     }
-    for dia in ("LUNES", "MARTES"):
+    for dia in DIAS:
         docentes[1].agregar_disponibilidad(dia, T(7), T(18))
         docentes[2].agregar_disponibilidad(dia, T(7), T(18))
     docentes[3].agregar_disponibilidad("LUNES", T(18), T(22))

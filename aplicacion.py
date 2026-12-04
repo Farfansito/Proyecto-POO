@@ -5,7 +5,10 @@ class SistemaSCHOS:
         self.asignaturas = {}
         self.niveles = {}
         self.periodo = None
+        self.periodos_inhabilitados = {}
         self.candidatos_docente = {}
+        # La persistencia lo asigna para crear el archivo de cada periodo nuevo.
+        self.al_establecer_periodo = None
 
         self.siguientes_ids = {
             "usuario": 1,
@@ -83,8 +86,30 @@ class SistemaSCHOS:
 
         self.niveles[nivel.numero] = nivel
 
+    def esta_inhabilitado(self, codigo):
+        """True si el código corresponde a un periodo inhabilitado."""
+        return str(codigo).strip().upper() in self.periodos_inhabilitados
+
+    def registrar_periodo_inhabilitado(self, inhabilitado):
+        clave = inhabilitado.clave
+        if clave in self.periodos_inhabilitados:
+            raise ValueError("Ya existe un periodo inhabilitado con ese código.")
+        if self.periodo is not None and self.periodo.codigo.strip().upper() == clave:
+            raise ValueError("El periodo activo no puede figurar también como inhabilitado.")
+        self.periodos_inhabilitados[clave] = inhabilitado
+
     def establecer_periodo(self, periodo):
         if self.periodo is not None:
             raise ValueError("Ya se ha establecido un periodo académico.")
+        if self.esta_inhabilitado(periodo.codigo):
+            raise ValueError(
+                f"El periodo {periodo.codigo} está inhabilitado y no puede volver a utilizarse."
+            )
 
         self.periodo = periodo
+        if self.al_establecer_periodo is not None:
+            try:
+                self.al_establecer_periodo(self, periodo)
+            except Exception:
+                self.periodo = None
+                raise
