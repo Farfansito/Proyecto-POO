@@ -53,6 +53,35 @@ def minutos_de_huecos(bloques) -> int:
     return total
 
 
+def problemas_de_reglas_diarias(bloques, codigos_paralelo, dias) -> list[str]:
+    """Comprueba las reglas diarias de una propuesta; devuelve los problemas.
+
+    1. Cada paralelo debe tener al menos una clase en cada día de `dias`.
+    2. Una misma asignatura no puede aparecer dos veces el mismo día en un
+       paralelo, sea teoría o práctica.
+    La lista vacía significa que la propuesta cumple ambas reglas.
+    """
+    por_paralelo: dict[str, list[BloquePropuesto]] = {c: [] for c in codigos_paralelo}
+    for bloque in bloques:
+        if bloque.codigo_paralelo in por_paralelo:
+            por_paralelo[bloque.codigo_paralelo].append(bloque)
+
+    problemas = []
+    for codigo, del_paralelo in por_paralelo.items():
+        usados = {b.dia for b in del_paralelo}
+        vacios = [d for d in dias if d not in usados]
+        if vacios:
+            problemas.append(f"El paralelo {codigo} no tiene clases el/los día(s): {', '.join(vacios)}.")
+        vistos: set[tuple[str, str]] = set()
+        for b in del_paralelo:
+            clave = (b.codigo_asignatura, b.dia)
+            if clave in vistos:
+                problemas.append(
+                    f"El paralelo {codigo} repite {b.codigo_asignatura} el día {b.dia}.")
+            vistos.add(clave)
+    return problemas
+
+
 @dataclass(frozen=True)
 class PropuestaHorario:
     """Conjunto completo de bloques propuestos, listo para aplicarse."""
