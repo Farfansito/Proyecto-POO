@@ -1,7 +1,7 @@
 """Interfaz de escritorio de SCHOS (CustomTkinter).
 
-La ventana compone los componentes de ``componentes_schos`` y el tema de
-``tema_schos``; las reglas de negocio viven en los servicios y modelos.
+La ventana compone los componentes de ``ui.componentes_schos`` y el tema de
+``ui.tema_schos``; las reglas de negocio viven en los servicios y modelos.
 """
 
 from __future__ import annotations
