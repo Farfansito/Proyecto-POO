@@ -57,9 +57,19 @@ La primera orden genera, acepta, valida, guarda, recarga y exporta un escenario 
 
 ## Guardar y cargar datos
 
-Al iniciar, SCHOS carga el archivo datos/schos.json si existe. La opción **6. Guardar** almacena el estado actual. Si el archivo ya existía, se crea o actualiza el respaldo datos/schos.json.bak.
+SCHOS guarda sus datos dentro de `datos/`, con un archivo JSON por periodo académico:
 
-Si el JSON no se puede leer o no es compatible, el programa informa el error y no reemplaza los datos con un sistema vacío. El JSON y sus respaldos son datos locales excluidos de Git.
+| Archivo | Contenido |
+| --- | --- |
+| `administrativo.json` | Docentes, estudiantes, administradores y contadores de IDs. |
+| `inhabilitados.json` | Periodos académicos inhabilitados (código, nombre, fechas y motivo). |
+| `periodos/<periodo>.json` | Niveles, paralelos, asignaturas (con sus docentes candidatos), recursos (aulas), asignaciones docentes, horarios y matrículas de ese periodo. Ej.: `periodos/2027-1.json`. |
+
+Los docentes y estudiantes tienen su ficha solo en `administrativo.json`; los periodos los referencian por ID. Al crear un periodo se genera su archivo automáticamente (parte del catálogo vigente) y, desde entonces, sus cambios no afectan a los demás periodos. Al iniciar se carga `administrativo.json` y únicamente el periodo seleccionado (`AlmacenJSON.cargar(periodo)`; sin indicarlo, el más reciente no inhabilitado; `periodos_disponibles()` los lista). Las relaciones usan identificadores estables y se validan al guardar y al cargar: si una referencia está rota, no se escribe ni se carga nada. Guardar solo reescribe los archivos que cambiaron, deja una copia `.bak` y, si un reemplazo falla, restaura los demás.
+
+**Migración automática.** Si existen datos de versiones anteriores (`datos/schos.json` o los cuatro archivos `administrativo/recursos/asignaciones_horario/inhabilitados`), se reparten en la nueva estructura al primer arranque: se valida que el reparto reproduzca exactamente los datos originales, los archivos reemplazados se copian antes a `datos/respaldo_migracion/`, se vuelven a leer los archivos nuevos y solo entonces se retiran los archivos antiguos que ya no se usan. Si algo falla, se restauran los datos originales. `schos.json` nunca se modifica. Los JSON y sus respaldos son datos locales excluidos de Git.
+
+En **Configuración académica** (o en consola, *Recursos académicos → 8*) se puede inhabilitar el periodo activo. Se registra en `inhabilitados.json` y sus paralelos, asignaciones, horarios y matrículas se conservan con los mismos IDs en su archivo de `periodos/` y el periodo deja de ser el activo: no admite nuevas asignaciones, horarios ni generación automática, y su código no puede volver a crearse. Se consultan en la tarjeta *Periodos inhabilitados* (consola: opción 9). Nada se elimina automáticamente.
 
 ## Exportar horarios
 

@@ -3,4 +3,11 @@ __pycache__/
 .venv/
 venv/
 datos/schos.json*
+datos/administrativo.json*
+datos/recursos.json*
+datos/asignaciones_horario.json*
+datos/inhabilitados.json*
+datos/.*.json.*
 datos/.schos.json.*
+datos/periodos/
+datos/respaldo_migracion/
