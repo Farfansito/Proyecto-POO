@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import customtkinter as ctk
 
-import tema_schos as tema
-from iconos_schos import icono_estado
-from tema_schos import RoundedButton
+from ui import tema_schos as tema
+from ui.iconos_schos import icono_estado
+from ui.tema_schos import RoundedButton
 
 
 class _Dialogo(ctk.CTkToplevel):

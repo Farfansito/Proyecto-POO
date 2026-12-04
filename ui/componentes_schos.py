@@ -11,11 +11,11 @@ from pathlib import Path
 
 import customtkinter as ctk
 
-import tema_schos as tema
-from iconos_schos import decoracion_campus, icono
-from tema_schos import RoundedButton
+from ui import tema_schos as tema
+from ui.iconos_schos import decoracion_campus, icono
+from ui.tema_schos import RoundedButton
 
-RAIZ = Path(__file__).resolve().parent
+RAIZ = Path(__file__).resolve().parent.parent
 RUTA_LOGO_BLANCO = RAIZ / "assets" / "logo_schos_blanco.png"
 RUTA_LOGO = RAIZ / "assets" / "logo_schos.png"
 

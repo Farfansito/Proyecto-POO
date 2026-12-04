@@ -10,7 +10,7 @@ from tkinter import ttk as tkinter_ttk
 
 import customtkinter as ctk
 
-from iconos_schos import icono
+from ui.iconos_schos import icono
 
 # --- Paleta (derivada del logotipo: azul marino #082954 y azul #266EDD) -------
 NAVY = "#0A2647"
