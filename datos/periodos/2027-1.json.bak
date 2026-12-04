@@ -1,0 +1,2542 @@
+{
+  "version": 2,
+  "periodo": {
+    "codigo": "20271",
+    "nombre": "2027-1",
+    "fecha_inicio": "2027-04-01",
+    "fecha_fin": "2027-07-30",
+    "estado": "ABIERTO"
+  },
+  "niveles": [
+    {
+      "numero": 1,
+      "nombre": "Primer Nivel",
+      "asignaturas": [
+        "FIS-101",
+        "ARC-102",
+        "ALP-103",
+        "ALG-104",
+        "CAT-105"
+      ]
+    },
+    {
+      "numero": 2,
+      "nombre": "Segundo Nivel",
+      "asignaturas": [
+        "IRQ-201",
+        "SOP-202",
+        "PRE-203",
+        "MAD-204",
+        "ADE-205"
+      ]
+    },
+    {
+      "numero": 3,
+      "nombre": "Tercer Nivel",
+      "asignaturas": [
+        "MOO-301",
+        "RED-302",
+        "POO-303",
+        "EDD-304",
+        "BDD-305"
+      ]
+    }
+  ],
+  "paralelos": [
+    {
+      "codigo": "1SOFTA",
+      "jornada": "MATUTINA",
+      "cupo_maximo": 35,
+      "nivel": 1
+    },
+    {
+      "codigo": "1SOFTB",
+      "jornada": "MATUTINA",
+      "cupo_maximo": 35,
+      "nivel": 1
+    },
+    {
+      "codigo": "2SOFTA",
+      "jornada": "MATUTINA",
+      "cupo_maximo": 35,
+      "nivel": 2
+    },
+    {
+      "codigo": "2SOFTB",
+      "jornada": "MATUTINA",
+      "cupo_maximo": 35,
+      "nivel": 2
+    },
+    {
+      "codigo": "3SOFTA",
+      "jornada": "MATUTINA",
+      "cupo_maximo": 35,
+      "nivel": 3
+    },
+    {
+      "codigo": "3SOFTB",
+      "jornada": "MATUTINA",
+      "cupo_maximo": 35,
+      "nivel": 3
+    }
+  ],
+  "asignaturas": [
+    {
+      "codigo": "FIS-101",
+      "nombre": "Fundamentos de la Ingeniería de Software",
+      "creditos": 3,
+      "horas_teoricas": 3,
+      "horas_practicas": 2,
+      "descripcion": "Currículo de dominio. Por periodo: ACD 48 h, APE 32 h, AA 64 h.",
+      "docentes_candidatos": [
+        1,
+        2,
+        11
+      ]
+    },
+    {
+      "codigo": "ARC-102",
+      "nombre": "Arquitectura del Computador",
+      "creditos": 3,
+      "horas_teoricas": 2,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 3: Infraestructura. Por periodo: ACD 32 h, APE 32 h, AA 80 h.",
+      "docentes_candidatos": [
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "codigo": "ALP-103",
+      "nombre": "Algoritmos y Lógica de Programación",
+      "creditos": 4,
+      "horas_teoricas": 2,
+      "horas_practicas": 4,
+      "descripcion": "Núcleo 1: Programación. Por periodo: ACD 32 h, APE 64 h, AA 96 h.",
+      "docentes_candidatos": [
+        1,
+        3,
+        10
+      ]
+    },
+    {
+      "codigo": "ALG-104",
+      "nombre": "Álgebra Lineal",
+      "creditos": 3,
+      "horas_teoricas": 5,
+      "horas_practicas": 0,
+      "descripcion": "Matemática. Por periodo: ACD 80 h, APE 0 h, AA 64 h.",
+      "docentes_candidatos": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "codigo": "CAT-105",
+      "nombre": "Cátedra Alfaro",
+      "creditos": 2,
+      "horas_teoricas": 2,
+      "horas_practicas": 1,
+      "descripcion": "Currículo institucional. Por periodo: ACD 32 h, APE 16 h, AA 48 h.",
+      "docentes_candidatos": [
+        4,
+        6,
+        12
+      ]
+    },
+    {
+      "codigo": "IRQ-201",
+      "nombre": "Ingeniería de Requisitos",
+      "creditos": 3,
+      "horas_teoricas": 4,
+      "horas_practicas": 2,
+      "descripcion": "Currículo de dominio. Por periodo: ACD 64 h, APE 32 h, AA 48 h.",
+      "docentes_candidatos": [
+        2,
+        11,
+        4
+      ]
+    },
+    {
+      "codigo": "SOP-202",
+      "nombre": "Sistemas Operativos",
+      "creditos": 3,
+      "horas_teoricas": 2,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 3: Infraestructura. Por periodo: ACD 32 h, APE 32 h, AA 80 h.",
+      "docentes_candidatos": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "codigo": "PRE-203",
+      "nombre": "Programación Estructurada",
+      "creditos": 4,
+      "horas_teoricas": 3,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 1: Programación. Por periodo: ACD 48 h, APE 32 h, AA 112 h.",
+      "docentes_candidatos": [
+        1,
+        3,
+        9
+      ]
+    },
+    {
+      "codigo": "MAD-204",
+      "nombre": "Matemática Discreta",
+      "creditos": 3,
+      "horas_teoricas": 5,
+      "horas_practicas": 0,
+      "descripcion": "Matemática. Por periodo: ACD 80 h, APE 0 h, AA 64 h.",
+      "docentes_candidatos": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "codigo": "ADE-205",
+      "nombre": "Administración Empresarial",
+      "creditos": 2,
+      "horas_teoricas": 2,
+      "horas_practicas": 1,
+      "descripcion": "Currículo de dominio. Por periodo: ACD 32 h, APE 16 h, AA 48 h.",
+      "docentes_candidatos": [
+        4,
+        12,
+        2
+      ]
+    },
+    {
+      "codigo": "MOO-301",
+      "nombre": "Modelado Orientado a Objetos",
+      "creditos": 3,
+      "horas_teoricas": 2,
+      "horas_practicas": 2,
+      "descripcion": "Currículo de dominio. Por periodo: ACD 32 h, APE 32 h, AA 80 h.",
+      "docentes_candidatos": [
+        2,
+        11,
+        3
+      ]
+    },
+    {
+      "codigo": "RED-302",
+      "nombre": "Redes de Computadoras",
+      "creditos": 3,
+      "horas_teoricas": 2,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 3: Infraestructura. Por periodo: ACD 32 h, APE 32 h, AA 80 h.",
+      "docentes_candidatos": [
+        7,
+        8,
+        5
+      ]
+    },
+    {
+      "codigo": "POO-303",
+      "nombre": "Programación Orientada a Objetos",
+      "creditos": 3,
+      "horas_teoricas": 4,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 1: Programación. Por periodo: ACD 64 h, APE 32 h, AA 48 h.",
+      "docentes_candidatos": [
+        1,
+        11,
+        9
+      ]
+    },
+    {
+      "codigo": "EDD-304",
+      "nombre": "Estructura de Datos",
+      "creditos": 3,
+      "horas_teoricas": 3,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 1: Programación. Por periodo: ACD 48 h, APE 32 h, AA 64 h.",
+      "docentes_candidatos": [
+        3,
+        10,
+        9
+      ]
+    },
+    {
+      "codigo": "BDD-305",
+      "nombre": "Bases de Datos",
+      "creditos": 3,
+      "horas_teoricas": 2,
+      "horas_practicas": 2,
+      "descripcion": "Núcleo 2: Ciencia de Datos. Por periodo: ACD 32 h, APE 32 h, AA 80 h.",
+      "docentes_candidatos": [
+        2,
+        10,
+        6
+      ]
+    }
+  ],
+  "recursos": [
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT01",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT02",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT03",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT04",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT05",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT06",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT07",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT08",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT09",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT10",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT11",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "TEORICA",
+      "codigo": "AT12",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL01",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL02",
+      "capacidad": 35,
+      "piso": 1,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, Equipos de Redes de Internet"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL03",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL04",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL05",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL06",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL07",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    },
+    {
+      "tipo": "LABORATORIO",
+      "codigo": "AL08",
+      "capacidad": 35,
+      "piso": 2,
+      "tiene_proyector": true,
+      "equipamiento": "Pantalla Tactil, 30 Computadoras de Escritorio"
+    }
+  ],
+  "asignaciones": [
+    {
+      "id": 1,
+      "paralelo": "1SOFTA",
+      "asignatura": "ALG-104",
+      "docente": 6,
+      "horarios": [
+        {
+          "id": 6,
+          "dia": "MARTES",
+          "hora_inicio": "10:00",
+          "hora_fin": "12:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 7,
+          "dia": "MARTES",
+          "hora_inicio": "12:00",
+          "hora_fin": "13:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 8,
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "paralelo": "1SOFTA",
+      "asignatura": "ALP-103",
+      "docente": 1,
+      "horarios": [
+        {
+          "id": 1,
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL01",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 2,
+          "dia": "LUNES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL01",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 9,
+          "dia": "MIERCOLES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "paralelo": "1SOFTA",
+      "asignatura": "ARC-102",
+      "docente": 5,
+      "horarios": [
+        {
+          "id": 3,
+          "dia": "LUNES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AL01",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 10,
+          "dia": "MIERCOLES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "paralelo": "1SOFTA",
+      "asignatura": "CAT-105",
+      "docente": 4,
+      "horarios": [
+        {
+          "id": 5,
+          "dia": "MARTES",
+          "hora_inicio": "09:00",
+          "hora_fin": "10:00",
+          "aula": "AL03",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 11,
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "paralelo": "1SOFTA",
+      "asignatura": "FIS-101",
+      "docente": 1,
+      "horarios": [
+        {
+          "id": 4,
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL01",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 12,
+          "dia": "JUEVES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 13,
+          "dia": "JUEVES",
+          "hora_inicio": "11:00",
+          "hora_fin": "12:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "paralelo": "1SOFTB",
+      "asignatura": "ALG-104",
+      "docente": 10,
+      "horarios": [
+        {
+          "id": 19,
+          "dia": "MARTES",
+          "hora_inicio": "10:00",
+          "hora_fin": "12:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 20,
+          "dia": "MARTES",
+          "hora_inicio": "12:00",
+          "hora_fin": "13:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 21,
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "paralelo": "1SOFTB",
+      "asignatura": "ALP-103",
+      "docente": 3,
+      "horarios": [
+        {
+          "id": 14,
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL02",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 15,
+          "dia": "LUNES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL02",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 22,
+          "dia": "MIERCOLES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "paralelo": "1SOFTB",
+      "asignatura": "ARC-102",
+      "docente": 7,
+      "horarios": [
+        {
+          "id": 16,
+          "dia": "LUNES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AL02",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 23,
+          "dia": "MIERCOLES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "paralelo": "1SOFTB",
+      "asignatura": "CAT-105",
+      "docente": 6,
+      "horarios": [
+        {
+          "id": 18,
+          "dia": "MARTES",
+          "hora_inicio": "09:00",
+          "hora_fin": "10:00",
+          "aula": "AL04",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 24,
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "paralelo": "1SOFTB",
+      "asignatura": "FIS-101",
+      "docente": 2,
+      "horarios": [
+        {
+          "id": 17,
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL02",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 25,
+          "dia": "JUEVES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 26,
+          "dia": "JUEVES",
+          "hora_inicio": "11:00",
+          "hora_fin": "12:00",
+          "aula": "AT02",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "paralelo": "2SOFTA",
+      "asignatura": "ADE-205",
+      "docente": 4,
+      "horarios": [
+        {
+          "id": 30,
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "08:00",
+          "aula": "AL06",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 34,
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "paralelo": "2SOFTA",
+      "asignatura": "IRQ-201",
+      "docente": 2,
+      "horarios": [
+        {
+          "id": 27,
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL03",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 35,
+          "dia": "MIERCOLES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 36,
+          "dia": "MIERCOLES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "paralelo": "2SOFTA",
+      "asignatura": "MAD-204",
+      "docente": 12,
+      "horarios": [
+        {
+          "id": 31,
+          "dia": "MARTES",
+          "hora_inicio": "08:00",
+          "hora_fin": "10:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 32,
+          "dia": "MARTES",
+          "hora_inicio": "10:00",
+          "hora_fin": "12:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 33,
+          "dia": "MARTES",
+          "hora_inicio": "12:00",
+          "hora_fin": "13:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "paralelo": "2SOFTA",
+      "asignatura": "PRE-203",
+      "docente": 9,
+      "horarios": [
+        {
+          "id": 28,
+          "dia": "LUNES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL03",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 37,
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 39,
+          "dia": "JUEVES",
+          "hora_inicio": "11:00",
+          "hora_fin": "12:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "paralelo": "2SOFTA",
+      "asignatura": "SOP-202",
+      "docente": 8,
+      "horarios": [
+        {
+          "id": 29,
+          "dia": "LUNES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AL03",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 38,
+          "dia": "JUEVES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT03",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "paralelo": "2SOFTB",
+      "asignatura": "ADE-205",
+      "docente": 4,
+      "horarios": [
+        {
+          "id": 42,
+          "dia": "LUNES",
+          "hora_inicio": "11:00",
+          "hora_fin": "12:00",
+          "aula": "AL06",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 48,
+          "dia": "MIERCOLES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "paralelo": "2SOFTB",
+      "asignatura": "IRQ-201",
+      "docente": 11,
+      "horarios": [
+        {
+          "id": 40,
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL04",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 45,
+          "dia": "MARTES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 46,
+          "dia": "MARTES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "paralelo": "2SOFTB",
+      "asignatura": "MAD-204",
+      "docente": 12,
+      "horarios": [
+        {
+          "id": 43,
+          "dia": "LUNES",
+          "hora_inicio": "12:00",
+          "hora_fin": "13:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 47,
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 49,
+          "dia": "MIERCOLES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "paralelo": "2SOFTB",
+      "asignatura": "PRE-203",
+      "docente": 3,
+      "horarios": [
+        {
+          "id": 44,
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL03",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 50,
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 52,
+          "dia": "JUEVES",
+          "hora_inicio": "11:00",
+          "hora_fin": "12:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "paralelo": "2SOFTB",
+      "asignatura": "SOP-202",
+      "docente": 5,
+      "horarios": [
+        {
+          "id": 41,
+          "dia": "LUNES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL04",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 51,
+          "dia": "JUEVES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT04",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "paralelo": "3SOFTA",
+      "asignatura": "BDD-305",
+      "docente": 10,
+      "horarios": [
+        {
+          "id": 53,
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL05",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 60,
+          "dia": "MIERCOLES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "paralelo": "3SOFTA",
+      "asignatura": "EDD-304",
+      "docente": 10,
+      "horarios": [
+        {
+          "id": 54,
+          "dia": "LUNES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL05",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 61,
+          "dia": "MIERCOLES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 64,
+          "dia": "JUEVES",
+          "hora_inicio": "11:00",
+          "hora_fin": "12:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "paralelo": "3SOFTA",
+      "asignatura": "MOO-301",
+      "docente": 2,
+      "horarios": [
+        {
+          "id": 55,
+          "dia": "LUNES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AL04",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 58,
+          "dia": "MARTES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "paralelo": "3SOFTA",
+      "asignatura": "POO-303",
+      "docente": 11,
+      "horarios": [
+        {
+          "id": 56,
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL04",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 59,
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 62,
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "paralelo": "3SOFTA",
+      "asignatura": "RED-302",
+      "docente": 7,
+      "horarios": [
+        {
+          "id": 57,
+          "dia": "MARTES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL01",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 63,
+          "dia": "JUEVES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT05",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "paralelo": "3SOFTB",
+      "asignatura": "BDD-305",
+      "docente": 6,
+      "horarios": [
+        {
+          "id": 65,
+          "dia": "LUNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL06",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 72,
+          "dia": "MIERCOLES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AT06",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "paralelo": "3SOFTB",
+      "asignatura": "EDD-304",
+      "docente": 10,
+      "horarios": [
+        {
+          "id": 68,
+          "dia": "MARTES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AL05",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 74,
+          "dia": "JUEVES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT06",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 75,
+          "dia": "JUEVES",
+          "hora_inicio": "09:00",
+          "hora_fin": "10:00",
+          "aula": "AT06",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "paralelo": "3SOFTB",
+      "asignatura": "MOO-301",
+      "docente": 2,
+      "horarios": [
+        {
+          "id": 66,
+          "dia": "LUNES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL06",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 71,
+          "dia": "MIERCOLES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT06",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "paralelo": "3SOFTB",
+      "asignatura": "POO-303",
+      "docente": 1,
+      "horarios": [
+        {
+          "id": 67,
+          "dia": "LUNES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AL05",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 70,
+          "dia": "MARTES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT06",
+          "tipo_sesion": "TEORIA"
+        },
+        {
+          "id": 73,
+          "dia": "MIERCOLES",
+          "hora_inicio": "11:00",
+          "hora_fin": "13:00",
+          "aula": "AT06",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "paralelo": "3SOFTB",
+      "asignatura": "RED-302",
+      "docente": 8,
+      "horarios": [
+        {
+          "id": 69,
+          "dia": "MARTES",
+          "hora_inicio": "09:00",
+          "hora_fin": "11:00",
+          "aula": "AL02",
+          "tipo_sesion": "PRACTICA"
+        },
+        {
+          "id": 76,
+          "dia": "VIERNES",
+          "hora_inicio": "07:00",
+          "hora_fin": "09:00",
+          "aula": "AT01",
+          "tipo_sesion": "TEORIA"
+        }
+      ]
+    }
+  ],
+  "matriculas": [
+    {
+      "id": 1,
+      "estudiante": 13,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 2,
+      "estudiante": 14,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 3,
+      "estudiante": 15,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 4,
+      "estudiante": 16,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 5,
+      "estudiante": 17,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 6,
+      "estudiante": 18,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 7,
+      "estudiante": 19,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 8,
+      "estudiante": 20,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 9,
+      "estudiante": 21,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 10,
+      "estudiante": 22,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 11,
+      "estudiante": 23,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 12,
+      "estudiante": 24,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 13,
+      "estudiante": 25,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 14,
+      "estudiante": 26,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 15,
+      "estudiante": 27,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 16,
+      "estudiante": 28,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 17,
+      "estudiante": 29,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 18,
+      "estudiante": 30,
+      "fecha": "2026-11-23",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 19,
+      "estudiante": 31,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 20,
+      "estudiante": 32,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 21,
+      "estudiante": 33,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 22,
+      "estudiante": 34,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 23,
+      "estudiante": 35,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 24,
+      "estudiante": 36,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 25,
+      "estudiante": 37,
+      "fecha": "2026-11-30",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 26,
+      "estudiante": 38,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 27,
+      "estudiante": 39,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 28,
+      "estudiante": 40,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 29,
+      "estudiante": 41,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 30,
+      "estudiante": 42,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 31,
+      "estudiante": 43,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 32,
+      "estudiante": 44,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 33,
+      "estudiante": 45,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 34,
+      "estudiante": 46,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 35,
+      "estudiante": 47,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTA"
+    },
+    {
+      "id": 36,
+      "estudiante": 48,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 37,
+      "estudiante": 49,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 38,
+      "estudiante": 50,
+      "fecha": "2026-11-23",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 39,
+      "estudiante": 51,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 40,
+      "estudiante": 52,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 41,
+      "estudiante": 53,
+      "fecha": "2026-11-27",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 42,
+      "estudiante": 54,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 43,
+      "estudiante": 55,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 44,
+      "estudiante": 56,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 45,
+      "estudiante": 57,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 46,
+      "estudiante": 58,
+      "fecha": "2026-11-23",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 47,
+      "estudiante": 59,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 48,
+      "estudiante": 60,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 49,
+      "estudiante": 61,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 50,
+      "estudiante": 62,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 51,
+      "estudiante": 63,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 52,
+      "estudiante": 64,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 53,
+      "estudiante": 65,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 54,
+      "estudiante": 66,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 55,
+      "estudiante": 67,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 56,
+      "estudiante": 68,
+      "fecha": "2026-11-23",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 57,
+      "estudiante": 69,
+      "fecha": "2026-11-27",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 58,
+      "estudiante": 70,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 59,
+      "estudiante": 71,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 60,
+      "estudiante": 72,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "1SOFTB"
+    },
+    {
+      "id": 61,
+      "estudiante": 73,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 62,
+      "estudiante": 74,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 63,
+      "estudiante": 75,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 64,
+      "estudiante": 76,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 65,
+      "estudiante": 77,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 66,
+      "estudiante": 78,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 67,
+      "estudiante": 79,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 68,
+      "estudiante": 80,
+      "fecha": "2026-11-27",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 69,
+      "estudiante": 81,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 70,
+      "estudiante": 82,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 71,
+      "estudiante": 83,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 72,
+      "estudiante": 84,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 73,
+      "estudiante": 85,
+      "fecha": "2026-11-27",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 74,
+      "estudiante": 86,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 75,
+      "estudiante": 87,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 76,
+      "estudiante": 88,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 77,
+      "estudiante": 89,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 78,
+      "estudiante": 90,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 79,
+      "estudiante": 91,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 80,
+      "estudiante": 92,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 81,
+      "estudiante": 93,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 82,
+      "estudiante": 94,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 83,
+      "estudiante": 95,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 84,
+      "estudiante": 96,
+      "fecha": "2026-11-30",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 85,
+      "estudiante": 97,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 86,
+      "estudiante": 98,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 87,
+      "estudiante": 99,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 88,
+      "estudiante": 100,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 89,
+      "estudiante": 101,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 90,
+      "estudiante": 102,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 91,
+      "estudiante": 103,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 92,
+      "estudiante": 104,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 93,
+      "estudiante": 105,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 94,
+      "estudiante": 106,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 95,
+      "estudiante": 107,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTA"
+    },
+    {
+      "id": 96,
+      "estudiante": 108,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 97,
+      "estudiante": 109,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 98,
+      "estudiante": 110,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 99,
+      "estudiante": 111,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 100,
+      "estudiante": 112,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 101,
+      "estudiante": 113,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 102,
+      "estudiante": 114,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 103,
+      "estudiante": 115,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 104,
+      "estudiante": 116,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 105,
+      "estudiante": 117,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 106,
+      "estudiante": 118,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 107,
+      "estudiante": 119,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 108,
+      "estudiante": 120,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 109,
+      "estudiante": 121,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 110,
+      "estudiante": 122,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 111,
+      "estudiante": 123,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 112,
+      "estudiante": 124,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 113,
+      "estudiante": 125,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 114,
+      "estudiante": 126,
+      "fecha": "2026-11-23",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 115,
+      "estudiante": 127,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 116,
+      "estudiante": 128,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 117,
+      "estudiante": 129,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 118,
+      "estudiante": 130,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 119,
+      "estudiante": 131,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 120,
+      "estudiante": 132,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "2SOFTB"
+    },
+    {
+      "id": 121,
+      "estudiante": 133,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 122,
+      "estudiante": 134,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 123,
+      "estudiante": 135,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 124,
+      "estudiante": 136,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 125,
+      "estudiante": 137,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 126,
+      "estudiante": 138,
+      "fecha": "2026-11-30",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 127,
+      "estudiante": 139,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 128,
+      "estudiante": 140,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 129,
+      "estudiante": 141,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 130,
+      "estudiante": 142,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 131,
+      "estudiante": 143,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 132,
+      "estudiante": 144,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 133,
+      "estudiante": 145,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 134,
+      "estudiante": 146,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 135,
+      "estudiante": 147,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 136,
+      "estudiante": 148,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 137,
+      "estudiante": 149,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 138,
+      "estudiante": 150,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 139,
+      "estudiante": 151,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 140,
+      "estudiante": 152,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 141,
+      "estudiante": 153,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 142,
+      "estudiante": 154,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 143,
+      "estudiante": 155,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 144,
+      "estudiante": 156,
+      "fecha": "2026-12-01",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 145,
+      "estudiante": 157,
+      "fecha": "2026-11-27",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 146,
+      "estudiante": 158,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 147,
+      "estudiante": 159,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 148,
+      "estudiante": 160,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 149,
+      "estudiante": 161,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 150,
+      "estudiante": 162,
+      "fecha": "2026-12-02",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 151,
+      "estudiante": 163,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 152,
+      "estudiante": 164,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 153,
+      "estudiante": 165,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 154,
+      "estudiante": 166,
+      "fecha": "2026-11-30",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 155,
+      "estudiante": 167,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTA"
+    },
+    {
+      "id": 156,
+      "estudiante": 168,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 157,
+      "estudiante": 169,
+      "fecha": "2026-11-28",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 158,
+      "estudiante": 170,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 159,
+      "estudiante": 171,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 160,
+      "estudiante": 172,
+      "fecha": "2026-11-26",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 161,
+      "estudiante": 173,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 162,
+      "estudiante": 174,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 163,
+      "estudiante": 175,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 164,
+      "estudiante": 176,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 165,
+      "estudiante": 177,
+      "fecha": "2026-11-17",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 166,
+      "estudiante": 178,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 167,
+      "estudiante": 179,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 168,
+      "estudiante": 180,
+      "fecha": "2026-11-22",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 169,
+      "estudiante": 181,
+      "fecha": "2026-11-27",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 170,
+      "estudiante": 182,
+      "fecha": "2026-11-29",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 171,
+      "estudiante": 183,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 172,
+      "estudiante": 184,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 173,
+      "estudiante": 185,
+      "fecha": "2026-11-21",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 174,
+      "estudiante": 186,
+      "fecha": "2026-11-25",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 175,
+      "estudiante": 187,
+      "fecha": "2026-11-19",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 176,
+      "estudiante": 188,
+      "fecha": "2026-12-03",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 177,
+      "estudiante": 189,
+      "fecha": "2026-11-24",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 178,
+      "estudiante": 190,
+      "fecha": "2026-11-18",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 179,
+      "estudiante": 191,
+      "fecha": "2026-11-20",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    },
+    {
+      "id": 180,
+      "estudiante": 192,
+      "fecha": "2026-11-16",
+      "estado": "CONFIRMADA",
+      "paralelo": "3SOFTB"
+    }
+  ]
+}
