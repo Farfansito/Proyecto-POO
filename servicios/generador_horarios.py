@@ -9,6 +9,7 @@ disponibilidad, equipos ni carga máxima de los docentes.
 from __future__ import annotations
 
 import time as reloj
+from bisect import bisect_right
 from collections import Counter
 from dataclasses import dataclass
 from datetime import time
@@ -17,7 +18,12 @@ from configuracion import DIAS, JORNADAS, TIPOS_SESION
 from modelos.academico.asignacion_academica import AsignacionAcademica
 from modelos.horarios.horario import Horario
 from servicios.contratos import VerificadorBloques
-from servicios.propuesta_horario import BloquePropuesto, PropuestaHorario, ResultadoGeneracion
+from servicios.propuesta_horario import (
+    BloquePropuesto,
+    PropuestaHorario,
+    ResultadoGeneracion,
+    problemas_de_reglas_diarias,
+)
 from servicios.reglas_bloque import reglas_estandar
 from servicios.validador_bloques import ValidadorBloques
 
@@ -146,6 +152,11 @@ class _Busqueda:
         self.nodos = 0
         self.limite_alcanzado = False
         self._bloqueo = (-1, None, Counter())
+        # Posiciones de las tareas de cada paralelo, para saber cuántas faltan
+        # por ubicar después de la actual (poda de la regla "todos los días").
+        self._posiciones: dict[str, list[int]] = {}
+        for posicion, tarea in enumerate(tareas):
+            self._posiciones.setdefault(tarea.paralelo.codigo, []).append(posicion)
 
     # ---- estado temporal -------------------------------------------------
     def _aplicar(self, tarea: TareaBloque, opcion: _Opcion) -> _Aplicada:
@@ -220,7 +231,32 @@ class _Busqueda:
 
         opciones.sort(key=costo)
 
-    def _opciones(self, tarea: TareaBloque) -> tuple[list[_Opcion], Counter]:
+    def _dias_de(self, paralelo) -> set[str]:
+        """Días en los que el paralelo ya tiene alguna clase en esta búsqueda."""
+        return set(self._intervalos_del_paralelo(paralelo))
+
+    def _dias_de_asignatura(self, tarea: TareaBloque) -> set[str]:
+        """Días en los que la asignatura de la tarea ya tiene clase en el paralelo."""
+        asignacion = self._asignaciones.get((tarea.paralelo.codigo, tarea.asignatura.codigo))
+        return {h.dia for h in asignacion.horarios} if asignacion else set()
+
+    def _tareas_restantes_tras(self, posicion: int, paralelo) -> int:
+        """Tareas del paralelo que quedan por ubicar después de la posición dada."""
+        posiciones = self._posiciones[paralelo.codigo]
+        return len(posiciones) - bisect_right(posiciones, posicion)
+
+    def _opciones(self, tarea: TareaBloque, posicion: int) -> tuple[list[_Opcion], Counter]:
+        """Ubicaciones válidas de una tarea.
+
+        Además de las reglas del verificador, aquí se aplican las reglas diarias:
+        la asignatura no puede repetirse en un día del paralelo y, tras ubicar el
+        bloque, los días aún vacíos deben poder cubrirse con los bloques que
+        faltan (si no, esa rama nunca llevaría a un horario válido).
+        """
+        dias_asignatura = self._dias_de_asignatura(tarea)
+        dias_con_clase = self._dias_de(tarea.paralelo)
+        dias_vacios = len([d for d in DIAS if d not in dias_con_clase])
+        restantes = self._tareas_restantes_tras(posicion, tarea.paralelo)
         rechazos: Counter = Counter()
         clave = (tarea.paralelo.codigo, tarea.asignatura.codigo)
         base = self._vigentes + list(self._asignaciones.values())
@@ -233,6 +269,15 @@ class _Busqueda:
                 asignacion = AsignacionAcademica(1, docente, tarea.asignatura, tarea.paralelo)
                 asignaciones = base + [asignacion]
             for dia in DIAS:
+                if dia in dias_asignatura:
+                    rechazos[f"La asignatura {tarea.asignatura.codigo} ya tiene clase el {dia} "
+                             f"en el paralelo {tarea.paralelo.codigo}."] += 1
+                    continue
+                vacios_tras = dias_vacios - (0 if dia in dias_con_clase else 1)
+                if vacios_tras > restantes:
+                    rechazos[f"Ubicar el bloque el {dia} dejaría días sin clases en el "
+                             f"paralelo {tarea.paralelo.codigo}."] += 1
+                    continue
                 for inicio in range(inicio_j, fin_j - tarea.minutos + 1, self._config.paso_min):
                     fin = inicio + tarea.minutos
                     for aula in self._aulas:
@@ -287,9 +332,14 @@ class _Busqueda:
         i = 0
         while True:
             if i == total:
-                return self._construir_propuesta()
+                propuesta = self._construir_propuesta()
+                if self._cumple_reglas_diarias(propuesta):
+                    return propuesta
+                # Validación antes de aceptar: si incumple, se sigue buscando.
+                i -= 1
+                continue
             if opciones[i] is None:
-                lista, rechazos = self._opciones(self._tareas[i])
+                lista, rechazos = self._opciones(self._tareas[i], i)
                 if not lista:
                     self._registrar_bloqueo(i, rechazos)
                 opciones[i] = iter(lista)
@@ -309,6 +359,10 @@ class _Busqueda:
             aplicadas[i] = self._aplicar(self._tareas[i], opcion)
             self.nodos += 1
             i += 1
+
+    def _cumple_reglas_diarias(self, propuesta: PropuestaHorario) -> bool:
+        codigos = {t.paralelo.codigo for t in self._tareas}
+        return not problemas_de_reglas_diarias(propuesta.bloques, codigos, DIAS)
 
     def _construir_propuesta(self) -> PropuestaHorario:
         bloques = [
@@ -368,6 +422,30 @@ class GeneradorHorarios:
         ))
         return tareas
 
+    def _imposibilidad_estructural(self, paralelos) -> str:
+        """Detecta, sin buscar, demandas que no pueden cumplir las reglas diarias.
+
+        Devuelve el motivo o una cadena vacía si la demanda es compatible.
+        """
+        dias = len(DIAS)
+        for paralelo in paralelos:
+            tareas = tareas_de_paralelo(paralelo, self._config.duracion_bloque_min)
+            if len(tareas) < dias:
+                return (
+                    f"No fue posible generar un horario válido: el paralelo {paralelo.codigo} "
+                    f"solo tiene {len(tareas)} bloque(s) por ubicar y necesita al menos {dias} "
+                    f"para tener clases todos los días ({', '.join(DIAS)})."
+                )
+            por_asignatura = Counter(t.asignatura.codigo for t in tareas)
+            for codigo, bloques in por_asignatura.items():
+                if bloques > dias:
+                    return (
+                        f"No fue posible generar un horario válido: {codigo} necesita {bloques} "
+                        f"bloques en el paralelo {paralelo.codigo}, pero solo hay {dias} días y "
+                        "una asignatura no puede repetirse en el mismo día."
+                    )
+        return ""
+
     def generar(self) -> ResultadoGeneracion:
         periodo = self._periodo
         if periodo.estado != "ABIERTO":
@@ -398,22 +476,34 @@ class GeneradorHorarios:
         if not tareas:
             return self._fallo("Las asignaturas no tienen horas por planificar.", omitidos)
 
+        imposible = self._imposibilidad_estructural(pendientes)
+        if imposible:
+            return self._fallo(imposible, omitidos)
+
         busqueda = _Busqueda(periodo, self._aulas, self._verificador, self._config,
                              tareas, self._candidatos)
         propuesta = busqueda.ejecutar()
         if propuesta is None:
             if busqueda.limite_alcanzado:
                 motivo = (
-                    f"Se alcanzó el límite de búsqueda ({self._config.limite_nodos} pasos o "
+                    f"No fue posible generar un horario válido: se alcanzó el límite de búsqueda ({self._config.limite_nodos} pasos o "
                     f"{self._config.limite_segundos} s) sin una propuesta completa."
                 )
             else:
                 motivo = (
-                    "No existe una propuesta completa con los datos y reglas actuales "
+                    "No fue posible generar un horario válido: no existe una propuesta completa "
+                    "(todos los días con clases, sin repetir asignatura en un día) con los datos y reglas actuales "
                     f"(búsqueda agotada en {busqueda.nodos} pasos)."
                 )
             return self._fallo(motivo + busqueda.descripcion_bloqueo(), omitidos,
                                busqueda.nodos, busqueda.limite_alcanzado)
+
+        problemas = problemas_de_reglas_diarias(
+            propuesta.bloques, {p.codigo for p in pendientes}, DIAS)
+        if problemas:
+            return self._fallo(
+                "No fue posible generar un horario válido: " + " ".join(problemas),
+                omitidos, busqueda.nodos)
 
         motivo = (
             f"Propuesta completa: {len(propuesta)} bloques para {len(pendientes)} paralelo(s), "
