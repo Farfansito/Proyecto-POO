@@ -12,10 +12,10 @@ from datetime import date, time
 from pathlib import Path
 from tkinter import filedialog
 
-import dialogos_schos as dialogos
-import tema_schos as tema
+from ui import dialogos_schos as dialogos
+from ui import tema_schos as tema
 from aplicacion import SistemaSCHOS
-from componentes_schos import (
+from ui.componentes_schos import (
     RUTA_LOGO,
     BannerBienvenida,
     BarraLateral,
@@ -25,7 +25,7 @@ from componentes_schos import (
     TarjetaEstadistica,
 )
 from configuracion import DIAS, JORNADAS
-from iconos_schos import icono
+from ui.iconos_schos import icono
 from modelos.academico.asignatura import Asignatura
 from modelos.academico.nivel import Nivel
 from modelos.academico.paralelo import Paralelo
@@ -44,7 +44,7 @@ from servicios.gestor_horarios import GestorHorarios
 from servicios.servicio_generacion import ServicioGeneracion
 from servicios.registro_aulas import ServicioRegistroAulas
 from servicios.renderizador_horario import nombre_dia, nombre_sesion
-from tema_schos import iniciar_tema, widgets as ttk
+from ui.tema_schos import iniciar_tema, widgets as ttk
 
 
 PALETA = {
