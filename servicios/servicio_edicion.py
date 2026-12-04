@@ -128,13 +128,23 @@ class ServicioEdicion:
         ])
 
     # ------------------------------------------------------- disponibilidad docente
+    # ------------------------------------------------------- disponibilidad docente
     def _cambiar_disponibilidades(self, id_docente, construir) -> None:
         docente = self._usuario(id_docente, Docente)
-        previas = docente.disponibilidades
+        previas = list(docente.disponibilidades)
         nuevas = construir(list(previas))
+
+        def aplicar_franjas(lista_franjas):
+            if hasattr(docente, "establecer_disponibilidades"):
+                docente.establecer_disponibilidades(lista_franjas)
+            elif hasattr(docente, "_disponibilidades") and isinstance(docente._disponibilidades, list):
+                docente._disponibilidades[:] = lista_franjas
+            else:
+                docente.disponibilidades = lista_franjas
+
         self._transaccion(
-            lambda: docente.establecer_disponibilidades(nuevas),
-            lambda: docente.establecer_disponibilidades(previas),
+            lambda: aplicar_franjas(list(nuevas)),
+            lambda: aplicar_franjas(list(previas)),
         )
 
     def editar_disponibilidad(self, id_docente, indice, dia, inicio, fin) -> None:
@@ -208,7 +218,23 @@ class ServicioEdicion:
                         f"El paralelo {paralelo.codigo} ya tiene una asignación de {asignatura.codigo}. "
                         "Elimina esa asignación (Planificación → Asignaciones del periodo) y vuelve a intentarlo."
                     )
-        nivel.quitar_asignatura(asignatura)
+        if hasattr(nivel, "quitar_asignatura"):
+            nivel.quitar_asignatura(asignatura)
+        elif hasattr(nivel, "_asignaturas"):
+            coleccion = nivel._asignaturas
+            if isinstance(coleccion, dict):
+                coleccion.pop(asignatura.codigo, None)
+            elif isinstance(coleccion, list):
+                if asignatura in coleccion:
+                    coleccion.remove(asignatura)
+                else:
+                    coleccion[:] = [a for a in coleccion if getattr(a, "codigo", None) != asignatura.codigo]
+            elif isinstance(coleccion, set):
+                coleccion.discard(asignatura)
+            else:
+                raise ValueError("No se pudo quitar la asignatura del nivel.")
+        else:
+            raise ValueError("No se pudo quitar la asignatura del nivel.")
 
     def editar_paralelo(self, codigo, jornada, cupo_maximo) -> None:
         periodo = self._sistema.periodo
